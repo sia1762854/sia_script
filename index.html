@@ -3893,12 +3893,22 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(requestRend
       line.forEach(function(tok){ ctx.font = tokenFont(tok, op.size); tok._w = ctx.measureText(tok.t).width; lw += tok._w; });
       var cx = op.x + (op.align === "center" ? (op.w - lw) / 2 : op.align === "right" ? (op.w - lw) : 0);
       var cy = op.y + i * op.lh + op.lh / 2;
-      line.forEach(function(tok){
-        ctx.font = tokenFont(tok, op.size);
-        if(tok.highlight && tok.t.trim() !== ""){
-          ctx.fillStyle = hl;
-          ctx.fillRect(cx, cy - op.size * 0.62, tok._w, op.size * 1.24);
+      /* highlight: one band per run of highlighted text on this line (spaces inside included, edges trimmed),
+         painted once so the translucent colour never doubles up into seams */
+      var hx = cx, runStart = null, runEnd = null;
+      ctx.fillStyle = hl;
+      line.forEach(function(tok, j){
+        var solid = tok.highlight && tok.t.trim() !== "";
+        if(tok.highlight){
+          if(solid){ if(runStart === null) runStart = hx; runEnd = hx + tok._w; }
+        } else if(runStart !== null){
+          ctx.fillRect(runStart, cy - op.size * 0.62, runEnd - runStart, op.size * 1.24); runStart = null;
         }
+        hx += tok._w;
+      });
+      if(runStart !== null) ctx.fillRect(runStart, cy - op.size * 0.62, runEnd - runStart, op.size * 1.24);
+      line.forEach(function(tok, j){
+        ctx.font = tokenFont(tok, op.size);
         var fill = tok.paren ? hexWithAlpha(op.color, 0.82) : op.color;
         if(tok.redactChar){
           ctx.fillStyle = op.color;
