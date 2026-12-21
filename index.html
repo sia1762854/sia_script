@@ -368,6 +368,8 @@
     color:var(--ink-muted);font-size:.86rem;line-height:1.5;pointer-events:none;border:1.5px dashed rgba(128,128,128,.55);
   }
   .ex-empty small{font-size:.74rem;opacity:.8;}
+  .paste-drop{margin:0 0 12px;}
+  .paste-drop textarea{width:100%;font:inherit;font-size:.86rem;color:var(--ink);background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:9px 11px;resize:vertical;line-height:1.55;}
   .ex-lbl span{font-size:.7rem;opacity:.8;}
   .ex-note{min-height:20px;margin:10px 2px 0;font-size:.8rem;color:var(--ink-muted);}
   .ex-panel{display:flex;flex-direction:column;gap:12px;min-width:0;}
@@ -656,12 +658,20 @@
       <aside class="ex-panel">
         <div class="ex-card ai-card">
           <h2>AI로 채우기</h2>
-          <p class="ex-hint">① 프롬프트를 복사해 대화 중인 AI에게 보내고 ② 받은 답변을 아래에 붙여넣은 뒤 ③ 채울 형식을 누르세요.</p>
-          <div class="ex-btns"><button class="sbtn primary" id="exCopyOoc" type="button">OOC 프롬프트 복사</button></div>
-          <div class="ex-row"><textarea id="exAiIn" placeholder="AI 답변을 여기에 붙여넣기" style="min-height:90px"></textarea></div>
+          <p class="ex-hint">① 프롬프트를 복사해 AI에게 보내고 ② 받은 답변을 붙여넣으면 칸이 채워져요.</p>
           <div class="ex-btns">
-            <button class="sbtn" id="exFillWord" type="button">단어 사전으로 채우기</button>
-            <button class="sbtn" id="exFillPerson" type="button">인물 사전으로 채우기</button>
+            <button class="sbtn primary" id="exCopyOoc" type="button">OOC 프롬프트 복사</button>
+            <button class="sbtn" id="exPasteToggle" type="button">답변 붙여넣기</button>
+          </div>
+          <div id="exPasteBox" class="paste-drop" hidden>
+            <textarea id="exAiIn" placeholder="여기에 AI 답변을 붙여넣으세요 (Ctrl+V)" style="min-height:96px"></textarea>
+            <p class="ex-hint" id="exPasteMsg" style="margin:6px 0 8px"></p>
+            <div class="ex-btns" style="align-items:center">
+              <button class="sbtn primary" id="exFillAuto" type="button">채우기</button>
+              <button class="sbtn primary" id="exFillWord" type="button" hidden>단어 사전으로 채우기</button>
+              <button class="sbtn primary" id="exFillPerson" type="button" hidden>인물 사전으로 채우기</button>
+              <button class="link-btn" id="exPasteCancel" type="button" style="margin-left:auto">닫기</button>
+            </div>
           </div>
         </div>
 
@@ -764,9 +774,25 @@
       </div>
 
       <aside class="ex-panel" id="rcPanel">
+        <div class="ex-card ai-card">
+          <h2>AI로 채우기</h2>
+          <p class="ex-hint">① 프롬프트를 복사해 AI에게 보내고 ② 받은 답변을 붙여넣으면 칸이 채워져요.</p>
+          <div class="ex-btns">
+            <button class="sbtn primary" id="rcCopyOoc" type="button">OOC 프롬프트 복사</button>
+            <button class="sbtn" id="rcPasteToggle" type="button">답변 붙여넣기</button>
+          </div>
+          <div id="rcPasteBox" class="paste-drop" hidden>
+            <textarea id="rcAiIn" placeholder="여기에 AI 답변을 붙여넣으세요 (Ctrl+V)" style="min-height:96px"></textarea>
+            <div class="ex-btns" style="align-items:center;margin-top:8px">
+              <button class="sbtn primary" id="rcFill" type="button">채우기</button>
+              <button class="link-btn" id="rcPasteCancel" type="button" style="margin-left:auto">닫기</button>
+            </div>
+          </div>
+        </div>
+
         <div class="ex-card">
           <h2>대화</h2>
-          <div class="ex-row"><div class="ex-lbl">큰 제목</div><input type="text" data-k="title" maxlength="40" placeholder="제목"></div>
+          <div class="ex-row"><div class="ex-lbl">큰 제목 <span>“/”를 넣으면 그 자리에서 줄바꿈</span></div><input type="text" data-k="title" maxlength="40" placeholder="제목"></div>
           <div class="ex-row"><div class="ex-lbl">작은 문구 <span>제목 아래</span></div><input type="text" data-k="tagline" maxlength="80" placeholder="/ 짧은 문구 /"></div>
           <div class="ex-row">
             <div class="ex-lbl">대사 <span>한 줄에 하나씩 · “이름: 대사”</span></div>
@@ -774,6 +800,10 @@
           </div>
           <div class="ex-btns">
             <button class="sbtn" id="rcImport" type="button">대본 탭에서 대사 가져오기</button>
+          </div>
+          <div class="ex-row">
+            <div class="ex-lbl">품목 <span>선택 · “품목 | 수량” 한 줄에 하나씩</span></div>
+            <textarea data-k="items" style="min-height:70px" placeholder="설탕 두 스푼을 탄 블랙커피 | 1 잔"></textarea>
           </div>
         </div>
 
@@ -793,6 +823,7 @@
             <div><div class="ex-lbl">하단 왼쪽</div><div class="in-dice"><input type="text" data-k="footL" maxlength="40"><button class="dice" id="rcRandTel" type="button" title="랜덤 번호">🎲</button></div></div>
             <div><div class="ex-lbl">하단 오른쪽</div><input type="text" data-k="footR" maxlength="40"></div>
           </div>
+          <div class="ex-row"><div class="ex-lbl">하단 안내문 <span>선택 · 바코드 아래 작은 글씨</span></div><textarea data-k="notes" style="min-height:56px" placeholder="* 본 거래는 환불이 불가합니다."></textarea></div>
           <label class="ex-check"><input type="checkbox" data-k="showTotal"> 합계 줄 표시</label>
           <div class="ex-check-row">
             <label class="ex-check" style="margin:0"><input type="checkbox" data-k="barcode"> 바코드</label>
@@ -835,6 +866,7 @@
           </div>
           <div class="ex-check-row" style="flex-wrap:wrap;justify-content:flex-start;gap:14px">
             <label class="ex-check" style="margin:0"><input type="checkbox" data-k="titleFill"> 제목 가로 꽉 채우기</label>
+            <label class="ex-check" style="margin:0"><input type="checkbox" data-k="titleTwo"> 제목 두 줄로</label>
             <label class="ex-check" style="margin:0"><input type="checkbox" data-k="titleInk"> 제목 검정</label>
           </div>
           <div class="ex-row">
@@ -1217,7 +1249,7 @@ function renderBasic(P, fam){
   while(ts > 40*U && hp.w > maxW){ ts -= 2; hp = headParts(ts); }
 
   /* if the text doesn't fit, first make the image area shorter (down to 18%), only then shrink the text */
-  const lead = st.shape === "none" ? PX*.6 : 44*U;
+  const lead = st.shape === "none" ? PX*.6 : 84*U;
   function place(stripPct, bs){
     const textTop = drawImageArea(P, imgTop, stripPct, true);
     const headBase = Math.round(textTop + lead + ts * .92);
@@ -1306,27 +1338,33 @@ function renderSimple(P, fam){
 }
 
 /* ---------- AI fill: copy the OOC prompt, paste the answer back, parse it into the fields ---------- */
-const OOC = `*[OOC: 현재 PC와 NPC의 관계, 상황, 감정선 및 두 인물의 서사를 바탕으로 사전의 한 항목을 발췌한 듯한 글을 작성하시오. 아래 두 가지 형식을 모두 출력한다.
-1. 단어 사전
+const OOC = `*[OOC: 현재 PC와 NPC의 관계, 상황, 감정선 및 두 인물의 서사를 바탕으로 사전의 한 항목을 발췌한 듯한 글을 작성하시오. 단어 사전과 인물 사전을 모두 쓰고, 아래 양식을 그대로 따른다.
+- 줄 맨 앞의 항목 이름(표제어: / 발음: / 품사: / 분류: / 뜻: / 정의: / 상징적 의미: / 예문: / 관련어:)은 바꾸지 않고 그대로 쓴다.
+- 마크다운, 굵은 글씨, 목록 기호(*, -), 코드블록, 표, 이모지, 양식 밖의 설명 문장은 쓰지 않는다.
+- 뜻과 정의는 번호(1. 2.)를 붙여 한 줄에 하나씩 쓰고, 예문은 한 줄에 하나씩 쓴다.
 
-* 표제어: 현재 관계와 서사를 함축하는 단어. 원어와 표기 포함.
-* 발음: IPA 또는 일반적인 발음 표기.
-* 품사: 명사, 동사, 형용사 등.
-* 뜻: 여러 의미가 있다면 번호를 매겨 구분.
-* 예문: 두 사람의 관계를 반영한 문장과 해석.
-* 관련어: 유의어, 반의어, 파생어 등 몇 가지.
+[단어 사전]
+표제어: 현재 관계와 서사를 함축하는 단어 (원어 또는 한자)
+발음: [발음 또는 IPA]
+품사: 명사, 동사, 형용사 등
+뜻:
+1. 첫 번째 뜻
+2. 두 번째 뜻
+예문: 두 사람의 관계를 반영한 문장 (해석: 문장의 의미)
+관련어: 유의어, 반의어, 파생어 몇 가지를 쉼표로
 
-2. 인물 사전
+[인물 사전]
+표제어: PC 또는 NPC의 이름 (원어 표기)
+발음: [이름의 발음]
+분류: 고유명사, 인명
+정의:
+1. 어떤 사람인지 사전식으로
+2. 성격과 가치관, 특징
+상징적 의미: 상대에게 그 인물이 갖는 의미와 관계 속 역할
+예문: 그 인물이나 두 사람의 관계를 함축하는 문장
+관련어: 연결되는 인물, 장소, 사물, 기억, 상징을 쉼표로
 
-* 표제어: PC 또는 NPC의 이름.
-* 발음: 이름의 발음.
-* 분류: 고유명사, 인명 등.
-* 정의: 해당 인물이 어떤 사람인지, 성격과 가치관, 특징을 사전식으로 서술.
-* 상징적 의미: 상대방에게 그 인물이 갖는 의미와 관계 속에서의 역할.
-* 예문: 해당 인물의 성격이나 두 사람의 관계를 함축하는 문장.
-* 관련어: 그 인물과 연결되는 인물, 장소, 사물, 기억, 상징 등.
-
-실제 사전의 문체를 기본으로 하되 문학적이고 상징적인 해석을 더한다. 사전에 실린 듯한 간결한 정의와 인물의 서사를 담은 깊이 있는 문장을 함께 활용한다. 단순한 프로필 나열이 되지 않도록 한다.]*`;
+실제 사전의 문체를 기본으로 하되 문학적이고 상징적인 해석을 더한다. 사전에 실린 듯한 간결한 정의와 인물의 서사를 담은 깊이 있는 문장을 함께 쓴다. 단순한 프로필 나열이 되지 않도록 한다.]*`;
 
 $("#exCopyOoc").addEventListener("click", () => {
   const done = () => note("OOC 프롬프트를 복사했어요. AI 대화창에 붙여넣으세요.");
@@ -1381,9 +1419,9 @@ function splitSenses(lines){
 }
 function fillFrom(which){
   const txt = $("#exAiIn").value;
-  if(!txt.trim()){ note("먼저 AI 답변을 붙여넣어 주세요."); return; }
+  if(!txt.trim()){ note("먼저 AI 답변을 붙여넣어 주세요."); return false; }
   const f = parseAnswer(txt, which);
-  if(!f.head){ note("표제어를 찾지 못했어요. 답변 첫 줄에 단어가 있는지 확인해 주세요."); return; }
+  if(!f.head){ note("표제어를 찾지 못했어요. 답변 첫 줄에 단어가 있는지 확인해 주세요."); return false; }
   const head = f.head.join(" ").trim();
   /* headword: "궤도합일 (軌道合一)" or "골 [골ː / groove]" → 제목 + 한자·원어 (+ 발음 fallback) */
   const hm = head.match(/^(.+?)\s*[(（\[]\s*(.+?)\s*[)）\]]\s*(.*)$/);
@@ -1423,9 +1461,40 @@ function fillFrom(which){
   st.related = (f.related || []).join(" · ").replace(/\s*·\s*·\s*/g, " · ").replace(/[.。]\s*$/, "");
   syncUI(); persist(); requestRender();
   note((which === "word" ? "단어" : "인물") + " 사전 형식으로 채웠어요.");
+  return true;
 }
-$("#exFillWord").addEventListener("click", () => fillFrom("word"));
-$("#exFillPerson").addEventListener("click", () => fillFrom("person"));
+/* paste box: opens under the buttons, closes itself once the fields are filled.
+   An answer with both parts (단어 사전 + 인물 사전) asks which one to use; otherwise one 채우기 button. */
+const pasteBox = $("#exPasteBox"), aiIn = $("#exAiIn");
+function sections(){
+  const t = aiIn.value;
+  return { word: /단어\s*사전/.test(t), person: /인물\s*사전/.test(t) };
+}
+function refreshPasteButtons(){
+  const sc = sections(), both = sc.word && sc.person;
+  $("#exFillAuto").hidden = both;
+  $("#exFillWord").hidden = !both;
+  $("#exFillPerson").hidden = !both;
+  $("#exPasteMsg").textContent = !aiIn.value.trim() ? "" : both
+    ? "답변에 단어 사전과 인물 사전이 둘 다 있어요. 어느 쪽으로 채울까요?"
+    : "답변을 확인했어요. 채우기를 누르세요.";
+}
+function closePaste(){ pasteBox.hidden = true; aiIn.value = ""; refreshPasteButtons(); }
+function fillAndClose(which){ if(fillFrom(which)) closePaste(); }
+$("#exPasteToggle").addEventListener("click", () => {
+  pasteBox.hidden = !pasteBox.hidden;
+  if(!pasteBox.hidden) aiIn.focus();
+});
+$("#exPasteCancel").addEventListener("click", closePaste);
+aiIn.addEventListener("input", refreshPasteButtons);
+aiIn.addEventListener("paste", () => setTimeout(() => {
+  refreshPasteButtons();
+  const sc = sections();
+  if(!(sc.word && sc.person)) fillAndClose(sc.person ? "person" : "word");   /* one kind only → fill right away */
+}, 0));
+$("#exFillAuto").addEventListener("click", () => { const sc = sections(); fillAndClose(sc.person && !sc.word ? "person" : "word"); });
+$("#exFillWord").addEventListener("click", () => fillAndClose("word"));
+$("#exFillPerson").addEventListener("click", () => fillAndClose("person"));
 
 /* ---------- render ---------- */
 /* 자유: width fixed at 1600, height follows the content (measured in a first pass) */
@@ -1543,8 +1612,8 @@ const DEF = {
   title:"", tagline:"",
   lines:"",
   label:"RECEIPT", number:"", info:"",
-  totalL:"TOTAL:", totalR:"", footL:"", footR:"ONE ORBIT",
-  barcode:true, titleFont:"block", titleFill:true, titleInk:true, reg:true, ruleStyle:"star", ruleText:"", showTotal:true, accent:"#d4202a", paper:"cream", bg:"none", dots:true,
+  totalL:"TOTAL:", totalR:"", footL:"", footR:"ONE ORBIT", items:"", notes:"",
+  barcode:true, titleFont:"block", titleFill:true, titleTwo:false, titleInk:true, reg:true, ruleStyle:"star", ruleText:"", showTotal:true, accent:"#d4202a", paper:"cream", bg:"none", dots:true,
   width:820, seed:3,
   imgPos:"none", imgH:38, imgY:50, halftone:true, dotSize:6,
   bodyFont:"type", barSeed:12345,
@@ -1689,6 +1758,12 @@ $("#rcImport").addEventListener("click", () => {
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function hash(str){ let h = 2166136261; for(let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 
+function parseItems(){
+  return String(st.items || "").split("\n").map(l => l.trim()).filter(Boolean).map(l => {
+    const m = l.split(/\s*[|｜]\s*/);
+    return m.length > 1 ? { text: m.slice(0, -1).join(" "), who: m[m.length - 1] } : { text: l, who: "" };
+  });
+}
 function parseLines(){
   return String(st.lines || "").split("\n").map(l => l.trim()).filter(Boolean).map(l => {
     const m = l.match(/^([^:：]{1,20})[:：]\s*(.*)$/);
@@ -1795,8 +1870,9 @@ function layout(draw, PW){
     const starW = ctx.measureText("*").width;
     let txt;
     if(caption){
-      const capW = ctx.measureText(" " + caption + " ").width;
-      const n = Math.max(2, Math.floor((inner - capW) / 2 / starW));
+      let capW = ctx.measureText(" " + caption + " ").width, sz2 = sz;
+      while(capW + starW * 6 > inner && sz2 > fs * .6){ sz2 -= 1; T("400 " + sz2 + "px " + RULE_FONT, INK); capW = ctx.measureText(" " + caption + " ").width; }
+      const n = Math.max(2, Math.floor((inner - capW) / 2 / ctx.measureText("*").width));
       txt = "*".repeat(n) + " " + caption + " " + "*".repeat(n);
     } else txt = "*".repeat(Math.max(4, Math.floor(inner / starW)));
     if(draw){ ctx.textAlign = "center"; ctx.fillText(txt, PW / 2, y + sz * .9); ctx.textAlign = "left"; }
@@ -1817,19 +1893,33 @@ function layout(draw, PW){
   const TF = TITLE_FONTS[st.titleFont] || TITLE_FONTS.block;
   const regW = 0;
   if(st.title){
-  let ts;
-  ctx.font = TF.w + " 100px " + TF.f;
-  const w100 = Math.max(1, ctx.measureText(st.title).width);
-  if(st.titleFill) ts = Math.min(inner * (1 - regW * .5) / w100 * 100, PW * .3);
-  else { ts = Math.round(PW * .105 * TF.k); if(w100 * ts / 100 > inner) ts = inner / w100 * 100; }
-  ts = Math.max(20, Math.floor(ts));
-  T(TF.w + " " + ts + "px " + TF.f, st.titleInk ? INK : A);
-  const tw = ctx.measureText(st.title).width;
-  const capH = ts * (TF.cap || .74);
-  if(draw){
-    ctx.textAlign = "center"; ctx.fillText(st.title, PW / 2, y + capH); ctx.textAlign = "left";
-  }
-  y += Math.round(capH + ts * .32);
+    /* "/" in the title always breaks the line; with 두 줄 on, a long title is split at the space nearest the middle */
+    let tLines = [st.title.trim()];
+    if(/[\/｜|]/.test(st.title)) tLines = st.title.split(/\s*[\/｜|]\s*/).filter(Boolean).slice(0, 2);
+    else if(st.titleTwo){
+      const words = st.title.trim().split(/\s+/);
+      if(words.length > 1){
+        ctx.font = TF.w + " 100px " + TF.f;
+        let best = 1, bestDiff = Infinity;
+        for(let i = 1; i < words.length; i++){
+          const d = Math.abs(ctx.measureText(words.slice(0, i).join(" ")).width - ctx.measureText(words.slice(i).join(" ")).width);
+          if(d < bestDiff){ bestDiff = d; best = i; }
+        }
+        tLines = [words.slice(0, best).join(" "), words.slice(best).join(" ")];
+      }
+    }
+    ctx.font = TF.w + " 100px " + TF.f;
+    const w100 = Math.max(1, ...tLines.map(l => ctx.measureText(l).width));
+    let ts;
+    if(st.titleFill) ts = Math.min(inner / w100 * 100, PW * .3);
+    else { ts = Math.round(PW * .105 * TF.k); if(w100 * ts / 100 > inner) ts = inner / w100 * 100; }
+    ts = Math.max(20, Math.floor(ts));
+    T(TF.w + " " + ts + "px " + TF.f, st.titleInk ? INK : A);
+    const capH = ts * (TF.cap || .74), lineGap = ts * .28;
+    tLines.forEach((l, i) => {
+      if(draw){ ctx.textAlign = "center"; ctx.fillText(l, PW / 2, y + capH); ctx.textAlign = "left"; }
+      y += Math.round(capH + (i < tLines.length - 1 ? lineGap : ts * .32));
+    });
   }
 
   if(st.tagline){
@@ -1869,48 +1959,67 @@ function layout(draw, PW){
   }
   y += Math.round(PW * .035);
 
-  /* lines: text - - - - - speaker (the leader + name sit on the first line; text wraps before the name column) */
-  const rows = parseLines();
+  /* rows: text - - - - - right (the leader + right-hand text sit on the first line; text wraps before that column) */
   const dash = fs * .2, gap = fs * .24, step = dash + gap, thick = Math.max(1.2, fs * .07);
-  T("700 " + fs + "px " + MONO, INK);
-  const nameCol = rows.reduce((m, r) => Math.max(m, r.who ? ctx.measureText(r.who).width : 0), 0);
-  const textW = Math.max(inner * .4, inner - nameCol - fs * 3.2);
-  rows.forEach(r => {
+  function leaderRows(list){
     T("700 " + fs + "px " + MONO, INK);
-    const whoW = r.who ? ctx.measureText(r.who).width : 0;
-    T(BW + " " + fs + "px " + MONO, INK);
-    const lines = wrap(r.text, textW);
-    lines.forEach((l, i) => {
-      const by = y + fs + i * lh;
-      if(!draw) return;
+    const nameCol = list.reduce((m, r) => Math.max(m, r.who ? ctx.measureText(r.who).width : 0), 0);
+    const textW = Math.max(inner * .4, inner - nameCol - fs * 3.2);
+    list.forEach(r => {
+      T("700 " + fs + "px " + MONO, INK);
+      const whoW = r.who ? ctx.measureText(r.who).width : 0;
       T(BW + " " + fs + "px " + MONO, INK);
-      ctx.fillText(l, PAD, by);
-      if(i === 0){
-        const startX = PAD + (l ? ctx.measureText(l).width + fs * .55 : 0);
-        const endX = PW - PAD - whoW - (r.who ? fs * .55 : 0);
-        const n = Math.floor((endX - startX + gap) / step);
-        ctx.globalAlpha = .75;
-        for(let k = 0; k < n; k++) ctx.fillRect(endX - (n - k) * step + gap, by - fs * .28, dash, thick);
-        ctx.globalAlpha = 1;
-        if(r.who){ T("700 " + fs + "px " + MONO, INK); ctx.textAlign = "right"; ctx.fillText(r.who, PW - PAD, by); ctx.textAlign = "left"; }
-      }
+      const lines = wrap(r.text, textW);
+      lines.forEach((l, i) => {
+        const by = y + fs + i * lh;
+        if(!draw) return;
+        T(BW + " " + fs + "px " + MONO, INK);
+        ctx.fillText(l, PAD, by);
+        if(i === 0){
+          const startX = PAD + (l ? ctx.measureText(l).width + fs * .55 : 0);
+          const endX = PW - PAD - whoW - (r.who ? fs * .55 : 0);
+          const n = Math.floor((endX - startX + gap) / step);
+          ctx.globalAlpha = .75;
+          for(let k = 0; k < n; k++) ctx.fillRect(endX - (n - k) * step + gap, by - fs * .28, dash, thick);
+          ctx.globalAlpha = 1;
+          if(r.who){ T("700 " + fs + "px " + MONO, INK); ctx.textAlign = "right"; ctx.fillText(r.who, PW - PAD, by); ctx.textAlign = "left"; }
+        }
+      });
+      y += lines.length * lh + Math.round(fs * .75);
     });
-    y += lines.length * lh + Math.round(fs * .75);
-  });
+  }
+  const rows = parseLines();
+  leaderRows(rows);
   y += Math.round(PW * .02);
+
+  /* 품목 | 수량 rows get their own section */
+  const items = parseItems();
+  if(items.length){
+    rule("");
+    y += Math.round(PW * .035);
+    leaderRows(items);
+    y += Math.round(PW * .02);
+  }
 
   rule(st.ruleText);
   y += Math.round(PW * .04);
 
-  /* total */
+  /* total — a long value moves under the label instead of running into it */
   if(st.showTotal){
-    const tsz = Math.round(fs * 1.3);
+    let tsz = Math.round(fs * 1.3);
+    const valR = st.totalR || (rows.length + " LINES");
+    T("700 " + tsz + "px " + MONO, INK);
+    let wl = ctx.measureText(st.totalL).width, wr = ctx.measureText(valR).width;
+    if(wl + wr + fs > inner){ tsz = fs; T("700 " + tsz + "px " + MONO, INK); wl = ctx.measureText(st.totalL).width; wr = ctx.measureText(valR).width; }
+    const twoLines = wl + wr + fs > inner;
+    const valLines = twoLines ? wrap(valR, inner) : [valR];
     if(draw){
-      T("700 " + tsz + "px " + MONO, INK);
       ctx.fillText(st.totalL, PAD, y + tsz);
-      ctx.textAlign = "right"; ctx.fillText(st.totalR || (rows.length + " LINES"), PW - PAD, y + tsz); ctx.textAlign = "left";
+      ctx.textAlign = "right";
+      valLines.forEach((v, i) => ctx.fillText(v, PW - PAD, y + tsz + (twoLines ? (i + 1) * tsz * 1.35 : 0)));
+      ctx.textAlign = "left";
     }
-    y += tsz + Math.round(PW * .055);
+    y += tsz + (twoLines ? valLines.length * tsz * 1.35 : 0) + Math.round(PW * .055);
   }
 
   if(st.imgPos === "bottom"){
@@ -1932,6 +2041,24 @@ function layout(draw, PW){
       }
     }
     y += bh + Math.round(PW * .055);
+  }
+
+  /* fine print (* 본 거래는 …) */
+  const notes = String(st.notes || "").split("\n").map(l => l.trim()).filter(Boolean);
+  if(notes.length){
+    const nsz = Math.round(fs * .74), nlh = Math.round(nsz * 1.5);
+    T(BW + " " + nsz + "px " + MONO, INK);
+    notes.forEach(n => {
+      const star = /^\*/.test(n), body = n.replace(/^\*\s*/, "");
+      const ind = star ? ctx.measureText("* ").width : 0;
+      const ls = wrap(body, inner - ind);
+      ls.forEach((l, i) => {
+        if(draw){ if(star && i === 0) ctx.fillText("*", PAD, y + nsz); ctx.fillText(l, PAD + ind, y + nsz); }
+        y += nlh;
+      });
+      y += Math.round(nsz * .35);
+    });
+    y += Math.round(PW * .035);
   }
 
   /* footer */
@@ -1978,7 +2105,7 @@ function note(t){ $("#rcNote").textContent = t; }
 let fontKey = "";
 function fontPromise(){
   if(!document.fonts) return Promise.resolve();
-  const TF = TITLE_FONTS[st.titleFont] || TITLE_FONTS.block, txt = st.title + st.tagline + st.lines + st.label + st.number + st.info + st.ruleText + st.totalL + st.totalR + st.footL + st.footR + ".0123456789";
+  const TF = TITLE_FONTS[st.titleFont] || TITLE_FONTS.block, txt = st.title + st.tagline + st.lines + st.label + st.number + st.info + st.ruleText + st.items + st.notes + st.totalL + st.totalR + st.footL + st.footR + ".0123456789";
   return Promise.all([
     document.fonts.load(TF.w + " 40px " + TF.f, st.title),
     document.fonts.load((BODY_FONTS[st.bodyFont] || BODY_FONTS.type).w + " 20px " + (BODY_FONTS[st.bodyFont] || BODY_FONTS.type).f, txt),
@@ -1995,6 +2122,109 @@ function blob(){
   return fontPromise().catch(() => {}).then(() => { render(); return new Promise(r => canvas.toBlob(r, "image/png")); });
 }
 function fileName(){ return "receipt_" + new Date().toISOString().slice(0,16).replace(/[-:T]/g,"") + ".png"; }
+/* ---------- AI fill ---------- */
+const RC_OOC = `*[OOC: 현재 PC와 NPC의 관계와 상황을 바탕으로 영수증 한 장을 작성하시오. 아래 양식을 그대로 따른다.
+- 줄 맨 앞의 항목 이름(NO. / DATE: / 제목: / 부제: / 품목: / 합계: / TEL. / 안내:)은 바꾸지 않고 그대로 쓴다.
+- 마크다운, 코드블록, 표, 굵은 글씨, 목록 기호, 이모지, HTML, 양식 밖의 설명 문장은 쓰지 않는다.
+- 한 줄에는 한 항목만 쓰고, 한 문장을 두 줄로 나누지 않는다.
+
+NO. 서사와 어울리는 번호
+DATE: 서사 속 날짜와 시간 (YYYY/MM/DD HH:MM 형식)
+제목: 짧은 제목 (15자 이내)
+부제: 한 줄짜리 부제 (20자 이내)
+PC이름: 대사
+NPC이름: 대사
+(대사는 한 줄에 하나씩 4~10줄. 이름은 매 줄 같은 표기로 쓴다.)
+품목: 항목 이름 | 수량과 단위
+(품목은 2~5줄. 항목 이름과 수량 사이에 반드시 | 를 넣는다.)
+합계: 문구와 수치
+TEL. 서사와 어울리는 번호나 짧은 문자 (예: 07-2162-0618, 또는 기억에 남는 숫자)
+안내: 짧은 하단 문구
+(안내는 1~2줄. 한 줄에 한 문장.)
+
+금액 대신 추억, 감정, 시간, 애정, 미련 등 현재 상황에 어울리는 항목과 수치를 창의적으로 쓴다. 대사는 두 사람의 실제 말투와 관계성을 반영한다. 매번 현재 서사에 맞는 새 영수증을 쓴다.]*`;
+$("#rcCopyOoc").addEventListener("click", () => {
+  const done = () => note("OOC 프롬프트를 복사했어요. AI 대화창에 붙여넣으세요.");
+  const fallback = () => {
+    const ta = document.createElement("textarea"); ta.value = RC_OOC; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ note("복사하지 못했어요."); }
+    ta.remove();
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(RC_OOC).then(done, fallback); else fallback();
+});
+/* reads: NO. / DATE: / title + subtitle (plain or in ``` / [ ]) / NAME: line / 품목 수량 table / 합계 : … / TEL. / fine print */
+function parseReceipt(text){
+  const out = { head: [], lines: [], items: [], notes: [] };
+  let inCode = false, section = "head";
+  String(text || "").replace(/\r/g, "").split("\n").forEach(raw => {
+    if(/^\s*```/.test(raw)){ inCode = !inCode; return; }
+    let l = raw.replace(/\*\*|__/g, "").trim();
+    if(!l) return;
+    let m;
+    if(inCode){ out.head.push(l.replace(/^\[\s*|\s*\]$/g, "")); return; }
+    if((m = l.match(/^NO\.?\s*[:：.]?\s*(.+)$/i))){ out.number = "No. " + m[1].trim(); return; }
+    if((m = l.match(/^DATE\s*[:：]\s*(.+)$/i))){ out.date = "DATE: " + m[1].trim(); return; }
+    if((m = l.match(/^TEL\.?\s*[:：]?\s*(.+)$/i))){ out.tel = "TEL. " + m[1].trim(); section = "foot"; return; }
+    if((m = l.match(/^제목\s*[:：]\s*(.+)$/))){ out.title = m[1].replace(/^\[\s*|\s*\]$/g, "").trim(); return; }
+    if((m = l.match(/^부제목?\s*[:：]\s*(.+)$/))){ out.sub = m[1].replace(/^\[\s*|\s*\]$/g, "").trim(); return; }
+    if((m = l.match(/^안내(?:\s*문구)?\s*[:：]\s*(.+)$/))){ out.notes.push("* " + m[1].replace(/^[*※]\s*/, "").trim()); section = "foot"; return; }
+    if((m = l.match(/^품목\s*[:：]\s*(.+)$/))){
+      const it = m[1].trim();
+      if(/[|｜]/.test(it)) out.items.push(it.split(/\s*[|｜]\s*/).slice(0, 2).join(" | "));
+      else { const q = it.match(/^(.+?)\s+(\d[\d.,]*\s*[^\s\d]{0,4}|무기한|∞|무한|영구)$/); out.items.push(q ? q[1] + " | " + q[2] : it); }
+      return;
+    }
+    if((m = l.match(/^(합계|총계|총합|TOTAL|SUM)\s*[:：]\s*(.+)$/i))){ out.totalL = m[1] + ":"; out.totalR = m[2].trim(); section = "after"; return; }
+    if(/^품목(\s|$|\s*[:：]\s*$)/.test(l)){ section = "items"; return; }
+    if(section === "foot"){
+      if(/^[*※]/.test(l) || !out.notes.length) out.notes.push(l.replace(/^※/, "*"));
+      else out.notes[out.notes.length - 1] += " " + l;           /* a sentence broken over two lines */
+      return;
+    }
+    if(section === "items"){
+      if(/[|｜]/.test(l)){ out.items.push(l.split(/\s*[|｜]\s*/).slice(0, 2).join(" | ")); return; }
+      const q = l.match(/^(.+?)\s+(\d[\d.,]*\s*[^\s\d]{0,4}|무기한|∞|무한|영구)$/) || l.match(/^(.+)\s+(\S+)$/);
+      out.items.push(q ? q[1].trim() + " | " + q[2].trim() : l);
+      return;
+    }
+    if(!/^\[/.test(l) && (m = l.match(/^([^\s:：\[\]()]{1,20}(?:\s[^\s:：\[\]()]{1,10})?)\s*[:：]\s*(.+)$/))){
+      out.lines.push(m[1] + ": " + m[2].trim()); section = "dialogue"; return;
+    }
+    if(section === "head") out.head.push(l.replace(/^\[\s*|\s*\]$/g, ""));
+  });
+  return out;
+}
+function fillReceipt(){
+  const r = parseReceipt($("#rcAiIn").value);
+  if(!r.lines.length && !r.head.length && !r.title){ note("영수증 형식을 찾지 못했어요. 답변을 확인해 주세요."); return false; }
+  /* placeholders copied straight from the prompt ("000 000 0000", "숫자", "YYYY/MM/DD") get real values */
+  const isBlank = v => !v || /^[\s0\-./:()]*$/.test(v) || /숫자|번호|YYYY|MM\/DD|HH:MM|0000\/00/i.test(v);
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const p3 = n => String(n).padStart(3, "0");
+  if(r.number) st.number = isBlank(r.number.replace(/^No\.\s*/i, "")) ? "No. " + String(rnd(0, 999999)).padStart(6, "0") : r.number;
+  if(r.date) st.info = isBlank(r.date.replace(/^DATE:\s*/i, "")) ? today().split("\n")[0].replace(/^Date/, "DATE") : r.date;
+  if(r.tel && isBlank(r.tel.replace(/^TEL\.\s*/i, ""))) r.tel = "TEL. " + p3(rnd(10, 99)) + "-" + p3(rnd(100, 9999)).padStart(4, "0") + "-" + String(rnd(0, 9999)).padStart(4, "0");
+  /* 제목 → 큰 제목, 부제 → 구분선 문구 (***** 부제 *****) */
+  const title = r.title || r.head[0] || "", sub = r.sub || r.head.slice(1).join(" ");
+  if(title) st.title = title;
+  st.ruleText = sub;
+  st.tagline = "";
+  if(r.lines.length) st.lines = r.lines.slice(0, 12).join("\n");
+  st.items = r.items.join("\n");
+  if(r.totalL){ st.totalL = r.totalL; st.totalR = r.totalR; st.showTotal = true; }
+  if(r.tel) st.footL = r.tel;
+  st.notes = r.notes.join("\n");
+  syncUI(); persist(); requestRender();
+  note("영수증을 채웠어요." + (st.title.length > 12 && !st.titleTwo ? " 제목이 길면 ‘제목 두 줄로’를 켜보세요." : ""));
+  return true;
+}
+const rcBox = $("#rcPasteBox"), rcIn = $("#rcAiIn");
+function rcClose(){ rcBox.hidden = true; rcIn.value = ""; }
+$("#rcPasteToggle").addEventListener("click", () => { rcBox.hidden = !rcBox.hidden; if(!rcBox.hidden) rcIn.focus(); });
+$("#rcPasteCancel").addEventListener("click", rcClose);
+$("#rcFill").addEventListener("click", () => { if(fillReceipt()) rcClose(); });
+rcIn.addEventListener("paste", () => setTimeout(() => { if(fillReceipt()) rcClose(); }, 0));
+
 window.__receipt = { render: requestRender, blob: blob, fileName: fileName };
 
 syncUI(); render();
