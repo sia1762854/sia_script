@@ -732,10 +732,10 @@
         <div class="ex-card">
           <h2>글</h2>
           <div class="ex-two ex-row">
-            <div><div class="ex-lbl">제목</div><input type="text" data-k="title" maxlength="60"></div>
-            <div><div class="ex-lbl">한자 · 원어</div><input type="text" data-k="sub" maxlength="60"></div>
+            <div><div class="ex-lbl">제목</div><input type="text" data-k="title" maxlength="60" placeholder="표제어"></div>
+            <div><div class="ex-lbl">한자 · 원어</div><input type="text" data-k="sub" maxlength="60" placeholder="(漢字)"></div>
           </div>
-          <div class="ex-row"><div class="ex-lbl">뜻 <span>한 줄에 하나씩</span></div><textarea data-k="defs"></textarea></div>
+          <div class="ex-row"><div class="ex-lbl">뜻 <span>한 줄에 하나씩</span></div><textarea data-k="defs" placeholder="뜻을 한 줄에 하나씩 적어주세요"></textarea></div>
           <label class="ex-check"><input type="checkbox" data-k="numbered"> 뜻에 번호 매기기 <span style="color:var(--ink-muted);font-size:.76rem">· 사전처럼 보여요</span></label>
           <div class="ex-two ex-row">
             <div><div class="ex-lbl">발음 <span>선택</span></div><input type="text" data-k="pron" maxlength="40" placeholder="궤도합일"></div>
@@ -766,11 +766,11 @@
       <aside class="ex-panel" id="rcPanel">
         <div class="ex-card">
           <h2>대화</h2>
-          <div class="ex-row"><div class="ex-lbl">큰 제목</div><input type="text" data-k="title" maxlength="40"></div>
-          <div class="ex-row"><div class="ex-lbl">작은 문구 <span>제목 아래</span></div><input type="text" data-k="tagline" maxlength="80"></div>
+          <div class="ex-row"><div class="ex-lbl">큰 제목</div><input type="text" data-k="title" maxlength="40" placeholder="제목"></div>
+          <div class="ex-row"><div class="ex-lbl">작은 문구 <span>제목 아래</span></div><input type="text" data-k="tagline" maxlength="80" placeholder="/ 짧은 문구 /"></div>
           <div class="ex-row">
             <div class="ex-lbl">대사 <span>한 줄에 하나씩 · “이름: 대사”</span></div>
-            <textarea data-k="lines" style="min-height:150px"></textarea>
+            <textarea data-k="lines" style="min-height:150px" placeholder="이름: 대사"></textarea>
           </div>
           <div class="ex-btns">
             <button class="sbtn" id="rcImport" type="button">대본 탭에서 대사 가져오기</button>
@@ -783,7 +783,7 @@
             <div><div class="ex-lbl">왼쪽 위</div><input type="text" data-k="label" maxlength="20"></div>
             <div><div class="ex-lbl">오른쪽 위</div><div class="in-dice"><input type="text" data-k="number" maxlength="24"><button class="dice" id="rcRandNo" type="button" title="랜덤 번호">🎲</button></div></div>
           </div>
-          <div class="ex-row"><div class="ex-lbl">정보 줄 <span>“이름: 값” 한 줄에 하나씩 · 비우면 생략</span></div><textarea data-k="info" style="min-height:64px"></textarea></div>
+          <div class="ex-row"><div class="ex-lbl">정보 줄 <span>“이름: 값” 한 줄에 하나씩 · 비우면 생략</span></div><textarea data-k="info" style="min-height:64px" placeholder="Date: 2026/12/21 21:00"></textarea></div>
           <div class="ex-row"><div class="ex-lbl">구분선 문구 <span>***** 문구 ***** · 비우면 별표만</span></div><input type="text" data-k="ruleText" maxlength="30"></div>
           <div class="ex-two ex-row">
             <div><div class="ex-lbl">합계 이름</div><input type="text" data-k="totalL" maxlength="20"></div>
@@ -907,9 +907,9 @@ const DEF = {
   style:"basic", shape:"torn", numbered:false, veil:62,
   zoom:100, px:0, py:0, gray:true, contrast:118, bright:0,
   stripH:34, tear:55, seed:7, paper:"white", ratio:"free",
-  title:"궤도합일", sub:"(軌道合一)",
+  title:"", sub:"",
   pron:"", pos:"",
-  defs:"궤도란 것. 돌고 돌아서 제자리로 돌아오는 것.",
+  defs:"",
   examples:"", related:"",
   footL:"", footR:"", font:"mj", titleSize:92, bodySize:42
 };
@@ -924,6 +924,9 @@ try{
     EXAMPLE_KEYS.forEach(k => st[k] = DEF[k]);
     if(typeof saved.body === "string" && saved.body.indexOf("거울 속의 꽃") !== 0 && !saved.defs) st.defs = saved.body;
   }
+  /* built-in sample text left untouched → clear it (no example text on open) */
+  const OLD_SAMPLE = { title:"궤도합일", sub:"(軌道合一)", defs:"궤도란 것. 돌고 돌아서 제자리로 돌아오는 것." };
+  for(const k in OLD_SAMPLE) if(st[k] === OLD_SAMPLE[k]) st[k] = "";
 }catch(e){}
 function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
 
@@ -1537,11 +1540,11 @@ function today(){
   return "Date: " + d.getFullYear() + "/" + p(d.getMonth()+1) + "/" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes()) + "\nServed by: ONE ORBIT";
 }
 const DEF = {
-  title:"오늘의 대화", tagline:"/ 주고받은 말들을 그대로 적어둡니다 /",
-  lines:"유창: 아메리카노 두 잔이요.\n상덕: 난 라떼 마실래. 오늘은 좀 달달한 게 당기거든.\n유창: 그럼 라떼 하나, 아메리카노 하나로 할게요.",
-  label:"RECEIPT", number:"No. 001256", info:today(),
-  totalL:"TOTAL:", totalR:"", footL:"tel. 730 355 442", footR:"ONE ORBIT",
-  barcode:true, titleFont:"block", titleFill:true, titleInk:true, reg:true, ruleStyle:"star", ruleText:"SHORT TALK", showTotal:true, accent:"#d4202a", paper:"cream", bg:"none", dots:true,
+  title:"", tagline:"",
+  lines:"",
+  label:"RECEIPT", number:"", info:"",
+  totalL:"TOTAL:", totalR:"", footL:"", footR:"ONE ORBIT",
+  barcode:true, titleFont:"block", titleFill:true, titleInk:true, reg:true, ruleStyle:"star", ruleText:"", showTotal:true, accent:"#d4202a", paper:"cream", bg:"none", dots:true,
   width:820, seed:3,
   imgPos:"none", imgH:38, imgY:50, halftone:true, dotSize:6,
   bodyFont:"type", barSeed:12345,
@@ -1562,6 +1565,16 @@ if(!TITLE_FONTS_KEYS.includes(st.titleFont)) st.titleFont = "block";
 if(saved0 && typeof saved0.date === "string" && !("info" in saved0)) st.info = saved0.date.replace(/^DATE:\s*/i, "Date: ");
 if(st.bodyFont === "retro") st.bodyFont = "type";
 if(st.footR === "DAEBON STUDIO") st.footR = "ONE ORBIT";
+/* built-in sample text left untouched → clear it (no example text on open) */
+{
+  const OLD_SAMPLE = {
+    title:"오늘의 대화", tagline:"/ 주고받은 말들을 그대로 적어둡니다 /",
+    lines:"유창: 아메리카노 두 잔이요.\n상덕: 난 라떼 마실래. 오늘은 좀 달달한 게 당기거든.\n유창: 그럼 라떼 하나, 아메리카노 하나로 할게요.",
+    number:"No. 001256", footL:"tel. 730 355 442", ruleText:"SHORT TALK"
+  };
+  for(const k in OLD_SAMPLE) if(st[k] === OLD_SAMPLE[k]) st[k] = "";
+  if(/^Date: \d{4}\/\d\d\/\d\d \d\d:\d\d\nServed by: ONE ORBIT$/.test(st.info) || /^DATE: \d{4}\/\d\d\/\d\d \d\d:\d\d$/.test(st.info)) st.info = "";
+}
 st.dotSize = Math.max(3, Math.min(12, Math.round(st.dotSize) || 6));
 function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
 
@@ -1803,6 +1816,7 @@ function layout(draw, PW){
   /* big title: by default scaled to fill the full width, like a printed logo */
   const TF = TITLE_FONTS[st.titleFont] || TITLE_FONTS.block;
   const regW = 0;
+  if(st.title){
   let ts;
   ctx.font = TF.w + " 100px " + TF.f;
   const w100 = Math.max(1, ctx.measureText(st.title).width);
@@ -1816,6 +1830,7 @@ function layout(draw, PW){
     ctx.textAlign = "center"; ctx.fillText(st.title, PW / 2, y + capH); ctx.textAlign = "left";
   }
   y += Math.round(capH + ts * .32);
+  }
 
   if(st.tagline){
     const tsz = Math.round(fs * .92);
