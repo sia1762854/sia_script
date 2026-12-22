@@ -205,6 +205,9 @@
   .check-row{display:flex;align-items:center;gap:7px;font-size:.84rem;height:32px;}
   .inline-row{display:flex;gap:6px;align-items:center;}
   .preset-row{display:flex;flex-wrap:wrap;gap:8px;width:100%;}
+  .template-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;}
+  .template-tools .info-in{flex:1 1 150px;min-width:140px;}
+  .template-tools select{flex:1 1 150px;min-width:140px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:.84rem;}
   .preset-btn{
     display:flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface-2);
     color:var(--ink);padding:5px 12px 5px 5px;border-radius:9px;font-size:.82rem;font-weight:600;
@@ -243,6 +246,11 @@
   .drag-grip:hover{opacity:1;background:var(--surface-2);}
   .drag-ghost{position:fixed;z-index:100;pointer-events:none;opacity:.92;box-shadow:0 14px 34px rgba(0,0,0,.22);transform:rotate(.6deg);}
   .block-card.drag-src{opacity:.35;}
+  .block-card.is-hidden{opacity:.48;border-style:dashed;}
+  .block-card.is-locked{border-color:var(--accent-2);}
+  .block-card.is-locked .block-tag::after{content:" · 잠김";font-family:inherit;font-weight:500;}
+  .p-prose-dlg{display:block;}
+  .p-prose-name{font-weight:700;}
   .drop-line{height:3px;border-radius:3px;background:var(--accent-2);margin:-6px 0;}
   .block-tag{font-family:'Nanum Gothic Coding', monospace;font-size:.72rem;font-weight:700;letter-spacing:.06em;}
   .block-card[data-type="scene"] .block-tag{color:var(--accent);}
@@ -563,6 +571,16 @@
 
           <div class="set-page" data-page="design">
             <div class="set-grid">
+              <div class="set-sub">내 디자인 템플릿</div>
+              <div class="template-tools">
+                <input type="text" id="templateName" class="info-in" placeholder="템플릿 이름" aria-label="템플릿 이름">
+                <button type="button" class="sbtn primary" id="btnTemplateSave">현재 디자인 저장</button>
+                <select id="templateSelect" aria-label="저장한 디자인 템플릿">
+                  <option value="">저장한 템플릿</option>
+                </select>
+                <button type="button" class="sbtn" id="btnTemplateApply">불러오기</button>
+                <button type="button" class="sbtn" id="btnTemplateDelete">삭제</button>
+              </div>
               <div class="set-sub">노트 종류</div>
               <div class="preset-row" id="presetRow">
                 <div class="range-row preset-opacity" title="줄노트·악보·모눈 무늬의 진하기">
@@ -626,7 +644,7 @@
               <div class="field"><label for="inPaperWidth">용지 너비 <span id="sizeReadout" style="opacity:.7"></span></label><div class="range-row"><input type="range" id="inPaperWidth" min="400" max="1500" step="10" style="width:220px"><span class="size-val" id="inPaperWidthVal"></span></div></div>
               <div class="field"><label for="inPadX">좌우 여백</label><div class="range-row"><input type="range" id="inPadX" min="16" max="200" step="2"><span class="size-val" id="inPadXVal"></span></div></div>
               <div class="field"><label for="inPadY">위아래 여백</label><div class="range-row"><input type="range" id="inPadY" min="16" max="200" step="2"><span class="size-val" id="inPadYVal"></span></div></div>
-              <div class="field"><label for="inNameCol">이름 칸 너비</label><div class="range-row"><input type="range" id="inNameCol" min="50" max="240" step="2"><span class="size-val" id="inNameColVal"></span></div></div>
+              <div class="field"><label for="inNameCol">이름 칸 너비</label><div class="range-row"><input type="range" id="inNameCol" min="0" max="240" step="2"><span class="size-val" id="inNameColVal"></span></div></div>
             </div>
             <p class="set-note">높이는 내용 길이에 맞춰 자동으로 늘어나요. 글자 크기는 그대로라, 너비를 넓히면 한 줄에 더 많이 들어가요.</p>
           </div>
@@ -1586,7 +1604,19 @@ canvas.addEventListener("wheel", e => {
 
 /* ---------- export (used by the app bar buttons) ---------- */
 function blob(){
-  return fontPromise().catch(() => {}).then(() => { render(); return new Promise(r => canvas.toBlob(r, "image/png")); });
+  return fontPromise().catch(() => {}).then(() => {
+    render();
+    const out = document.createElement("canvas");
+    out.width = canvas.width * 2;
+    out.height = canvas.height * 2;
+    const outCtx = out.getContext("2d");
+    outCtx.imageSmoothingEnabled = true;
+    outCtx.imageSmoothingQuality = "high";
+    outCtx.drawImage(canvas, 0, 0, out.width, out.height);
+    return new Promise((resolve, reject) => {
+      out.toBlob(b => b ? resolve(b) : reject(new Error("PNG export failed")), "image/png");
+    });
+  });
 }
 function fileName(){ return ("dictionary_" + new Date().toISOString().slice(0,16).replace(/[-:T]/g,"")) + ".png"; }
 
@@ -2075,14 +2105,14 @@ function layout(draw, PW){
 }
 
 let PWNOW = 820;
-const SC = 2;
+const SC = 3;
 function render(){
   const PW = 820; PWNOW = PW;
   const M = st.bg === "none" ? 0 : Math.round(PW * st.margin / 100);
   ctx.font = "400 20px " + MONO;
   const PH = layout(false, PW);
   const W = PW + M*2, H = PH + M*2;
-  /* laid out at 820 wide, saved at 2× (1640px) for a crisp PNG */
+  /* laid out at 820 wide, saved at 3× (2460px) for a crisp PNG */
   if(canvas.width !== W * SC || canvas.height !== H * SC){ canvas.width = W * SC; canvas.height = H * SC; }
   ctx.setTransform(1,0,0,1,0,0);
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -3021,6 +3051,12 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(requestRend
     tag.textContent = block.type === "image" && block.torn ? "찢긴 이미지" : ({ scene: "장면", situation: "지문", dialogue: "대사", image: "이미지", line: "라인" }[block.type] || "");
     var controls = document.createElement("div");
     controls.className = "block-controls";
+    controls.appendChild(makeIconBtn(block.hidden ? "숨김 해제" : "미리보기·PNG에서 숨기기", block.hidden ? "◉" : "◌", function(){
+      block.hidden = !block.hidden; renderEditor(); renderPreview(); saveState();
+    }, false, block.hidden ? "on" : ""));
+    controls.appendChild(makeIconBtn(block.locked ? "잠금 해제" : "편집 잠금", block.locked ? "🔒" : "🔓", function(){
+      block.locked = !block.locked; renderEditor(); renderPreview(); saveState();
+    }, false, block.locked ? "on" : ""));
     var styleBtn = null;
     if(isTextBlock(block) || block.type === "line"){
       styleBtn = makeIconBtn("글자·박스 스타일", "Aa", function(){
@@ -3038,6 +3074,8 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(requestRend
     left.appendChild(grip); left.appendChild(tag);
     head.appendChild(left); head.appendChild(controls);
     card.appendChild(head);
+    if(block.hidden) card.classList.add("is-hidden");
+    if(block.locked) card.classList.add("is-locked");
 
     function onChange(){ renderPreview(); saveState(); }
     function ctrlEnter(e){
@@ -3115,6 +3153,12 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(requestRend
       card.appendChild(buildStylePanel(block, function(){
         if(styleBtn) styleBtn.classList.toggle("on", true);
       }));
+    }
+    if(block.locked){
+      Array.prototype.forEach.call(card.querySelectorAll("input, textarea, select"), function(el){ el.disabled = true; });
+      Array.prototype.forEach.call(card.querySelectorAll("button"), function(el){ if(!el.closest(".block-controls")) el.disabled = true; });
+      var gripEl = card.querySelector(".drag-grip");
+      if(gripEl){ gripEl.style.pointerEvents = "none"; gripEl.style.opacity = ".2"; }
     }
     return card;
   }
@@ -3487,11 +3531,13 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(requestRend
       html += '<p class="p-empty">작성한 대본이 여기에 표시됩니다.</p>';
     }
 
-    var prev = null, sceneCount = 0, dialogueCount = 0;
+    var prev = null, prevBlock = null, sceneCount = 0, dialogueCount = 0;
     var fixedH = minPaperH() > 0;
     if(fixedH) html = '<div style="flex:1 1 0"></div>' + html;
     state.blocks.forEach(function(b){
-      var gap = gapBefore(prev, b.type, fs);
+      if(b.hidden) return;
+      var sameNarrationBox = prevBlock && prevBlock.type === "situation" && b.type === "situation" && hasBox(prevBlock) && hasBox(b) && st(prevBlock).box === st(b).box && effColor(prevBlock) === effColor(b);
+      var gap = sameNarrationBox ? 0 : gapBefore(prev, b.type, fs);
       if(isTextBlock(b)){
         var size = effSize(b), col = effColor(b), base = blockBase(b), br = blockBlurR(b), geo = blockGeo(b);
         var box = hasBox(b), bp = boxPad(size), align = effAlign(b), kind = st(b).box;
@@ -3499,7 +3545,7 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(requestRend
         var css = "margin-top:" + r2(gap) + "px;font-size:" + size + "px;color:" + col + ";";
         if(box){
           ml -= bp.x; mr -= bp.x;
-          css += "padding:" + bp.y + "px " + bp.x + "px;border-radius:6px;";
+          css += "padding:" + bp.y + "px " + bp.x + "px;border-radius:" + (b.type === "situation" ? "0" : "6px") + ";";
           if(boxFill(kind)) css += "background:" + hexWithAlpha(col, 0.08) + ";";
           if(boxStroke(kind)) css += "outline:1.5px " + (kind === "dashed" ? "dashed" : "solid") + " " + hexWithAlpha(col, 0.55) + ";outline-offset:-1.5px;";
         }
@@ -3513,9 +3559,11 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(requestRend
           inner = '<div class="p-text">' + (runsToHtml(parseInline(b.text || "", base), col, br) || "&#8203;") + "</div>";
         } else {
           dialogueCount++;
-          inner = '<div class="p-dlg" style="grid-template-columns:' + S.nameCol + 'px minmax(0,1fr)">' +
-                  '<span class="p-name">' + runsToHtml(parseInline(b.name || "", { bold: true, italic: base.italic, blur: base.blur }), col, br) + "</span>" +
-                  '<span class="p-line">' + (runsToHtml(parseInline(b.dialogue || "", base), col, br) || "&#8203;") + "</span></div>";
+          inner = S.nameCol <= 0
+            ? '<div class="p-text p-prose-dlg">' + (b.name ? '<span class="p-prose-name">' + runsToHtml(parseInline(b.name, { bold: true, italic: base.italic, blur: base.blur }), col, br) + ': </span>' : '') + (runsToHtml(parseInline(b.dialogue || "", base), col, br) || "&#8203;") + "</div>"
+            : '<div class="p-dlg" style="grid-template-columns:' + S.nameCol + 'px minmax(0,1fr)">' +
+              '<span class="p-name">' + runsToHtml(parseInline(b.name || "", { bold: true, italic: base.italic, blur: base.blur }), col, br) + "</span>" +
+              '<span class="p-line">' + (runsToHtml(parseInline(b.dialogue || "", base), col, br) || "&#8203;") + "</span></div>";
         }
         html += '<div class="p-block" style="' + css + '">' + inner + "</div>";
       } else if(b.type === "image"){
@@ -3542,7 +3590,7 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(requestRend
         html += '<div class="p-block" style="margin-top:' + r2(gap) + "px;height:" + r2(fs * 0.3) + "px;border-top:" +
                 (ls.lineWidth || 1) + "px " + (ls.lineStyle || "solid") + " " + hexWithAlpha(S.color, (ls.lineOpacity || 30) / 100) + '"></div>';
       }
-      prev = b.type;
+      prev = b.type; prevBlock = b;
     });
 
     if(S.showFooter && state.blocks.length > 0){
@@ -3759,6 +3807,74 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(requestRend
     syncers.push(function(){ btn.classList.toggle("active", state.style.pattern === pr.pattern); });
   });
 
+  /* personal templates: store design settings and the current script content */
+  var TEMPLATE_KEY = "excerptso-design-templates-v1";
+  var templateNameInput = $("templateName");
+  var templateSelect = $("templateSelect");
+  function readTemplates(){
+    try{
+      var list = JSON.parse(localStorage.getItem(TEMPLATE_KEY) || "[]");
+      return Array.isArray(list) ? list.filter(function(x){ return x && typeof x.name === "string" && x.style; }) : [];
+    }catch(e){ return []; }
+  }
+  function writeTemplates(list){
+    try{ localStorage.setItem(TEMPLATE_KEY, JSON.stringify(list)); return true; }
+    catch(e){ showToast("템플릿 저장 공간이 부족해요."); return false; }
+  }
+  function refreshTemplateSelect(selectedId){
+    var list = readTemplates();
+    templateSelect.innerHTML = '<option value="">저장한 템플릿</option>';
+    list.forEach(function(item){
+      var opt = document.createElement("option");
+      opt.value = item.id; opt.textContent = item.name;
+      templateSelect.appendChild(opt);
+    });
+    if(selectedId) templateSelect.value = selectedId;
+  }
+  $("btnTemplateSave").addEventListener("click", function(){
+    var name = templateNameInput.value.trim();
+    if(!name){ showToast("템플릿 이름을 입력해 주세요."); templateNameInput.focus(); return; }
+    var list = readTemplates();
+    var existing = list.find(function(x){ return x.name.toLowerCase() === name.toLowerCase(); });
+    var id = existing ? existing.id : ("tpl-" + Date.now().toString(36));
+    var item = { id:id, name:name, style:clone(state.style), title:state.title, pairName:state.pairName, characters:clone(state.characters), blocks:clone(state.blocks) };
+    if(existing) list = list.map(function(x){ return x.id === id ? item : x; });
+    else list.push(item);
+    if(writeTemplates(list)){
+      refreshTemplateSelect(id);
+      showToast(existing ? "템플릿을 업데이트했어요." : "디자인 템플릿을 저장했어요.");
+    }
+  });
+  $("btnTemplateApply").addEventListener("click", function(){
+    var id = templateSelect.value;
+    var item = readTemplates().find(function(x){ return x.id === id; });
+    if(!item){ showToast("불러올 템플릿을 선택해 주세요."); return; }
+    Object.keys(DEFAULT_STYLE).forEach(function(k){
+      if(item.style[k] !== undefined) state.style[k] = item.style[k];
+    });
+    if(typeof item.title === "string") state.title = item.title;
+    if(typeof item.pairName === "string") state.pairName = item.pairName;
+    if(Array.isArray(item.characters)) state.characters = clone(item.characters);
+    if(Array.isArray(item.blocks)) state.blocks = clone(item.blocks);
+    renderEditor();
+    if($("inTitle")) $("inTitle").value = state.title || "";
+    syncSettingsUI(); renderPreview(); saveState();
+    showToast("디자인과 제목·내용을 함께 불러왔어요.");
+  });
+  $("btnTemplateDelete").addEventListener("click", function(){
+    var id = templateSelect.value;
+    if(!id){ showToast("삭제할 템플릿을 선택해 주세요."); return; }
+    var list = readTemplates();
+    var item = list.find(function(x){ return x.id === id; });
+    if(!item) return;
+    if(!window.confirm('"' + item.name + '" 템플릿을 삭제할까요?')) return;
+    if(writeTemplates(list.filter(function(x){ return x.id !== id; }))){
+      refreshTemplateSelect();
+      showToast("템플릿을 삭제했어요.");
+    }
+  });
+  refreshTemplateSelect();
+
   var settingsPanel = $("settingsPanel"), openPage = null;
   var setTabs = document.querySelectorAll(".set-tab");
   function showSetPage(name){
@@ -3956,7 +4072,7 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(requestRend
       var padTop = padTopOf(), padBottom = padBottomOf();
       var contentW = W - 2 * padX;
       var scratch = document.createElement("canvas").getContext("2d");
-      var y = padTop, prev = null, ops = [], sceneCount = 0, dialogueCount = 0;
+      var y = padTop, prev = null, prevBlock = null, ops = [], sceneCount = 0, dialogueCount = 0;
 
       var titleText = (state.title || "").trim();
       if(titleText){
@@ -3967,7 +4083,9 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(requestRend
       }
 
       state.blocks.forEach(function(b){
-        y += gapBefore(prev, b.type, fs);
+        if(b.hidden) return;
+        var sameNarrationBox = prevBlock && prevBlock.type === "situation" && b.type === "situation" && hasBox(prevBlock) && hasBox(b) && st(prevBlock).box === st(b).box && effColor(prevBlock) === effColor(b);
+        y += sameNarrationBox ? 0 : gapBefore(prev, b.type, fs);
         if(isTextBlock(b)){
           var size = effSize(b), lh = size * LH, col = effColor(b), base = blockBase(b), br = blockBlurR(b), geo = blockGeo(b);
           var box = hasBox(b), bp = boxPad(size), align = effAlign(b), kind = st(b).box;
@@ -3975,12 +4093,19 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(requestRend
           if(box) y += bp.y;
           if(b.type === "dialogue"){
             dialogueCount++;
-            var nl = wrapTokens(scratch, toTokens(parseInline(b.name || "", { bold: true, italic: base.italic, blur: base.blur })), NC, size);
-            var lw = geo.x1 - geo.x0 - NC;
-            var ll = wrapTokens(scratch, toTokens(parseInline(b.dialogue || "", base)), lw, size);
-            textOps.push({ kind: "text", x: geo.x0, w: NC, y: y, lines: nl, size: size, lh: lh, color: col, blurR: br, align: "left" });
-            textOps.push({ kind: "text", x: geo.x0 + NC, w: lw, y: y, lines: ll, size: size, lh: lh, color: col, blurR: br, align: "left" });
-            h = Math.max(nl.length, ll.length, 1) * lh;
+            if(NC <= 0){
+              var proseText = (b.name ? b.name + ": " : "") + (b.dialogue || "");
+              var proseLines = wrapTokens(scratch, toTokens(parseInline(proseText, base)), geo.x1 - geo.x0, size);
+              textOps.push({ kind: "text", x: geo.x0, w: geo.x1 - geo.x0, y: y, lines: proseLines, size: size, lh: lh, color: col, blurR: br, align: "left" });
+              h = Math.max(proseLines.length, 1) * lh;
+            } else {
+              var nl = wrapTokens(scratch, toTokens(parseInline(b.name || "", { bold: true, italic: base.italic, blur: base.blur })), NC, size);
+              var lw = geo.x1 - geo.x0 - NC;
+              var ll = wrapTokens(scratch, toTokens(parseInline(b.dialogue || "", base)), lw, size);
+              textOps.push({ kind: "text", x: geo.x0, w: NC, y: y, lines: nl, size: size, lh: lh, color: col, blurR: br, align: "left" });
+              textOps.push({ kind: "text", x: geo.x0 + NC, w: lw, y: y, lines: ll, size: size, lh: lh, color: col, blurR: br, align: "left" });
+              h = Math.max(nl.length, ll.length, 1) * lh;
+            }
           } else {
             if(b.type === "scene") sceneCount++;
             var txt = b.type === "scene" ? "#" + (b.heading || "") : (b.text || "");
@@ -3991,7 +4116,7 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(requestRend
           y += h;
           if(box){
             y += bp.y;
-            ops.push({ kind: "box", x: geo.x0 - bp.x, y: top, w: geo.x1 - geo.x0 + 2 * bp.x, h: y - top, style: kind, color: col });
+            ops.push({ kind: "box", x: geo.x0 - bp.x, y: top, w: geo.x1 - geo.x0 + 2 * bp.x, h: y - top, style: kind, color: col, radius: b.type === "situation" ? 0 : 6 });
           }
           ops.push.apply(ops, textOps);
         } else if(b.type === "image"){
@@ -4003,7 +4128,7 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(requestRend
           ops.push({ kind: "line", x: padX, y: y, w: contentW, width: ls.lineWidth || 1, style: ls.lineStyle || "solid", alpha: (ls.lineOpacity || 30) / 100 });
           y += fs * 0.3;
         }
-        prev = b.type;
+        prev = b.type; prevBlock = b;
       });
 
       var footerY = null, minH = minPaperH();
@@ -4023,9 +4148,9 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(requestRend
       var H = Math.max(40, Math.ceil(y));
 
       var sp = S.stagePad, cw = W + 2 * sp, ch = H + 2 * sp;
-      /* keep within the canvas-size limits of mobile Safari (~16.7M pixels) */
-      var scale = 2;
-      scale = Math.min(scale, Math.sqrt(16000000 / (cw * ch)));
+      /* High-resolution export: render at 3x, with a memory-safe pixel cap. */
+      var scale = 3;
+      scale = Math.min(scale, Math.sqrt(24000000 / (cw * ch)));
       var canvas = document.createElement("canvas");
       canvas.width = Math.round(cw * scale);
       canvas.height = Math.round(ch * scale);
@@ -4061,10 +4186,10 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(requestRend
           drawTextOp(ctx, op, scale);
         } else if(op.kind === "box"){
           ctx.save();
-          ctx.beginPath(); roundRectPath(ctx, op.x, op.y, op.w, op.h, 6);
+          ctx.beginPath(); roundRectPath(ctx, op.x, op.y, op.w, op.h, op.radius == null ? 6 : op.radius);
           if(boxFill(op.style)){ ctx.fillStyle = hexWithAlpha(op.color, 0.08); ctx.fill(); }
           if(boxStroke(op.style)){
-            ctx.beginPath(); roundRectPath(ctx, op.x + 0.75, op.y + 0.75, op.w - 1.5, op.h - 1.5, 5.5);
+            ctx.beginPath(); roundRectPath(ctx, op.x + 0.75, op.y + 0.75, op.w - 1.5, op.h - 1.5, op.radius == null ? 5.5 : Math.max(0, op.radius - 0.75));
             ctx.strokeStyle = hexWithAlpha(op.color, 0.55); ctx.lineWidth = 1.5;
             if(op.style === "dashed") ctx.setLineDash([5, 4]);
             ctx.stroke();
