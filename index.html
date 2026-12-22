@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>발췌소</title>
+<title>샤췌기</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3914,7 +3914,9 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(requestRend
     } else {
       clearTimeout(clearTimer);
       clearArmed = false; btnClear.textContent = "🗑 전체 삭제"; btnClear.classList.remove("armed");
-      state.blocks = []; openStyles = {};
+      /* 전체 삭제는 잠금된 블록을 보존하고 나머지만 삭제 */
+      state.blocks = state.blocks.filter(function(block){ return !!block.locked; });
+      openStyles = {};
       renderEditor(); renderPreview(); saveState();
     }
   });
