@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bagel+Fat+One&family=Gasoek+One&family=Hahmlet:wght@700;800&family=IBM+Plex+Mono:wght@400;600;700&family=Space+Mono:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Gothic:wght@400;700;800&family=Nanum+Gothic+Coding:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bagel+Fat+One&family=Gasoek+One&family=Hahmlet:wght@700;800&family=IBM+Plex+Mono:wght@400;600;700&family=Space+Mono:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&family=Nanum+Gothic:wght@400;700;800&family=Nanum+Gothic+Coding:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#eceee8; --surface:#ffffff; --surface-2:#f5f5f1; --border:#dcdcd4;
@@ -664,6 +664,51 @@
   .template-tools .tpl-list{flex:1 1 0;width:auto;min-width:0;max-height:88px;padding:0 1px 1px;}
   @media (max-width:620px){ .template-tools{flex-wrap:wrap;} .template-tools .info-in{flex:1 1 120px;} .template-tools .tpl-list{flex:1 1 100%;} }
   .size-ctl input[type="range"]{width:130px !important;}
+  .face{display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.82rem;background-size:cover;background-position:center;}
+  .pick-pv.round.face{border-radius:50%;} .tpl-use i.face{border-radius:50%;border:0;line-height:1;}
+  .saved-tag{font-size:.72rem;color:var(--ink-muted);white-space:nowrap;}
+  .rz::after{display:none;}
+  .block-card{padding-top:0;overflow:hidden;}
+  .block-head{margin:0 -10px 1px -12px;padding:5px 8px 5px 10px;background:var(--surface-2);border-bottom:1px solid var(--border);cursor:pointer;flex-wrap:nowrap;}
+  .block-head:hover{background:color-mix(in srgb, var(--surface-2) 90%, var(--ink));}
+  .block-head .type-seg{background:none;padding:0;}
+  .block-head .icon-btn{background:var(--surface);}
+  .block-card.is-folded{padding:0 10px 0 12px;} .block-card.is-folded .block-head{border-bottom:0;margin-bottom:0;padding:4px 8px 4px 10px;}
+  .block-card > .fmt-bar{justify-content:flex-start;margin:0;}
+  @media (max-width:520px){ .block-card:not(.is-folded) .block-head-left{width:auto;} .type-seg button{padding:3px 5px;} .block-head{gap:3px;} }
+  .pk-fx{justify-content:flex-start;margin:0 0 6px;gap:3px;} .pk-fx .fmt-btn{min-width:29px;height:28px;font-size:.8rem;}
+  .hl-ico{padding:1px 3px;border-radius:2px;color:#17171a;font-weight:700;font-size:.74rem;}
+  .hl-col{width:16px;height:28px;margin:0 3px 0 -2px;padding:0;border:1px solid var(--border);border-radius:5px;background:none;overflow:hidden;cursor:pointer;} .hl-col::-webkit-color-swatch-wrapper{padding:0;} .hl-col::-webkit-color-swatch{border:0;}
+  .pk-ed{margin:0 0 13px;padding:10px 11px 8px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);} .pk-ed.on{border-color:var(--ink);}
+  .pk-top{display:flex;align-items:center;gap:8px;} .pk-top .info-in{flex:1 1 0;background:var(--surface);} .pk-top .tint input{width:30px;height:30px;}
+  .pk-face{position:relative;flex:none;width:48px;height:48px;border-radius:50%;cursor:pointer;overflow:hidden;font-size:1.05rem;} .pk-face:focus-within{outline:2px solid var(--accent-2);outline-offset:2px;}
+  .pk-sub{display:flex;flex-wrap:wrap;gap:2px 11px;margin-top:5px;} .pk-sub .link-btn{cursor:pointer;} #pkDel{margin-left:auto;}
+  .pk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;} .pk-chips:empty{margin:0;}
+  .pk-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 12px 4px 4px;font-size:.83rem;font-weight:600;}
+  .pk-chip:hover{border-color:var(--ink-muted);} .pk-chip.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);} .pk-chip.new{border-style:dashed;} .pk-chip i{width:27px;height:27px;border-radius:50%;}
+  .fmt-btn.redact-char{gap:2px;} .fmt-btn.redact-char span{width:6px;height:7px;border-radius:0;}
+  .pk-face{border:0;padding:0;font-family:inherit;}
+  .pk-chip{padding:0;gap:0;overflow:hidden;} .pk-chip button{border:0;background:none;color:inherit;font:inherit;display:inline-flex;align-items:center;}
+  .pk-ins{gap:7px;padding:4px 4px 4px 4px;} .pk-ins:hover{background:var(--surface-2);} .pk-pen{align-self:stretch;padding:0 10px 0 6px;color:var(--ink-muted) !important;} .pk-pen:hover{color:var(--ink) !important;background:var(--surface-2) !important;}
+  .pk-pop{position:fixed;z-index:60;min-width:178px;max-height:min(420px,80vh);overflow:auto;padding:5px;background:var(--surface);border:1px solid var(--border);border-radius:13px;box-shadow:0 14px 36px rgba(20,20,25,.2);}
+  .pk-pop button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;color:var(--ink);text-align:left;font-size:.84rem;font-weight:550;padding:6px 9px;min-height:36px;border-radius:8px;} .pk-pop button:hover{background:var(--surface-2);}
+  .pk-pop button.on{font-weight:750;} .pk-pop button.on::after{content:"✓";margin-left:auto;} .pk-pop i{width:24px;height:24px;border-radius:50%;font-size:.72rem;} .pop-h{padding:6px 9px 4px;font-size:.72rem;color:var(--ink-muted);} .pk-pop hr{border:0;border-top:1px solid var(--border);margin:4px 6px;}
+  .crop{border:0;border-radius:18px;padding:18px 20px 16px;width:320px;max-width:94vw;background:var(--surface);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.3);} .crop::backdrop{background:rgba(18,18,20,.5);}
+  .crop h2{margin:0 0 12px;font-size:1rem;letter-spacing:-.02em;} .crop canvas{display:block;width:280px;max-width:100%;aspect-ratio:1;border-radius:12px;cursor:grab;touch-action:none;} .crop canvas:active{cursor:grabbing;}
+  .crop-z{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.8rem;} .crop-z input{flex:1;} .crop p{margin:6px 0 12px;font-size:.76rem;color:var(--ink-muted);} .crop-b{display:flex;justify-content:flex-end;gap:7px;}
+  .pk-wrap{position:relative;} #pkText{display:block;padding:8px 10px 8px 32px;font-size:.88rem;line-height:1.75;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;letter-spacing:normal;scrollbar-width:thin;}
+  .pk-mir{position:absolute;inset:0 0 auto 0;overflow:hidden;pointer-events:none;border:1px solid transparent;border-radius:7px;z-index:1;}
+  .pk-mir > div{box-sizing:border-box;padding:8px 10px 8px 32px;font-size:.88rem;line-height:1.75;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;letter-spacing:normal;color:transparent;}
+  .pk-mir > div > div{position:relative;}
+  .ln-who{pointer-events:auto;cursor:pointer;--b:color-mix(in srgb, var(--c) 17%, var(--surface));background:var(--b);box-shadow:0 0 0 3px var(--b);border-radius:4px;color:color-mix(in srgb, var(--c) 78%, var(--ink));-webkit-user-select:none;user-select:none;} .ln-who:hover{--b:color-mix(in srgb, var(--c) 32%, var(--surface));}
+  .ln-add{pointer-events:auto;position:absolute;left:-26px;top:.22em;width:19px;height:19px;padding:0;border:1px dashed var(--border);border-radius:50%;background:none;color:var(--ink-muted);font-size:.78rem;line-height:1;opacity:.65;} .ln-add:hover{opacity:1;border-color:var(--ink);color:var(--ink);}
+  .memo-pop{position:fixed;z-index:60;width:236px;padding:9px;background:var(--surface);border:1px solid var(--border);border-radius:13px;box-shadow:0 14px 36px rgba(20,20,25,.22);}
+  .memo-pop > div{display:flex;gap:7px;align-items:center;} .memo-pop textarea{flex:1;min-width:0;resize:none;border:1px solid var(--border);border-radius:9px;background:var(--surface-2);color:var(--ink);padding:5px 9px;font:400 1.15rem/1.15 "Nanum Pen Script","Gowun Dodum",cursive;}
+  .memo-pop input[type="color"]{flex:none;width:30px;height:30px;padding:0;border:1px solid var(--border);border-radius:50%;overflow:hidden;background:none;cursor:pointer;} .memo-pop input::-webkit-color-swatch-wrapper{padding:0;} .memo-pop input::-webkit-color-swatch{border:0;}
+  .memo-b{justify-content:space-between;margin-top:7px;} .memo-b .sbtn{padding:5px 12px;}
+  .ln-box{background:color-mix(in srgb, var(--ink) 6%, transparent);box-shadow:-5px 0 0 color-mix(in srgb, var(--ink) 6%, transparent);}
+  .pk-pic{display:flex;align-items:flex-start;gap:10px;padding:0 0 10px;margin-bottom:10px;border-bottom:1px solid var(--border);} .pk-pic .pick-pv{width:54px;height:54px;border-radius:9px;}
+  .pk-pic > div{flex:1;min-width:0;font-size:.82rem;} .pk-pic label{display:flex;align-items:center;gap:9px;margin-top:3px;font-size:.76rem;color:var(--ink-muted);} .pk-pic input{flex:1;min-width:0;}
 </style>
 </head>
 <body>
@@ -673,6 +718,7 @@
       <h1>샤췌소</h1>
     </div>
     <nav class="mode-tabs" role="tablist" aria-label="작업 종류">
+      <button class="mode-tab" role="tab" data-mode="pick" aria-selected="false">발췌</button>
       <button class="mode-tab" role="tab" data-mode="script" aria-selected="true">대본</button>
       <button class="mode-tab" role="tab" data-mode="excerpt" aria-selected="false">사전</button>
       <button class="mode-tab" role="tab" data-mode="receipt" aria-selected="false">영수증</button>
@@ -1113,6 +1159,81 @@
     </div>
   </section>
 
+  <!-- ================= 발췌 ================= -->
+  <section id="modePick" hidden>
+    <div class="ex-wrap">
+      <div class="ex-left">
+        <div class="ex-stage tall"><canvas width="600" height="300" aria-label="발췌 미리보기"></canvas></div>
+        <p class="ex-note" role="status" aria-live="polite"></p>
+      </div>
+      <aside class="ex-panel">
+        <div class="ex-card">
+          <h2>글</h2>
+          <div class="fmt-bar pk-fx" role="toolbar" aria-label="글자 효과">
+            <button type="button" class="fmt-btn b" data-fx="bold" title="두껍게 (**글자**)" aria-label="두껍게">B</button>
+            <button type="button" class="fmt-btn i" data-fx="italic" title="기울기 (//글자//)" aria-label="기울기">I</button>
+            <button type="button" class="fmt-btn" data-fx="line" title="밑줄 (++글자++)" aria-label="밑줄"><u>U</u></button>
+            <button type="button" class="fmt-btn" data-fx="hl" title="형광펜 (==글자==)" aria-label="형광펜"><span class="hl-ico" id="pkHlIco">가</span></button>
+            <input type="color" class="hl-col" data-k="hl" title="형광펜 색" aria-label="형광펜 색">
+            <button type="button" class="fmt-btn pc" data-fx="under" title="빨간 색연필 밑줄 (__글자__)" aria-label="색연필 밑줄"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke-linecap="round"><path d="M6 11.5L10 3l4 8.5M7.3 9h5.4" stroke="currentColor" stroke-width="1.5"/><path d="M3 16.5c4-1.2 9 .8 14-.6" stroke="#d3342b" stroke-width="2.2"/></svg></button>
+            <button type="button" class="fmt-btn pc" data-fx="circle" title="빨간 색연필 동그라미 (@@글자@@)" aria-label="색연필 동그라미"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke-linecap="round"><path d="M7.5 12.5L10 7l2.5 5.5M8.3 11h3.4" stroke="currentColor" stroke-width="1.4"/><path d="M5 4.5C9 1.5 18 3 18 10s-8 8-12 6.5S1 9 6 3.5" stroke="#d3342b" stroke-width="1.9"/></svg></button>
+            <button type="button" class="fmt-btn redact" data-fx="box" title="네모박스로 가리기, 이어서 ([[글자]])" aria-label="네모박스"><span></span></button>
+            <button type="button" class="fmt-btn redact-char" data-fx="boxes" title="네모박스로 가리기, 한 글자씩 ({{글자}})" aria-label="네모박스 한 글자씩"><span></span><span></span><span></span></button>
+            <button type="button" class="fmt-btn blur" data-fx="blur" title="블러 (||글자||)" aria-label="블러"><span>블러</span></button>
+          </div>
+          <div class="ex-row"><div class="pk-wrap"><div class="pk-mir" id="pkMir"><div></div></div><textarea id="pkText" data-k="lines" spellcheck="false" style="min-height:260px" aria-label="발췌할 글" placeholder="여기에 글을 붙여넣으세요.&#10;대사와 지문을 알아서 나눠 드려요."></textarea></div>
+          </div>
+          <p class="ex-hint">이름이나 줄 앞의 +를 누르면 인물·박스로 바꿀 수 있어요. 미리보기를 누르면 그 자리에 손글씨 메모를 써요.</p>
+          <div class="ex-btns" style="align-items:center"><button class="sbtn primary" id="pkSplit" type="button">대사·지문 나누기</button><button class="link-btn" id="pkUndo" type="button" hidden>원문으로 되돌리기</button></div>
+        </div>
+        <div class="ex-card">
+          <h2>인물</h2>
+          <div class="ex-row"><div class="ex-lbl">대사 옆 표시</div><div class="seg" data-seg="mark"><button type="button" data-v="profile">프로필</button><button type="button" data-v="bar">색 막대</button><button type="button" data-v="none">이름만</button></div></div>
+          <div class="pk-ed" id="pkEd">
+            <div class="ex-lbl" id="pkEdTitle">인물 추가</div>
+            <div class="pk-top">
+              <button type="button" class="pk-face face" id="pkFace"><b>+</b></button><input type="file" id="pkFile" accept="image/*" hidden>
+              <input type="text" id="pkName" class="info-in" maxlength="20" placeholder="이름" aria-label="인물 이름">
+              <span class="tint"><input type="color" id="pkColor" title="인물 색" aria-label="인물 색"></span>
+              <button type="button" class="sbtn primary" id="pkDone">추가</button>
+            </div>
+            <div class="pk-sub">
+              <label class="link-btn" for="pkFile" id="pkPhotoTxt">사진 넣기</label>
+              <button type="button" class="link-btn" id="pkNoPhoto">사진 빼기</button>
+              <button type="button" class="link-btn" id="pkCancel">취소</button>
+              <button type="button" class="link-btn" id="pkDel">삭제</button>
+            </div>
+          </div>
+          <div class="ex-lbl" id="pkInLbl">글에 나온 인물 <span>누르면 커서 자리에 넣기 · 연필은 수정</span></div>
+          <div class="pk-chips" id="pkPeople"></div>
+          <div class="ex-lbl" id="pkSavedLbl">저장한 인물</div>
+          <div class="pk-chips" id="pkSaved"></div>
+        </div>
+        <div class="ex-card">
+          <h2>디자인</h2>
+          <div class="ex-lbl">배경색 <span>글자색은 자동으로 맞춰져요</span></div>
+          <div class="swatches" style="align-items:center">
+            <button class="sw" type="button" data-bg="#fbfaf7" style="background:#fbfaf7" aria-label="흰색"></button>
+            <button class="sw" type="button" data-bg="#efe9dc" style="background:#efe9dc" aria-label="미색"></button>
+            <button class="sw" type="button" data-bg="#e3e9ee" style="background:#e3e9ee" aria-label="연한 파랑"></button>
+            <button class="sw" type="button" data-bg="#1c1d21" style="background:#1c1d21" aria-label="검정"></button>
+            <label class="color-pick"><input type="color" data-k="bg" aria-label="배경색 직접 고르기"><span>직접</span></label>
+          </div>
+          <div class="ex-row"><div class="ex-lbl">글꼴</div><div class="seg" data-seg="font"><button type="button" data-v="mj">명조</button><button type="button" data-v="go">고딕</button><button type="button" data-v="dd">돋움</button></div></div>
+          <div class="ex-row" id="pkBoxRow"><div class="ex-lbl">박스</div><div class="seg" data-seg="box"><button type="button" data-v="fill">채움</button><button type="button" data-v="dash">점선</button><button type="button" data-v="line">실선</button></div></div>
+          <div class="ex-row"><label for="pkFs">글자 크기<output data-out="fs"></output></label><input type="range" id="pkFs" data-k="fs" min="13" max="26" step="1"></div>
+          <div class="ex-row"><label for="pkW">너비<output data-out="w"></output></label><input type="range" id="pkW" data-k="w" min="400" max="900" step="10"></div>
+        </div>
+        <div class="ex-card" id="pkPicCard">
+          <h2>이미지</h2>
+          <div id="pkPics"></div>
+          <p class="ex-hint">미리보기에서 이미지를 끌면 위치, 휠을 굴리면 크기가 바뀌어요.</p>
+          <input type="file" id="pkPicFile" accept="image/*" hidden>
+        </div>
+      </aside>
+    </div>
+  </section>
+
   <!-- ================= 메신저 ================= -->
   <section id="modeMessenger" hidden>
     <div class="ex-wrap">
@@ -1264,6 +1385,19 @@
     </div>
   </section>
 
+  <div class="pk-pop" id="pkPop" hidden></div>
+  <div class="memo-pop" id="memoPop" role="dialog" aria-label="손글씨 메모" hidden>
+    <div><textarea id="memoT" rows="2" maxlength="200" placeholder="손글씨 메모" aria-label="메모 내용"></textarea><input type="color" id="memoC" title="글씨 색" aria-label="글씨 색"></div>
+    <div class="memo-b"><button type="button" class="link-btn" id="memoDel">지우기</button><button type="button" class="sbtn primary" id="memoOk">완료</button></div>
+  </div>
+  <dialog class="crop" id="cropDlg" aria-labelledby="cropT">
+    <h2 id="cropT">프로필 위치·크기</h2>
+    <canvas id="cropCv" tabindex="0" aria-label="끌어서 위치를 옮기고 휠로 크기를 조절해요"></canvas>
+    <label class="crop-z"><span>크기</span><input type="range" id="cropZ" min="100" max="500" step="1"></label>
+    <p>끌어서 위치를, 휠이나 막대로 크기를 맞춰요.</p>
+    <div class="crop-b"><button type="button" class="sbtn" id="cropNo">취소</button><button type="button" class="sbtn primary" id="cropOk">완료</button></div>
+  </dialog>
+
   <dialog class="slice" id="sliceDlg" aria-labelledby="sliceTitle">
     <div class="slice-head">
       <h2 id="sliceTitle">자르기</h2>
@@ -1343,14 +1477,15 @@ function alpha(h, a){ return "rgba(" + rgb(h).join(",") + "," + a + ")"; }
 
 /* ---------- text ---------- */
 function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-function wrap(ctx, text, maxW){
-  var out = [];
+function wrap(ctx, text, maxW, lead){
+  var out = [], full = maxW;
   String(text).split("\n").forEach(function(para){
     var line = "";
     para.split(/(\s+)/).forEach(function(w){
       if(!w) return;
+      maxW = out.length ? full : full - (lead || 0);
       if(ctx.measureText(line + w).width <= maxW){ line += w; return; }
-      if(line.trim()){ out.push(line.replace(/\s+$/, "")); }
+      if(line.trim()){ out.push(line.replace(/\s+$/, "")); maxW = full; }
       line = "";
       if(/^\s+$/.test(w)) return;
       if(ctx.measureText(w).width <= maxW){ line = w; return; }
@@ -1375,6 +1510,13 @@ function copyText(t){
 function loadImg(src){
   return new Promise(function(res){ var im = new Image(); im.onload = function(){ res(im); }; im.onerror = function(){ res(null); }; im.src = src; });
 }
+/* canvas → data URL: JPEG for ordinary pictures, WebP (or PNG) when any part is see-through */
+function encode(c, q){
+  var t = document.createElement("canvas"), k = Math.min(1, 256 / Math.max(c.width, c.height)); t.width = Math.max(1, Math.round(c.width * k)); t.height = Math.max(1, Math.round(c.height * k));
+  var x = t.getContext("2d", { willReadFrequently: true }); x.drawImage(c, 0, 0, t.width, t.height);
+  for(var d = x.getImageData(0, 0, t.width, t.height).data, i = 3; i < d.length; i += 4) if(d[i] < 250){ var u = c.toDataURL("image/webp", q || .9); return u.indexOf("data:image/webp") === 0 ? u : c.toDataURL("image/png"); }
+  return c.toDataURL("image/jpeg", q || .88);
+}
 /* read an image file, shrink it, give back a data URL */
 function fileToDataUrl(file, max){
   if(!file || !/^image\//.test(file.type)) return Promise.reject(new Error("not an image"));
@@ -1385,7 +1527,7 @@ function fileToDataUrl(file, max){
     var s = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement("canvas");
     c.width = Math.max(1, Math.round(im.width * s)); c.height = Math.max(1, Math.round(im.height * s));
     c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-    return c.toDataURL(file.type === "image/png" && max <= 1000 ? "image/png" : "image/jpeg", .88);
+    return encode(c, .88);
   });
 }
 function rr(ctx, x, y, w, h, r){
@@ -1453,10 +1595,22 @@ function pencil(ctx, kind, x, cy, w, size, color, seed){
   }
   ctx.restore();
 }
+/* what a reader would count as characters (also for Hangul that arrives split into jamo) */
+var segm = window.Intl && Intl.Segmenter ? new Intl.Segmenter("ko", { granularity: "grapheme" }) : null;
+function units(t){ return segm ? Array.from(segm.segment(t), function(x){ return x.segment; }) : Array.from(String(t).normalize("NFC")); }
+var BOX = .92;   /* advance of one box, in text sizes; the box itself is .82 wide and .86 tall */
+function boxWidth(ctx, t, size){ return units(t).reduce(function(a, u){ return a + (/\S/.test(u) ? size * BOX : ctx.measureText(u).width); }, 0); }
+function boxDraw(ctx, t, x, cy, size, k){
+  var px = function(v){ return Math.round(v * k) / k; }, w = px(size * .82), h = px(size * .86);
+  units(t).forEach(function(u){ if(/\S/.test(u)){ ctx.fillRect(px(x + size * .05), px(cy - size * .43), w, h); x += size * BOX; } else x += ctx.measureText(u).width; });
+}
+function boxHtml(t, color){
+  return units(t).map(function(u){ return u === "\n" ? "<br>" : /\s/.test(u) ? u : '<span style="display:inline-block;width:.92em;height:.86em;line-height:.86em;vertical-align:-.07em;overflow:hidden;white-space:nowrap;text-indent:0;color:transparent;text-shadow:none;background:linear-gradient(' + color + "," + color + ') center/.82em 100% no-repeat">' + esc(u) + "</span>"; }).join("");
+}
 function strHash(t){ var h = 11; Array.from(t).forEach(function(c){ h = (Math.imul(h, 131) + c.codePointAt(0)) >>> 0; }); return h; }
 function stamp(){ var d = new Date(), p = function(n){ return String(n).padStart(2, "0"); }; return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "_" + p(d.getHours()) + p(d.getMinutes()); }
 return { kvGet: kvGet, kvSet: kvSet, kvDel: kvDel, mix: mix, lum: lum, contrast: contrast, isDark: isDark, inkOn: inkOn, readable: readable, alpha: alpha,
-  esc: esc, wrap: wrap, copyText: copyText, loadImg: loadImg, fileToDataUrl: fileToDataUrl, rr: rr, cover: cover, PHOTO: PHOTO, placeholder: placeholder, armed: armed, pencil: pencil, strHash: strHash, stamp: stamp };
+  esc: esc, wrap: wrap, copyText: copyText, loadImg: loadImg, fileToDataUrl: fileToDataUrl, encode: encode, rr: rr, cover: cover, PHOTO: PHOTO, placeholder: placeholder, armed: armed, pencil: pencil, strHash: strHash, units: units, boxWidth: boxWidth, boxDraw: boxDraw, boxHtml: boxHtml, stamp: stamp };
 })();
 </script>
 <script>
@@ -1581,7 +1735,7 @@ function loadFile(f){
       const s = Math.min(1, 2000 / Math.max(im.width, im.height));
       const c = document.createElement("canvas"); c.width = Math.round(im.width*s); c.height = Math.round(im.height*s);
       c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-      localStorage.setItem(IMG_KEY, c.toDataURL("image/jpeg", .9));
+      localStorage.setItem(IMG_KEY, SC.encode(c, .9));
     }catch(e){ try{ localStorage.removeItem(IMG_KEY); }catch(_){} }
   };
   im.onerror = () => note("이 이미지를 열 수 없어요. 다른 파일을 골라 주세요.");
@@ -1634,7 +1788,6 @@ function frameCanvas(fw, fh, emptyColor){
   const s = Math.max(fw/iw, fh/ih)*z, dw = iw*s, dh = ih*s;
   const maxX = Math.max(0,(dw-fw)/2), maxY = Math.max(0,(dh-fh)/2);
   const dx = (fw-dw)/2 + st.px/100*maxX, dy = (fh-dh)/2 + st.py/100*maxY;
-  o.fillStyle = "#000"; o.fillRect(0,0,fw,fh);
   o.drawImage(src, dx, dy, dw, dh);
   const d = o.getImageData(0,0,fw,fh), a = d.data, con = st.contrast/100, br = st.bright*2.55, gray = st.gray;
   for(let i=0;i<a.length;i+=4){
@@ -1658,6 +1811,7 @@ function drawImageArea(P, top, stripPct, dry){
     if(dry) return y0 + stripH + amp*.5;
     const S = buildStrip(y0, stripH, amp);
     ctx.fillStyle = P.fibre; tracePath(ctx, S.xs, S.ftop, S.fbot); ctx.fill();
+    ctx.fillStyle = P.bg; tracePath(ctx, S.xs, S.top, S.bot); ctx.fill();
     const fh = stripH + amp*2, fy = y0 - amp;
     const f = frameCanvas(W, fh, P.empty);
     ctx.save(); tracePath(ctx, S.xs, S.top, S.bot); ctx.clip(); ctx.drawImage(f.oc, 0, fy, W, fh); ctx.restore();
@@ -2255,7 +2409,7 @@ function loadInto(file, key, set, after){
       const sc = Math.min(1, 1800 / Math.max(im.width, im.height));
       const c = document.createElement("canvas"); c.width = Math.round(im.width*sc); c.height = Math.round(im.height*sc);
       c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-      localStorage.setItem(key, c.toDataURL("image/jpeg", .88));
+      localStorage.setItem(key, window.SC.encode(c, .88));
     }catch(e){ try{ localStorage.removeItem(key); }catch(_){} }
   };
   im.onerror = () => note("이 이미지를 열 수 없어요.");
@@ -2381,6 +2535,7 @@ function drawPhoto(x, y, w, h){
   const o = oc.getContext("2d", { willReadFrequently: true });
   const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
   const s = Math.max(oc.width / iw, oc.height / ih), rw = iw * s, rh = ih * s;
+  if(st.halftone){ o.fillStyle = "#ffffff"; o.fillRect(0, 0, oc.width, oc.height); }
   o.drawImage(img, (oc.width - rw) / 2, (oc.height - rh) * (st.imgY / 100), rw, rh);
   if(!st.halftone){ ctx.drawImage(oc, x, y, w, h); return; }
   const W0 = oc.width, H0 = oc.height, d = o.getImageData(0, 0, W0, H0).data;
@@ -2872,8 +3027,8 @@ function makeTab(o){
   };
   T.changed = function(){ T.sync(); T.persist(); T.draw(); };
   T.draw = function(){ if(!raf) raf = requestAnimationFrame(function(){ raf = 0; T.render(); }); };
-  T.render = function(){
-    var W = o.width(st), H = Math.ceil(o.layout(T, false, W)), k = Math.min(3, Math.sqrt(48e6 / (W * H)), 32000 / H);
+  T.render = function(full){
+    var W = o.width(st), H = Math.ceil(o.layout(T, false, W)), k = Math.min(full === true || o.after ? 3 : Math.min(3, Math.max(1, Math.ceil(window.devicePixelRatio || 1))), Math.sqrt(48e6 / (W * H)), 32000 / H);
     canvas.width = Math.round(W * k); canvas.height = Math.round(H * k);
     canvas.style.width = W + "px";
     ctx.setTransform(k, 0, 0, k, 0, 0);
@@ -2886,7 +3041,7 @@ function makeTab(o){
   function loadFonts(){
     if(!document.fonts) return Promise.resolve();
     var fam = FONT[o.fontKey ? o.fontKey(st) : st.font], txt = JSON.stringify(st) + (o.fixedText || "");
-    return Promise.all(["400", "700"].map(function(w){ return document.fonts.load(w + " 20px " + fam, txt); })).catch(function(){});
+    return Promise.all(["400", "700"].map(function(w){ return document.fonts.load(w + " 20px " + fam, txt); }).concat(o.pen ? [document.fonts.load("400 20px " + PEN, txt)] : [])).catch(function(){});
   }
   function fonts(){
     var key = st.font + JSON.stringify(st);
@@ -2903,6 +3058,8 @@ function makeTab(o){
     var b = e.target.closest("[data-seg] button[data-v]"); if(!b) return;
     st[b.closest("[data-seg]").dataset.seg] = b.dataset.v; T.changed();
   });
+  if(o.ooc) aiBox();
+  function aiBox(){
   /* AI */
   var box = q(".paste-drop"), ta = box.querySelector("textarea");
   function close(){ box.hidden = true; ta.value = ""; }
@@ -2925,10 +3082,11 @@ function makeTab(o){
     st.lines = rows.map(function(r){ return r.name + ": " + r.text; }).join("\n");
     T.changed(); T.note("대사 " + rows.length + "개를 가져왔어요.");
   });
+  }
   T.api = {
     render: T.draw, note: T.note,
     empty: function(){ return !o.rows(T).length; },
-    blob: function(){ return loadFonts().then(function(){ T.render(); return new Promise(function(r){ canvas.toBlob(r, "image/png"); }); }); },
+    blob: function(){ return loadFonts().then(function(){ T.render(true); return new Promise(function(r){ canvas.toBlob(function(b){ T.draw(); r(b); }, "image/png"); }); }); },
     html: function(){ return o.html(T, o.width(st)); },
     pieces: o.pieces ? function(){ return loadFonts().then(function(){ T.render(); return o.pieces(T); }); } : null,
     cuts: o.cuts ? function(){ return o.cuts(T); } : null,
@@ -3609,6 +3767,603 @@ CP.root.querySelectorAll("[data-lcd]").forEach(function(b){ b.addEventListener("
 CP.root.querySelectorAll("[data-accent]").forEach(function(b){ b.addEventListener("click", function(){ CP.st.accent = b.dataset.accent; CP.changed(); }); });
 /* 이전 버전에서 적어 둔 카피페 이어받기 */
 try{ var cpOld = JSON.parse(localStorage.getItem("copypaste-v1") || "null"); if(cpOld && !localStorage.getItem("copypaste-v2")) ["lines", "colors", "date"].forEach(function(k){ if(cpOld[k]) CP.st[k] = cpOld[k]; }); }catch(e){}
+/* ---------- 글자 효과: every pair becomes an on/off switch, so effects may nest or overlap freely ---------- */
+var FX = [
+  { k: "bold",   a: "**", re: /\*\*([^\n]+?)\*\*/g },
+  { k: "italic", a: "//", re: /(?<!:)\/\/([^\n]+?)(?<!:)\/\//g },
+  { k: "line",   a: "++", re: /\+\+([^\n]+?)\+\+/g },
+  { k: "hl",     a: "==", re: /==([^\n]+?)==/g },
+  { k: "under",  a: "__", re: /__([^\n]+?)__/g },
+  { k: "circle", a: "@@", re: /@@([^\n]+?)@@/g },
+  { k: "box",    a: "[[", z: "]]", re: /\[\[([^\n]+?)\]\]/g },
+  { k: "boxes",  a: "{{", z: "}}", re: /\{\{([^\n]+?)\}\}/g },
+  { k: "blur",   a: "||", re: /\|\|([^\n]+?)\|\|/g }
+];
+var FXC = FX.map(function(f, i){ return String.fromCharCode(0xE010 + i); }), fxSeq = 0;
+function rich(text, base){
+  var t = String(text || ""), on = Object.assign({}, base), out = [];
+  FX.forEach(function(f, i){ t = t.replace(f.re, FXC[i] + "$1" + FXC[i]); });
+  t.split(/([\uE010-\uE018])/).forEach(function(p){
+    var i = p.length === 1 ? FXC.indexOf(p) : -1;
+    if(i >= 0) on[FX[i].k] = on[FX[i].k] ? 0 : ++fxSeq; else if(p) out.push(Object.assign({}, on, { t: p }));
+  });
+  return out;
+}
+function richFont(r, s, fam){ return (r.italic ? "italic " : "") + (r.bold ? "700 " : "400 ") + s + "px " + fam; }
+/* → lines of { t, w, …effects }; breaks between words, inside a word only when it is wider than the page */
+function richWrap(c, runs, maxW, s, fam){
+  var lines = [[]], width = 0;
+  function size(r, t){ c.font = richFont(r, s, fam); return r.boxes ? S.boxWidth(c, t, s) : c.measureText(t).width; }
+  function add(r, t, w){ var l = lines[lines.length - 1], q = l[l.length - 1]; if(q && q.r === r){ q.t += t; q.w = size(r, q.t); } else l.push({ r: r, t: t, w: w }); width = l.reduce(function(a, x){ return a + x.w; }, 0); }
+  function brk(){ var l = lines[lines.length - 1]; while(l.length && /^\s*$/.test(l[l.length - 1].t)) l.pop(); var q = l[l.length - 1]; if(q){ q.t = q.t.replace(/\s+$/, ""); q.w = size(q.r, q.t); } lines.push([]); width = 0; }
+  var words = [], cur = null;      /* a word may run through several effects */
+  runs.forEach(function(r){ r.t.split(/(\n|[^\S\n]+)/).forEach(function(p){
+    if(!p) return;
+    if(p === "\n"){ words.push({ nl: true }); cur = null; } else if(/^\s/.test(p)){ words.push({ sp: true, r: r, t: p }); cur = null; }
+    else { if(!cur){ cur = { p: [] }; words.push(cur); } cur.p.push([r, p]); }
+  }); });
+  words.forEach(function(w){
+    if(w.nl){ brk(); return; }
+    if(w.sp){ if(width) add(w.r, w.t, size(w.r, w.t)); return; }
+    var ww = w.p.reduce(function(a, x){ return a + size(x[0], x[1]); }, 0);
+    if(width && width + ww > maxW) brk();
+    if(ww <= maxW){ w.p.forEach(function(x){ add(x[0], x[1], size(x[0], x[1])); }); return; }
+    w.p.forEach(function(x){ S.units(x[1]).forEach(function(ch){ if(width && width + size(x[0], ch) > maxW) brk(); add(x[0], ch, size(x[0], ch)); }); });
+  });
+  return lines;
+}
+function hlFill(st){ return S.alpha(st.hl, S.isDark(st.bg) ? .36 : .62); }
+/* one line with its middle at cy. Bands and boxes are drawn once per stretch, so no seams between pieces */
+function richLine(c, k, line, x, cy, s, fam, color, st){
+  var pos = [], cx = x; line.forEach(function(g){ pos.push(cx); cx += g.w; });
+  function spans(key, fn){ for(var i = 0; i < line.length; i++){ var id = line[i].r[key]; if(!id) continue; var j = i, t = ""; while(j < line.length && line[j].r[key] === id) t += line[j++].t; if(t.trim()) fn(pos[i], pos[j - 1] + line[j - 1].w - pos[i], t); i = j - 1; } }
+  var pen = S.readable("#d3342b", st.bg, 2.4), px = function(v){ return Math.round(v * k) / k; };
+  spans("hl", function(a, w){ c.fillStyle = hlFill(st); var l = px(a - s * .08), r = px(a + w + s * .08), t = px(cy - s * .62), b = px(cy + s * .62); c.fillRect(l, t, r - l, b - t); });
+  ["circle", "under"].forEach(function(key){ spans(key, function(a, w, t){ var p = s * (key === "circle" ? .42 : .06); S.pencil(c, key, a - p, cy, w + p * 2, s, pen, S.strHash(t)); }); });
+  line.forEach(function(g, i){
+    var r = g.r; if(r.box) return;
+    c.font = richFont(r, s, fam); c.fillStyle = color;
+    if(r.boxes){ S.boxDraw(c, g.t, pos[i], cy, s, k); return; }
+    if(r.blur){ var O = 5000; c.save(); c.shadowColor = color; c.shadowBlur = s * .32 * k; c.shadowOffsetX = O * k; c.fillText(g.t, pos[i] - O, cy + s * .36); c.restore(); return; }
+    c.fillText(g.t, pos[i], cy + s * .36);
+  });
+  spans("line", function(a, w){ c.fillStyle = S.inkOn(st.bg); var h = Math.max(1 / k, px(s * .07)); c.fillRect(px(a), px(cy + s * .52), px(a + w) - px(a), h); });
+  spans("box", function(a, w){ c.fillStyle = color; c.fillRect(px(a), px(cy - s * .47), px(a + w) - px(a), px(s * .94)); });
+}
+function richHtml(c, runs, s, fam, color, st){
+  var pen = S.readable("#d3342b", st.bg, 2.4), cl = "box-decoration-break:clone;-webkit-box-decoration-break:clone;";
+  function go(rs, keys){
+    if(!keys.length) return rs.map(function(r){
+      var css = (r.bold ? "font-weight:700;" : "") + (r.italic ? "font-style:italic;" : "") + (r.line ? "text-decoration:underline;text-decoration-color:" + S.inkOn(st.bg) + ";text-decoration-thickness:.07em;text-underline-offset:.18em;" : "") + (r.blur && !r.boxes ? "color:transparent;text-shadow:0 0 .3em " + color + ";" : ""), t = r.boxes ? S.boxHtml(r.t, color) : S.esc(r.t).replace(/\n/g, "<br>");
+      return css ? '<span style="' + css + '">' + t + "</span>" : t;
+    }).join("");
+    var key = keys[0], out = "";
+    for(var i = 0; i < rs.length;){
+      var j = i; while(j < rs.length && (rs[j][key] || 0) === (rs[i][key] || 0)) j++;
+      var g = rs.slice(i, j), h = go(g, keys.slice(1)), txt = g.map(function(r){ return r.t; }).join("");
+      if(g[0][key] && key === "hl") h = '<span style="background:' + hlFill(st) + ";padding:.05em .08em;margin:0 -.08em;" + cl + '">' + h + "</span>";
+      else if(g[0][key] && key === "box") h = '<span style="color:transparent;background:linear-gradient(' + color + "," + color + ") center/100% .94em no-repeat;" + cl + '">' + h + "</span>";
+      else if(g[0][key]){
+        var p = key === "circle" ? .42 : .06, w = g.reduce(function(a, r){ c.font = richFont(r, s, fam); return a + (r.boxes ? S.boxWidth(c, r.t, s) : c.measureText(r.t).width); }, 0) + s * p * 2, cv = document.createElement("canvas"); cv.width = Math.ceil(Math.min(w, st.w) * 2.5); cv.height = Math.ceil(s * 4.75);
+        var x = cv.getContext("2d"); x.scale(2.5, 2.5); S.pencil(x, key, 0, s * .95, cv.width / 2.5, s, pen, S.strHash(txt));
+        h = '<span style="padding:.4em ' + p + "em;margin:0 -" + p + "em;background:url(" + cv.toDataURL() + ") center/100% 1.9em no-repeat;" + cl + '">' + h + "</span>";
+      }
+      out += h; i = j;
+    }
+    return out;
+  }
+  return go(runs, ["circle", "under", "hl", "box"]);
+}
+/* 선택한 글자에 효과 넣기/빼기 (이름표·따옴표는 건드리지 않고, 줄마다 따로) */
+function fxToggle(ta, f){
+  var bm = boxMap(ta.value.split("\n")), v = ta.value, a = ta.selectionStart, z = ta.selectionEnd, A = f.a, Z = f.z || f.a, seg = [], at = 0;
+  v.split("\n").forEach(function(line, li){
+    var s = at, e = at + line.length; at = e + 1;
+    var m = pkNamed(line), head = m ? line.length - m[1].length : 0, tail = 0, body = line.slice(head);
+    if(/^\s*["“「].*["”」]\s*$/.test(body) || starNarr(body.trim()) || thought(body.trim())){ head += body.length - body.replace(/^\s*./, "").length; tail = body.length - body.replace(/.\s*$/, "").length; }
+    if(picId(line)) return;
+    if(bm[li] && bm[li].a < bm[li].z){ if(li === bm[li].a) head = line.indexOf("[", head) + 1; if(li === bm[li].z) tail = line.length - line.lastIndexOf("]"); }
+    var x = Math.max(a, s + head), y = Math.min(z, e - tail);
+    while(x < y && /\s/.test(v[x])) x++; while(y > x && /\s/.test(v[y - 1])) y--;
+    if(x < y) seg.push([x, y]);
+  });
+  if(!seg.length) return false;
+  function state(q){ if(v.slice(q[0] - A.length, q[0]) === A && v.slice(q[1], q[1] + Z.length) === Z) return 1; var t = v.slice(q[0], q[1]); return t.length > A.length + Z.length && t.slice(0, A.length) === A && t.slice(-Z.length) === Z ? 2 : 0; }
+  var off = seg.every(state), from = seg[0][0], to = seg[seg.length - 1][1], out = "", p;
+  if(off && state(seg[0]) === 1) from -= A.length; if(off && state(seg[seg.length - 1]) === 1) to += Z.length;
+  p = from;
+  seg.forEach(function(q){
+    var k = state(q), t = v.slice(q[0], q[1]);
+    if(off){ out += v.slice(p, k === 1 ? q[0] - A.length : q[0]) + (k === 1 ? t : t.slice(A.length, -Z.length)); p = k === 1 ? q[1] + Z.length : q[1]; }
+    else { out += v.slice(p, q[0]) + (k ? t : A + t + Z); p = q[1]; }
+  });
+  out += v.slice(p, to);
+  ta.focus(); ta.setSelectionRange(from, to);
+  if(!document.execCommand("insertText", false, out)){ ta.setRangeText(out, from, to, "end"); ta.dispatchEvent(new Event("input", { bubbles: true })); }
+  var one = seg.length === 1; ta.setSelectionRange(from + (one && !off ? A.length : 0), from + out.length - (one && !off ? Z.length : 0));
+  return true;
+}
+/* ---------------------------------------------------------------- 발췌: 붙여넣고, 인물만 꾸미면 끝 */
+/* 손글씨 메모: { x: share of the width, dy: distance from the line it was written on, i/t: which line that was, s: text, c: colour } */
+var PEN = '"Nanum Pen Script","Gowun Dodum",cursive';
+function memoRow(m, rows){
+  for(var d = 0; d < rows.length; d++) for(var q = -1; q < 2; q += 2){ var r = rows[m.i + d * q]; if(r && r.text.slice(0, 24) === m.t) return m.i + d * q; }
+  return Math.max(0, Math.min(rows.length - 1, m.i));
+}
+function memoBox(c, m, W, fs){
+  var s = Math.max(12, Math.round(fs * .92)), x = Math.min(m.x * W, W - s * 2), ls; c.font = "400 " + s + "px " + PEN; ls = S.wrap(c, m.s || " ", W - 10 - x);
+  return { s: s, x: x, lh: Math.round(s * 1.02), ls: ls, w: Math.max.apply(null, ls.map(function(l){ return c.measureText(l).width; })) };
+}
+var people = [], pkImg = {};        /* 저장한 인물: [{ name, color, img }] — shared by every excerpt */
+function savedOne(n){ return people.filter(function(p){ return p.name === n; })[0]; }
+function storePeople(){ return S.kvSet("people", people).catch(function(){ PK.note("인물을 저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요."); }); }
+function keepPerson(n, ns, change){
+  var p = savedOne(n); if(!p){ p = { name: n, color: pkColor(n, ns), img: "" }; people.push(p); }
+  return Object.assign(p, change || {});
+}
+function pkColor(n, ns){ var p = savedOne(n); return p ? p.color : PALETTE[Math.max(0, ns.indexOf(n)) % PALETTE.length]; }
+function pkLoad(p){ return p.img ? S.loadImg(p.img).then(function(im){ pkImg[p.name] = im; }) : (delete pkImg[p.name], Promise.resolve()); }
+function starNarr(l){ var a = (l.match(/^\*+/) || [""])[0].length, z = (l.match(/\*+$/) || [""])[0].length; return a % 2 && z % 2 && l.length > 2 ? l.slice(1, -1).trim() : ""; }
+/* words that end in a colon without being anybody; people can add their own with ‘인물 아님’ */
+var NOT_NAMES = "제목 부제 소제목 작품 작가 글 출처 날짜 일시 시간 시각 장소 배경 상황 주제 장르 키워드 태그 등장인물 인물 줄거리 요약 참고 비고 메모 주의 추신 결론 예 예시 첫째 둘째 셋째 title Title TITLE date Date DATE time Time PS ps P.S".split(" ");
+var pkNot = [], pkYes = [];
+function notName(n){ return pkYes.indexOf(n) < 0 && (pkNot.indexOf(n) >= 0 || NOT_NAMES.indexOf(n) >= 0); }
+/* "이름: 대사" → [이름, 대사] */
+/* Only people we were told about count: saved ones, and the cast of this text (found when pasting, or picked with a button).
+   Typing "아무 말:" by hand never makes a person. */
+var pkCast = [];
+function pkNamed(l){
+  var t = l.replace(/^\s+/, ""), all = people.map(function(p){ return p.name; }).concat(pkCast).sort(function(a, b){ return b.length - a.length; });
+  var n = all.filter(function(q){ return t.indexOf(q) === 0 && /^\s*[:：]/.test(t.slice(q.length)); })[0];
+  return n ? [n, t.slice(n.length).replace(/^\s*[:：]\s*/, "")] : null;
+}
+function pkLabel(l){ var m = l.match(/^\s*([^:：\s"“「*()（）=_@|{}[\]\/+]{1,12})\s*[:：]/); return m && !/^(\d+|https?)$/i.test(m[1]) ? m[1] : ""; }
+function castAdd(T, n){ if(n && T.st.cast.indexOf(n) < 0) T.st.cast.push(n); pkCast = T.st.cast; }
+/* [박스] — a whole line (or a whole 대사) in single square brackets; [[가리기]] is something else */
+function thought(l){
+  var a = (l.match(/^\[+/) || [""])[0].length, z = (l.match(/\]+$/) || [""])[0].length; if(a % 2 !== 1 || z % 2 !== 1 || l.length < 3) return "";
+  var t = l.slice(1, -1); return /^[^\[]*\]/.test(t.replace(/\[\[[^\n]+?\]\]/g, "")) ? "" : t.trim();
+}
+/* a box may run over several lines: "[" opens it, a later line ending in "]" closes it.
+   → for each line: 0, or { a, z } = first and last line of its box. An unclosed "[" is just text. */
+var pics = {}, picIm = {};
+function picId(l){ var m = String(l).trim().match(/^\[이미지 (\d+)\]$/); return m && PK && PK.st.imgs[m[1]] ? m[1] : ""; }
+/* where the whole picture lies so that it fills a w×h frame; m = { x, y: middle (0–1), z: zoom } is kept inside the picture */
+function picFit(im, w, h, m){
+  var k = Math.max(w / im.width, h / im.height) * m.z, fw = im.width * k, fh = im.height * k;
+  function keep(v, a){ return Math.min(Math.max(a, 1 - a), Math.max(Math.min(a, 1 - a), v)); }
+  m.x = keep(m.x, w / 2 / fw); m.y = keep(m.y, h / 2 / fh);
+  return { w: fw, h: fh };
+}
+function picDraw(c, id, x, y, w, h){
+  var im = picIm[id], m = PK.st.imgs[id]; c.save(); S.rr(c, x, y, w, h, 4); c.clip();
+  if(im){ var f = picFit(im, w, h, m); c.imageSmoothingQuality = "high"; c.drawImage(im, x + w / 2 - m.x * f.w, y + h / 2 - m.y * f.h, f.w, f.h); }
+  else { var ink = S.inkOn(PK.st.bg); c.fillStyle = S.alpha(ink, .07); c.fillRect(x, y, w, h); c.font = "400 13px " + FONT.go; S.placeholder(c, x, y, w, h, "이미지", S.alpha(ink, .5), 13); }
+  c.restore();
+}
+function boxMap(lines){
+  var out = lines.map(function(){ return 0; }), hide = function(t){ return t.replace(/\[\[[^\n]+?\]\]/g, ""); };
+  for(var i = 0; i < lines.length; i++){
+    if(picId(lines[i])) continue; var m = pkNamed(lines[i]), t = (m ? m[1] : lines[i]).trim(), z = -1;
+    if(thought(t)) z = i;
+    else if(/^\[/.test(hide(t)) && hide(t).indexOf("]") < 0) for(var j = i + 1; j < lines.length; j++){
+      var u = hide(lines[j].trim()), k = u.indexOf("]"); if(pkNamed(lines[j]) || picId(lines[j]) || /^\[/.test(u)) break;
+      if(k >= 0){ if(k === u.length - 1) z = j; break; }
+    }
+    if(z >= 0){ for(var q = i; q <= z; q++) out[q] = { a: i, z: z }; i = z; }
+  }
+  return out;
+}
+/* one line = one thing:  이름: 대사 / 나머지는 적힌 그대로 (*별표*로 감싸면 무조건 지문) */
+function pkParse(text){
+  var out = [], L = String(text || "").split("\n"), B = boxMap(L), who = null;
+  L.forEach(function(raw, ln){
+    if(picId(raw)){ out.push({ kind: "img", id: picId(raw), text: raw.trim(), ln: ln }); return; }
+    var l = raw.trim(), b = B[ln], m = b && ln > b.a ? null : pkNamed(l);
+    if(!b){ if(!l || (m && !m[1])) return; out.push(m ? { kind: "say", who: m[0], text: m[1], ln: ln } : { kind: "say0", text: starNarr(l) || l, ln: ln }); return; }
+    if(ln === b.a) who = m ? m[0] : null;
+    if(m) l = m[1].trim();
+    if(ln === b.a) l = l.slice(1); if(ln === b.z) l = l.slice(0, -1);
+    out.push(who !== null ? { kind: "say", who: who, text: l.trim(), th: true, ln: ln } : { kind: "say0", text: l.trim(), th: true, ln: ln });
+  });
+  return out;
+}
+/* 붙여넣은 글 → 위의 한 줄 형식 */
+function pkSplit(text){
+  /* pressing 나누기 again: lines without quotes stay as they are; keep **굵게** marks out of the splitter's way */
+  var held = [], bold = /(\*\*)([^*\n]+?)\*\*/g, again = String(text).split("\n").some(function(l){ return pkNamed(l.trim()); });
+  if(again){ var bm = boxMap(String(text).split("\n")); text = String(text).split("\n").map(function(l, li){ var t = l.trim(), narr = starNarr(t);
+    if((!t && !bm[li]) || (!narr && !(bm[li] && bm[li].a < bm[li].z) && (pkNamed(t) || /["“”「」『』]/.test(t)))) return l.replace(bold, "\uE020$2\uE020");
+    held.push(t); return (narr || t).replace(/[*"“”「」『』:：]/g, "") + " \uE021" + (held.length - 1) + "\uE021였다."; }).join("\n"); }
+  var prev = null, nd = 0, ns = 0, items = window.__script.split(text, people.map(function(p){ return p.name; }), function(n){ return !savedOne(n) && notName(n); });
+  items.forEach(function(it){ if(it.type === "dialogue" && it.name) castAdd(PK, it.name); });
+  var lines = items.map(function(it){
+    var l;
+    if(it.type === "dialogue"){ nd++; l = it.name ? it.name + ": " + it.text : "“" + it.text + "”"; }
+    else { ns++; l = it.text.replace(/\s*\n\s*/g, " "); if(pkNamed(l)) l = "*" + l.replace(/\*/g, "") + "*"; }
+    prev = it.type; return l;
+  });
+  return { text: lines.join("\n").replace(/^.*\uE021(\d+)\uE021였다\.\*?$/gm, function(m, i){ return held[+i]; }).replace(/\uE020/g, "**"), nd: nd, ns: ns };
+}
+function joined(rows, i){ var r = rows[i], p = rows[i - 1]; return !!(r && p && r.th && p.th && r.kind === p.kind && r.who === p.who); }
+function boxLook(st, who, color, ink){
+  var c = who ? S.readable(color, st.bg, 2.6) : ink, k = st.box;
+  return { fill: k === "fill" ? S.alpha(c, S.isDark(st.bg) ? .2 : .1) : "", line: k === "fill" ? "" : S.alpha(c, who ? .75 : .5), dash: k === "dash" };
+}
+function pkRows(T){
+  var rows = pkParse(T.st.lines);
+  rows.forEach(function(r, i){ var p = rows[i - 1]; r.first = r.kind === "say" && !(p && p.kind === "say" && p.who === r.who); r.cont = r.kind === "say" && !r.first; });
+  return rows;
+}
+function pkGap(rows, i, fs){ if(!i) return 0; var r = rows[i], p = rows[i - 1]; return Math.round(fs * (joined(rows, i) ? .15 : r.cont ? (r.th || p.th ? .55 : .35) : r.kind === "say0" && (r.th || p.th) && p.kind === "say0" ? .95 : r.kind === p.kind ? (r.kind === "say" ? 1.05 : .55) : 1.2)); }
+function pkInk(st){ var ink = S.inkOn(st.bg); return { ink: ink, soft: S.readable(S.mix(st.bg, ink, .74), st.bg, 4.5), muted: S.readable(S.mix(st.bg, ink, .55), st.bg, 3.4) }; }
+function pkLayout(T, draw, W, H){
+  var c = T.ctx, st = T.st, C = pkInk(st), fam = FONT[st.font], fs = st.fs, lh = Math.round(fs * 1.72), PD = 44, y = 46, inn = W - PD * 2, rows = pkRows(T), ns = names(rows);
+  var F = function(w, s, it){ c.font = (it ? "italic " : "") + w + " " + s + "px " + fam; };
+  var AV = Math.round(fs * 2.35), col = st.mark === "profile" ? AV + Math.round(fs * .8) : st.mark === "bar" ? 3 + Math.round(fs * .9) : 0, nsz = Math.round(fs * .84), nh = Math.round(nsz * 1.65), hits = [], boxes = [];
+  if(draw){ T.hits = hits; T.memoAt = boxes; T.picAt = []; }
+  c.textBaseline = "alphabetic"; c.textAlign = "left";
+  if(draw){ c.fillStyle = st.bg; c.fillRect(0, 0, W, H); }
+  if(!rows.length){ F(400, fs); if(draw){ c.fillStyle = C.muted; c.textAlign = "center"; c.fillText("글을 붙여넣으면 여기에 보여요", W / 2, 120); c.textAlign = "left"; } return 230; }
+  var put = function(text, x, l, color, s, w, base, mid){
+    var ls = richWrap(c, rich(text, base), w, s, fam);
+    if(draw) ls.forEach(function(g, i){ var lw = g.reduce(function(a, q){ return a + q.w; }, 0); richLine(c, T.k, g, mid ? x + (w - lw) / 2 : x, y + (i + .5) * l, s, fam, color, st); });
+    y += ls.length * l;
+  };
+  rows.forEach(function(r, i){
+    var gap = pkGap(rows, i, fs), y0 = y; y += gap;
+    var hit = { i: i, y: y, ty: y, x: PD, t: r.text.slice(0, 24) }; hits.push(hit);
+    if(r.kind === "img"){
+      var pm = st.imgs[r.id], pw = inn, px = PD;
+      if(draw){ picDraw(c, r.id, px, y, pw, pm.h); T.picAt.push({ id: r.id, x: px, y: y, w: pw, h: pm.h }); }
+      y += pm.h; hit.end = y; return;
+    }
+    var bx = Math.round(fs * .95), by = Math.round(fs * .6);
+    /* 속마음: the box is drawn when its first line comes up, tall enough for every line that belongs to it */
+    var boxUp = function(x, w, who, color){
+      if(!r.th || joined(rows, i)) return;
+      var h = by * 2, j = i; do{ h += (j > i ? pkGap(rows, j, fs) : 0) + richWrap(c, rich(rows[j].text), w - bx * 2, fs, fam).length * lh; j++; } while(joined(rows, j));
+      if(draw){
+        var L = boxLook(st, who, color, C.ink), a = L.line ? .75 : 0;
+        S.rr(c, x + a, y + a, w - a * 2, h - a * 2, 6); if(L.fill){ c.fillStyle = L.fill; c.fill(); }
+        if(L.line){ c.strokeStyle = L.line; c.lineWidth = 1.5; c.lineCap = "butt"; c.setLineDash(L.dash ? [5, 4] : []); c.stroke(); c.setLineDash([]); }
+      }
+      y += by; hit.ty = y;
+    };
+    var boxDown = function(){ if(r.th && !joined(rows, i + 1)) y += by; }, in0 = r.th ? bx : 0;
+    if(r.kind === "say0"){ boxUp(PD, inn); put(r.text, PD + in0, lh, r.th ? C.ink : C.soft, fs, inn - in0 * 2); boxDown(); hit.end = y; return; }
+    var color = r.who ? pkColor(r.who, ns) : C.muted, top = y;
+    if(r.first && r.who){
+      if(draw && st.mark === "profile"){
+        var im = pkImg[r.who];
+        c.save(); S.rr(c, PD, top, AV, AV, AV / 2); c.clip();
+        if(im) S.cover(c, im, PD, top, AV, AV); else { c.fillStyle = color; c.fillRect(PD, top, AV, AV); c.fillStyle = S.inkOn(color, true); F(700, AV * .4); c.textAlign = "center"; c.fillText(chars(r.who)[0], PD + AV / 2, top + AV * .645); c.textAlign = "left"; }
+        c.restore();
+      }
+      F(700, nsz); if(draw){ c.fillStyle = S.readable(color, st.bg, 3.6); c.fillText(S.wrap(c, r.who, inn - col)[0], PD + col, y + nh / 2 + nsz * .36); } y += nh; hit.ty = y;
+    }
+    boxUp(PD + col, inn - col, r.who, color); put(r.text, PD + col + in0, lh, C.ink, fs, inn - col - in0 * 2); boxDown();
+    if(st.mark === "profile" && r.first && r.who && !(rows[i + 1] && rows[i + 1].cont)) y = Math.max(y, top + AV);
+    if(draw && st.mark === "bar"){ c.fillStyle = color; c.fillRect(PD, r.cont ? y0 : top, 3, y - (r.cont ? y0 : top)); }
+    hit.end = y;
+  });
+  y += 46;
+  st.memos.forEach(function(m, i){
+    var h = hits[memoRow(m, rows)], b = memoBox(c, m, W, fs); b.i = i; b.y = Math.max(4, h.ty + m.dy); b.h = b.ls.length * b.lh; boxes.push(b);
+    if(draw){ c.font = "400 " + b.s + "px " + PEN; c.fillStyle = m.c; b.ls.forEach(function(l, j){ c.fillText(l, b.x, b.y + j * b.lh + b.s * .78); }); }
+    y = Math.max(y, b.y + b.h + 14);
+  });
+  return y;
+}
+function pkHtml(T, W){
+  var st = T.st, C = pkInk(st), rows = pkRows(T), ns = names(rows), e = S.esc, X = function(t, col, base){ return richHtml(T.ctx, rich(t, base), st.fs, FONT[st.font], col, st); };
+  var h = '<div style="box-sizing:border-box;width:' + W + "px;max-width:100%;margin:0 auto;padding:46px min(44px,7vw);background:" + st.bg + ";color:" + C.ink + ";font-family:" + FONT[st.font].replace(/"/g, "'") + ";font-size:" + st.fs + 'px;line-height:1.72;text-align:left;overflow-wrap:anywhere">';
+  var hang = {};
+  st.memos.forEach(function(m){
+    var k = memoRow(m, rows), b = memoBox(T.ctx, m, W, st.fs), r = rows[k], x0 = 44 + (r.kind !== "say" ? 0 : st.mark === "profile" ? Math.round(st.fs * 2.35) + Math.round(st.fs * .8) : st.mark === "bar" ? 3 + Math.round(st.fs * .9) : 0);
+    hang[k] = (hang[k] || "") + '<span style="position:absolute;left:' + Math.round(b.x - x0 - (r.th ? Math.round(st.fs * .95) : 0)) + "px;top:" + Math.round(m.dy) + "px;font:400 " + b.s + "px/1.02 " + PEN.replace(/"/g, "'") + ";color:" + m.c + ';white-space:pre;text-indent:0">' + b.ls.map(e).join("<br>") + "</span>";
+  });
+  for(var i = 0; i < rows.length; i++){
+    var r = rows[i], pin = hang[i] || "", mt = (pin ? "position:relative;" : "") + "margin-top:" + pkGap(rows, i, st.fs) + "px;";
+    var bo = function(who, color){ var L = boxLook(st, who, color, C.ink); return "border-radius:6px;padding:.6em .95em;margin:.15em 0;color:" + C.ink + ";" + (L.fill ? "background:" + L.fill + ";" : "border:1.5px " + (L.dash ? "dashed " : "solid ") + L.line + ";"); };
+    if(r.kind === "img"){
+      var pm = st.imgs[r.id], pw = W - 88, pc = document.createElement("canvas"); pc.width = pw * 2; pc.height = Math.round(pm.h * 2);
+      var pg = pc.getContext("2d"); pg.scale(2, 2); pg.fillStyle = st.bg; pg.fillRect(0, 0, pw, pm.h); picDraw(pg, r.id, 0, 0, pw, pm.h);
+      h += '<div style="' + mt + '">' + pin + '<img src="' + pc.toDataURL("image/jpeg", .9) + '" alt="" style="display:block;width:100%;border-radius:4px"></div>'; continue;
+    }
+    if(r.kind === "say0"){
+      var z = i, inner = ""; do{ inner += '<div style="' + (hang[z] ? "position:relative" : "") + '">' + (hang[z] || "") + (X(rows[z].text, r.th ? C.ink : C.soft) || "&nbsp;") + "</div>"; z++; } while(joined(rows, z));
+      h += '<div style="margin-top:' + pkGap(rows, i, st.fs) + "px;" + (r.th ? "" : "color:" + C.soft) + '">' + (r.th ? '<div style="' + bo() + '">' + inner + "</div>" : inner) + "</div>"; i = z - 1; continue;
+    }
+    mt = "margin-top:" + pkGap(rows, i, st.fs) + "px;"; var color = r.who ? pkColor(r.who, ns) : C.muted, p = savedOne(r.who), body = r.who ? '<div style="font-weight:700;font-size:.84em;line-height:1.65;color:' + S.readable(color, st.bg, 3.6) + '">' + e(r.who) + "</div>" : "";
+    for(var j = i; j < rows.length && (j === i || rows[j].cont); j++){
+      if(rows[j].th && !joined(rows, j)) body += '<div style="' + bo(r.who, color) + (j > i ? "margin-top:.55em;" : "") + '">';
+      body += '<div style="' + (hang[j] ? "position:relative;" : "") + (j > i && !rows[j].th ? "margin-top:.35em" : "") + '">' + (hang[j] || "") + (X(rows[j].text, C.ink) || "&nbsp;") + "</div>";
+      if(rows[j].th && !joined(rows, j + 1)) body += "</div>";
+    }
+    i = j - 1;
+    var av = "";
+    if(st.mark === "profile"){ var bs = "flex:none;width:2.35em;height:2.35em;border-radius:50%;"; av = !r.who ? '<div style="flex:none;width:2.35em"></div>' : p && p.img ? '<img src="' + p.img + '" alt="" style="object-fit:cover;' + bs + '">' : '<div style="' + bs + "background:" + color + ";color:" + S.inkOn(color, true) + ';line-height:2.35em;text-align:center"><b style="font-size:.94em">' + e(chars(r.who)[0]) + "</b></div>"; }
+    h += '<div style="' + mt + (av ? "display:flex;gap:.8em" : st.mark === "bar" ? "border-left:3px solid " + color + ";padding-left:.9em" : "") + '">' + av + (av ? '<div style="flex:1;min-width:0">' + body + "</div>" : body) + "</div>";
+  }
+  return h + "</div>";
+}
+/* 인물 편집 칸: empty = 새 인물, or whoever was picked below. Changes to someone picked apply as they are made */
+var pkEdit = "", pkNew = { color: PALETTE[0], img: "", src: "", crop: null };
+function pkAll(T){ return names(pkParse(T.st.lines)); }
+function pkForm(T){
+  var ns = pkAll(T), p = pkEdit ? savedOne(pkEdit) : null, col = pkEdit ? pkColor(pkEdit, ns) : pkNew.color, img = pkEdit ? (p && p.img) || "" : pkNew.img, nm = T.q("#pkName"), f = T.q("#pkFace");
+  T.q("#pkEdTitle").textContent = pkEdit ? "“" + pkEdit + "” 수정" : "인물 추가";
+  if(document.activeElement !== nm || nm.dataset.of !== pkEdit){ if(nm.dataset.of !== pkEdit || pkEdit) nm.value = pkEdit; } nm.dataset.of = pkEdit;
+  f.style.backgroundColor = img ? T.st.bg : col; f.style.color = S.inkOn(col, true); f.style.backgroundImage = img ? 'url("' + img + '")' : ""; f.title = img ? "눌러서 위치·크기 조정" : "사진 넣기"; f.setAttribute("aria-label", f.title); f.firstElementChild.textContent = img ? "" : pkEdit ? chars(pkEdit)[0] : "+";
+  T.q("#pkColor").value = col; T.q("#pkPhotoTxt").textContent = img ? "사진 바꾸기" : "사진 넣기"; T.q("#pkNoPhoto").hidden = !img;
+  T.q("#pkDone").textContent = !pkEdit ? "추가" : p ? "완료" : "저장"; T.q("#pkCancel").hidden = !pkEdit || !!p;
+  T.q("#pkDel").hidden = !p; T.q("#pkEd").classList.toggle("on", !!pkEdit);
+}
+function pkPick(T, n){ pkEdit = n; pkForm(T); T.sync(); if(n){ T.q("#pkEd").scrollIntoView({ block: "nearest", behavior: "smooth" }); T.q("#pkName").focus({ preventScroll: true }); } }
+function pkSet(T, ch){
+  if(!pkEdit){ Object.assign(pkNew, ch); pkForm(T); return Promise.resolve(); }
+  var p = keepPerson(pkEdit, pkAll(T), ch); storePeople(); return pkLoad(p).then(function(){ T.changed(); pkForm(T); });
+}
+function pkRename(T, raw){
+  var n = raw.replace(/[:：*"“”「」\n]/g, "").trim(), old = pkEdit; if(!n || n === old){ T.q("#pkName").value = old; return; }
+  var p = keepPerson(old, pkAll(T)), to = savedOne(n), met = pkAll(T).indexOf(n) >= 0;
+  T.st.lines = T.st.lines.split("\n").map(function(l){ var m = pkNamed(l); return m && m[0] === old ? n + ": " + m[1] : l; }).join("\n");
+  T.st.cast = T.st.cast.filter(function(x){ return x !== old; }); castAdd(T, n);
+  if(to){ if(!to.img){ to.img = p.img; to.src = p.src; to.crop = p.crop; } people = people.filter(function(q){ return q !== p; }); } else { p.name = n; to = p; }
+  delete pkImg[old]; pkEdit = n; storePeople();
+  pkLoad(to).then(function(){ T.changed(); pkForm(T); T.note(met || to !== p ? "“" + old + "”을(를) “" + n + "”에 합쳤어요." : "이름을 “" + n + "”(으)로 바꿨어요. 지문 속 이름은 그대로예요."); });
+}
+function pkChip(T, n, ns){
+  var p = savedOne(n), col = pkColor(n, ns), w = document.createElement("span"), b = document.createElement("button"), f = document.createElement("i"), ed = document.createElement("button");
+  w.className = "pk-chip" + (n === pkEdit ? " on" : "") + (p ? "" : " new"); b.type = ed.type = "button"; b.className = "pk-ins"; b.title = "커서가 있는 곳에 넣기";
+  f.className = "face"; f.style.cssText = "background:" + (p && p.img ? T.st.bg : col) + (p && p.img ? ' url("' + p.img + '") center/cover' : "") + ";color:" + S.inkOn(col, true); f.textContent = p && p.img ? "" : chars(n)[0];
+  b.append(f, document.createTextNode(n)); b.addEventListener("mousedown", function(e){ e.preventDefault(); }); b.addEventListener("click", function(){ pkInsert(T, n); });
+  ed.className = "pk-pen"; ed.title = p ? "인물 수정" : "인물 수정·저장"; ed.setAttribute("aria-label", n + " 인물 수정"); ed.setAttribute("aria-pressed", String(n === pkEdit));
+  ed.innerHTML = '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 13l.6-2.900L10.800 2.900l2.300 2.300-7.200 7.200z"/></svg>';
+  ed.addEventListener("click", function(){ pkPick(T, n === pkEdit ? "" : n); });
+  w.append(b, ed); return w;
+}
+/* replace part of the text as if it had been typed (Ctrl+Z works) */
+function pkType(ta, a, z, str, caret, quiet){
+  if(quiet){ ta.setRangeText(str, a, z, "end"); ta.dispatchEvent(new Event("input", { bubbles: true })); return; }
+  ta.focus({ preventScroll: true }); ta.setSelectionRange(a, z);
+  if(!(str ? document.execCommand("insertText", false, str) : document.execCommand("delete"))){ ta.setRangeText(str, a, z, "end"); ta.dispatchEvent(new Event("input", { bubbles: true })); }
+  ta.setSelectionRange(caret, caret);
+}
+/* "이름: " goes exactly where the cursor is; in the middle or at the end of a line it starts a new line there */
+function pkInsert(T, n){
+  castAdd(T, n);
+  var ta = T.q("#pkText"), v = ta.value, a = ta.selectionStart, z = ta.selectionEnd, s = v.lastIndexOf("\n", a - 1) + 1, e = v.indexOf("\n", z); if(e < 0) e = v.length;
+  var before = v.slice(s, a), after = v.slice(z, e), tag = n + ": ", str;
+  if(z > a) z = a, after = v.slice(a, e);                       /* a selection is kept, not overwritten */
+  if(!before.trim()) str = tag + (pkNamed(after) ? "\n" : "");  /* start of a line (or an empty one) */
+  else { str = "\n" + tag; var sp = after.match(/^\s+/); if(sp) z += sp[0].length; }
+  pkType(ta, a, z, str, a + str.replace(/\n$/, "").length);
+}
+/* give lines to somebody else (n = "" → 지문) */
+function pkGive(T, lns, n){
+  castAdd(T, n);
+  var ta = T.q("#pkText"), L = ta.value.split("\n"), at = 0, off = L.map(function(l){ var o = at; at += l.length + 1; return o; }), a = lns[0], z = lns[lns.length - 1];
+  var out = L.slice(a, z + 1).map(function(l, i){
+    if(lns.indexOf(a + i) < 0) return l;
+    var t = l.trim(), m = pkNamed(t), body = m ? m[1] : starNarr(t) || t;
+    if(n) return n + ": " + body;
+    return pkNamed(body) ? "*" + body + "*" : body;
+  }).join("\n");
+  pkType(ta, off[a], off[z] + L[z].length, out, off[a] + out.length, window.matchMedia("(hover: none)").matches);
+}
+var picKey = null;
+function picList(T){
+  var ids = []; T.st.lines.split("\n").forEach(function(l){ var d = picId(l); if(d && ids.indexOf(d) < 0) ids.push(d); });
+  var key = ids.map(function(d){ return d + ":" + (pics[d] || "").length; }).join(); if(key === picKey) return; picKey = key;
+  var box = T.q("#pkPics"); box.innerHTML = ""; T.q("#pkPicCard").hidden = !ids.length;
+  ids.forEach(function(d){
+    var m = T.st.imgs[d], w = document.createElement("div"); w.className = "pk-pic";
+    w.innerHTML = '<span class="pick-pv" style="background-image:url(' + (pics[d] || "") + ')"></span><div><b>이미지 ' + d + '</b><label>높이<input type="range" min="60" max="900" step="2" value="' + m.h + '"></label></div><button type="button" class="icon-btn" title="이미지 빼기" aria-label="이미지 ' + d + ' 빼기">✕</button>';
+    var a = w.querySelectorAll("input"); a[0].addEventListener("input", function(){ m.h = +a[0].value; T.persist(); T.draw(); });
+    w.querySelector("button").addEventListener("click", function(){ T.st.lines = T.st.lines.split("\n").filter(function(l){ return picId(l) !== d; }).join("\n"); T.changed(); });
+    box.appendChild(w);
+  });
+}
+var pkKey = "", pkBefore = null;
+var PK = makeTab({
+  root: "modePick", pen: true, key: "pick-v1", file: "excerpt", fixedText: "글을 붙여넣으면 여기에 보여요",
+  def: { lines: "", mark: "profile", box: "fill", hl: "#ffe14d", not: [], yes: [], cast: [], castV: 0, imgs: {}, memos: [], pen: "#d3342b", bg: "#fbfaf7", font: "mj", fs: 17, w: 600 },
+  width: function(st){ return st.w; }, rows: pkRows, layout: pkLayout, html: pkHtml,
+  onInput: function(T, k){ if(k === "lines"){ pkBefore = null; T.q("#pkUndo").hidden = true; } },
+  onSync: function(T){
+    pkNot = T.st.not; pkYes = T.st.yes; pkCast = T.st.cast;
+    var ns = names(pkParse(T.st.lines));
+    T.q("#pkHlIco").style.background = T.st.hl;
+    picList(T); T.q("#pkBoxRow").hidden = !pkParse(T.st.lines).some(function(r){ return r.th; });
+    T.root.querySelectorAll("[data-bg]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.bg === T.st.bg)); });
+    if(pkEdit && ns.indexOf(pkEdit) < 0 && !savedOne(pkEdit)) pkEdit = "";
+    var key = JSON.stringify([ns, pkEdit, T.st.bg, people.map(function(p){ return [p.name, p.color, p.img.length, p.crop]; })]);
+    if(key === pkKey) return; pkKey = key;
+    var a = T.q("#pkPeople"), b = T.q("#pkSaved"), rest = people.filter(function(p){ return ns.indexOf(p.name) < 0; }); a.innerHTML = b.innerHTML = "";
+    ns.forEach(function(n){ a.appendChild(pkChip(T, n, ns)); }); rest.forEach(function(p){ b.appendChild(pkChip(T, p.name, ns)); });
+    T.q("#pkInLbl").hidden = !ns.length; T.q("#pkSavedLbl").hidden = !rest.length;
+    pkForm(T);
+  }
+});
+(function(){
+  var ta = PK.q("#pkText"), undo = PK.q("#pkUndo");
+  function apply(before, after, r){
+    pkBefore = before; PK.st.lines = after; var here = pkAll(PK); PK.st.cast = PK.st.cast.filter(function(n){ return here.indexOf(n) >= 0; }); undo.hidden = false; PK.changed();
+    PK.note("대사 " + r.nd + "개, 지문 " + r.ns + "개로 나눴어요. 말한 사람이 틀렸으면 글 칸에서 이름을 눌러 바꿔주세요.");
+  }
+  ta.addEventListener("paste", function(e){
+    var t = e.clipboardData && e.clipboardData.getData("text/plain"); if(!t || (t.indexOf("\n") < 0 && t.length < 40)) return;
+    var r = pkSplit(t); if(!r.text) return;
+    e.preventDefault();
+    var a = ta.value.slice(0, ta.selectionStart), z = ta.value.slice(ta.selectionEnd), j = function(m){ return a + (a && !/\n$/.test(a) ? "\n" : "") + m + (z && !/^\n/.test(z) ? "\n" : "") + z; };
+    apply(j(t.replace(/\r/g, "")), j(r.text), r);
+  });
+  PK.q("#pkSplit").addEventListener("click", function(){ if(!ta.value.trim()){ PK.note("먼저 글을 적거나 붙여넣어 주세요."); ta.focus(); return; } var r = pkSplit(ta.value); apply(ta.value, r.text, r); });
+  undo.addEventListener("click", function(){ if(pkBefore === null) return; PK.st.lines = pkBefore; pkBefore = null; undo.hidden = true; PK.changed(); PK.note("나누기 전 원문으로 되돌렸어요."); });
+  PK.root.querySelectorAll("[data-bg]").forEach(function(b){ b.addEventListener("click", function(){ PK.st.bg = b.dataset.bg; PK.changed(); }); });
+  /* 글자 효과 버튼 */
+  PK.root.querySelectorAll("[data-fx]").forEach(function(b){
+    b.addEventListener("mousedown", function(e){ e.preventDefault(); });
+    b.addEventListener("click", function(){ PK.note(ta.selectionStart !== ta.selectionEnd && fxToggle(ta, FX.filter(function(f){ return f.k === b.dataset.fx; })[0]) ? "" : "효과를 넣을 글자를 먼저 드래그해 주세요."); });
+  });
+  /* 이미지 넣기: asks for a file, then puts "[이미지 n]" under the given line */
+  var pf = PK.q("#pkPicFile"), picLn = 0;
+  function picAsk(ln){ picLn = ln; pf.click(); }
+  pf.addEventListener("change", function(){
+    var file = pf.files[0]; if(!file) return;
+    S.fileToDataUrl(file, 1600).then(function(u){ pf.value = ""; return S.loadImg(u).then(function(im){
+      var d = Object.keys(PK.st.imgs).concat(Object.keys(pics)).reduce(function(a, k){ return Math.max(a, +k); }, 0) + 1, inn = PK.st.w - 88;
+      pics[d] = u; picIm[d] = im; PK.st.imgs[d] = { h: Math.round(Math.min(inn * .75, inn * im.height / im.width)), x: .5, y: .5, z: 1 };
+      S.kvSet("pick-img", pics).catch(function(){ PK.note("이미지를 저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요."); });
+      var L = ta.value.split("\n"), ln = Math.min(picLn, L.length - 1), b = boxMap(L)[ln]; if(b) ln = b.z;
+      var at = L.slice(0, ln + 1).join("\n").length, str = (L[ln].trim() ? "\n" : "") + "[이미지 " + d + "]"; pkType(ta, at, at, str, at + str.length, window.matchMedia("(hover: none)").matches); PK.note("");
+    }); }).catch(function(){ pf.value = ""; PK.note("이 이미지를 넣지 못했어요. 다른 파일을 골라 주세요."); });
+  });
+  S.kvGet("pick-img").then(function(o){
+    var gone = false; o = o || {}; Object.keys(o).forEach(function(d){ if(PK.st.lines.indexOf("[이미지 " + d + "]") >= 0) pics[d] = pics[d] || o[d]; else gone = true; });
+    if(gone) S.kvSet("pick-img", pics);
+    return Promise.all(Object.keys(pics).map(function(d){ return S.loadImg(pics[d]).then(function(im){ if(im) picIm[d] = im; }); }));
+  }).then(function(){ PK.sync(); PK.draw(); });
+  /* 박스: put one line in [ ], or take the brackets of its box away */
+  function boxFlip(ln){
+    var L = ta.value.split("\n"), b = boxMap(L)[ln], a = b ? b.a : ln, z = b ? b.z : ln, from = L.slice(0, a).join("\n").length + (a ? 1 : 0), old = L.slice(a, z + 1).join("\n"), out;
+    if(b) out = old.replace(/\[/, "").replace(/\]\s*$/, "");
+    else { var m = pkNamed(old), t = (m ? m[1] : starNarr(old.trim()) || old).trim(); out = (m ? m[0] + ": " : "") + "[" + t + "]"; }
+    pkType(ta, from, from + old.length, out, from + out.length - (b ? 0 : 1), window.matchMedia("(hover: none)").matches);
+  }
+  /* 인물 편집 칸 */
+  var nm = PK.q("#pkName"), ci = PK.q("#pkColor"), fi = PK.q("#pkFile");
+  function unban(n){ PK.st.not = PK.st.not.filter(function(x){ return x !== n; }); if(NOT_NAMES.indexOf(n) >= 0 && PK.st.yes.indexOf(n) < 0) PK.st.yes.push(n); }
+  function addNew(){
+    var n = nm.value.replace(/[:：*"“”「」]/g, "").trim(); if(!n){ PK.note("이름을 적어주세요."); nm.focus(); return; }
+    unban(n);
+    if(savedOne(n)){ PK.note("이미 저장한 인물이에요. 아래에서 눌러 수정해 주세요."); return; }
+    var p = keepPerson(n, pkAll(PK), { color: pkNew.color, img: pkNew.img, src: pkNew.src, crop: pkNew.crop }); storePeople();
+    pkNew = { color: PALETTE[people.length % PALETTE.length], img: "", src: "", crop: null }; nm.value = "";
+    pkLoad(p).then(function(){ PK.changed(); pkForm(PK); PK.note("“" + n + "” 인물을 저장했어요."); });
+  }
+  nm.addEventListener("change", function(){ if(pkEdit) pkRename(PK, nm.value); });
+  nm.addEventListener("keydown", function(e){ if(e.key === "Enter" && !e.isComposing){ e.preventDefault(); if(pkEdit) nm.blur(); else addNew(); } });
+  ci.addEventListener("input", function(){ pkSet(PK, { color: ci.value }); });
+  fi.addEventListener("change", function(){ S.fileToDataUrl(fi.files[0], 1000).then(function(u){ fi.value = ""; PK.note(""); cropOpen(u, null); }, function(){ fi.value = ""; PK.note("이 이미지를 넣지 못했어요. 다른 파일을 골라 주세요."); }); });
+  /* 사진을 누르면 위치·크기 조정, 사진이 없을 때만 파일 고르기 */
+  PK.q("#pkFace").addEventListener("click", function(){ var p = pkEdit ? savedOne(pkEdit) : pkNew; if(p && p.img) cropOpen(p.src || p.img, p.crop); else fi.click(); });
+  /* ---- 위치·크기 창: crop = { x, y: middle of the circle on the picture (0–1), z: zoom from "just fills the circle" } */
+  var dlg = document.getElementById("cropDlg"), cc = document.getElementById("cropCv"), cz = document.getElementById("cropZ"), cim = null, csrc = "", crop = null, N = 280, R = 120;
+  function cropFit(){
+    var k = Math.max(2 * R / cim.width, 2 * R / cim.height) * crop.z, w = cim.width * k, h = cim.height * k;
+    crop.x = Math.min(1 - R / w, Math.max(R / w, crop.x)); crop.y = Math.min(1 - R / h, Math.max(R / h, crop.y));
+    return { w: w, h: h };
+  }
+  function cropDraw(){
+    var d = Math.max(1, window.devicePixelRatio || 1), x = cc.getContext("2d"), f = cropFit(); cc.width = cc.height = N * d; x.scale(d, d); x.imageSmoothingQuality = "high";
+    var ox = N / 2 - crop.x * f.w, oy = N / 2 - crop.y * f.h; x.fillStyle = PK.st.bg; x.fillRect(0, 0, N, N); x.drawImage(cim, ox, oy, f.w, f.h);
+    x.fillStyle = "rgba(15,15,18,.62)"; x.beginPath(); x.rect(0, 0, N, N); x.moveTo(N / 2 + R, N / 2); x.arc(N / 2, N / 2, R, 0, Math.PI * 2); x.closePath(); x.fill("evenodd");
+    x.strokeStyle = "#ffffff"; x.lineWidth = 2; x.beginPath(); x.arc(N / 2, N / 2, R, 0, 7); x.stroke(); cz.value = Math.round(crop.z * 100);
+  }
+  function cropOpen(src, c){ S.loadImg(src).then(function(im){ if(!im){ PK.note("이 이미지를 열 수 없어요."); return; } cim = im; csrc = src; crop = c ? Object.assign({}, c) : { x: .5, y: .5, z: 1 }; dlg.showModal(); cropDraw(); }); }
+  var grab = null;
+  cc.addEventListener("pointerdown", function(e){ grab = { x: e.clientX, y: e.clientY, cx: crop.x, cy: crop.y }; cc.setPointerCapture(e.pointerId); });
+  cc.addEventListener("pointermove", function(e){ if(!grab) return; var f = cropFit(), s = N / cc.getBoundingClientRect().width; crop.x = grab.cx - (e.clientX - grab.x) * s / f.w; crop.y = grab.cy - (e.clientY - grab.y) * s / f.h; cropDraw(); });
+  ["pointerup", "pointercancel"].forEach(function(t){ cc.addEventListener(t, function(){ grab = null; }); });
+  cc.addEventListener("wheel", function(e){ e.preventDefault(); crop.z = Math.min(5, Math.max(1, crop.z * Math.exp(-e.deltaY * .0015))); cropDraw(); }, { passive: false });
+  cc.addEventListener("keydown", function(e){ var d = { ArrowLeft: [.02, 0], ArrowRight: [-.02, 0], ArrowUp: [0, .02], ArrowDown: [0, -.02] }[e.key]; if(!d) return; e.preventDefault(); crop.x += d[0]; crop.y += d[1]; cropDraw(); });
+  cz.addEventListener("input", function(){ crop.z = cz.value / 100; cropDraw(); });
+  document.getElementById("cropNo").addEventListener("click", function(){ dlg.close(); });
+  document.getElementById("cropOk").addEventListener("click", function(){
+    var c = document.createElement("canvas"), f = cropFit(), k = 200 / R; c.width = c.height = 400;
+    var x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(cim, 200 - crop.x * f.w * k, 200 - crop.y * f.h * k, f.w * k, f.h * k);
+    pkSet(PK, { img: S.encode(c, .9), src: csrc, crop: crop }); dlg.close();
+  });
+  PK.q("#pkNoPhoto").addEventListener("click", function(){ pkSet(PK, { img: "", src: "", crop: null }); });
+  PK.q("#pkDone").addEventListener("click", function(){ if(!pkEdit){ addNew(); return; } if(!savedOne(pkEdit)){ var n = pkEdit; keepPerson(n, pkAll(PK)); storePeople(); PK.note("“" + n + "” 인물을 저장했어요."); } pkPick(PK, ""); });
+  PK.q("#pkCancel").addEventListener("click", function(){ pkPick(PK, ""); });
+  /* ---- 글 칸: a see-through copy of the text lies over the textarea; in it every "이름:" is a button, and every other line has a + */
+  var pop = document.getElementById("pkPop"), mir = PK.q("#pkMir"), mirIn = mir.firstElementChild, mirKey = "";
+  function mirror(){
+    mirIn.style.width = ta.clientWidth + "px"; mir.style.height = ta.offsetHeight + "px"; mirIn.style.transform = "translateY(" + -ta.scrollTop + "px)";
+    var ns = pkAll(PK), key = ta.value + JSON.stringify([PK.st.cast, people.map(function(p){ return [p.name, p.color]; })]); if(key === mirKey) return; mirKey = key;
+    var bm = boxMap(ta.value.split("\n"));
+    mirIn.innerHTML = ta.value.split("\n").map(function(l, i){
+      var m = pkNamed(l), cls = bm[i] ? '<div class="ln-box">' : "<div>"; if(!l.trim()) return cls + "&#8203;</div>";
+      if(picId(l)) return "<div>" + l.match(/^\s*/)[0] + '<span role="button" class="ln-who" data-pic="1" title="이미지 크기 바꾸기" style="--c:var(--ink-muted)">' + S.esc(l.trim()) + "</span></div>";
+      if(bm[i] && i > bm[i].a) return cls + S.esc(l) + "</div>";
+      if(!m) return cls + '<button type="button" tabindex="-1" class="ln-add" data-ln="' + i + '" title="대사나 박스로 바꾸기">+</button>' + S.esc(l) + "</div>";
+      var pre = l.slice(0, l.length - m[1].length), lab = pre.replace(/\s+$/, ""), lead = lab.match(/^\s*/)[0], col = pkColor(m[0], ns);
+      return cls + lead + '<span role="button" class="ln-who" data-ln="' + i + '" title="눌러서 인물 바꾸기" style="--c:' + col + '">' + S.esc(lab.slice(lead.length)) + "</span>" + S.esc(l.slice(lab.length)) + "</div>";
+    }).join("");
+  }
+  ta.addEventListener("scroll", mirror); ta.addEventListener("input", mirror); new ResizeObserver(mirror).observe(ta);
+  var sync0 = PK.sync; PK.sync = function(){ sync0(); mirror(); };
+  if(document.fonts) document.fonts.ready.then(mirror);
+  function popClose(){ pop.hidden = true; }
+  function popShow(el){ pop.hidden = false; var b = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight; pop.style.left = Math.max(8, Math.min(b.left, window.innerWidth - w - 8)) + "px"; pop.style.top = (b.bottom + 6 + h > window.innerHeight - 8 ? Math.max(8, b.top - h - 6) : b.bottom + 6) + "px"; }
+  mir.addEventListener("mousedown", function(e){ e.preventDefault(); });
+  mir.addEventListener("click", function(e){
+    if(e.target.closest("[data-pic]")){ var cd = PK.q("#pkPicCard"); if(cd.classList.contains("folded")) cd.querySelector(".fold-btn").click(); cd.scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
+    var el = e.target.closest("[data-ln]"); if(!el) return; e.stopPropagation(); memoClose();
+    var ln = +el.dataset.ln, l = ta.value.split("\n")[ln], m = pkNamed(l), who = m ? m[0] : "", ns = pkAll(PK), lab = pkLabel(l);
+    pop.innerHTML = "";
+    function item(label, on, fn, face){ var b = document.createElement("button"); b.type = "button"; if(on) b.className = "on"; if(face) b.appendChild(face); b.appendChild(document.createTextNode(label)); b.addEventListener("click", function(){ popClose(); fn(); }); pop.appendChild(b); }
+    ns.concat(people.map(function(p){ return p.name; }).filter(function(n){ return ns.indexOf(n) < 0; })).forEach(function(n){
+      var f = document.createElement("i"), p = savedOne(n), col = pkColor(n, ns); f.className = "face"; f.style.cssText = "background:" + (p && p.img ? PK.st.bg : col) + (p && p.img ? ' url("' + p.img + '") center/cover' : "") + ";color:" + S.inkOn(col, true); f.textContent = p && p.img ? "" : chars(n)[0];
+      item(n, n === who, function(){ if(n !== who) pkGive(PK, [ln], n); }, f);
+    });
+    if(pop.children.length) pop.appendChild(document.createElement("hr"));
+    if(who) item("지문으로 변경", false, function(){ pkGive(PK, [ln], ""); });
+    item(boxMap(ta.value.split("\n"))[ln] ? "박스 풀기" : "박스로 변경", false, function(){ boxFlip(ln); });
+    item("아래에 이미지 넣기", false, function(){ picAsk(ln); });
+    if(who){
+      if(!savedOne(who)) item("“" + who + "”은(는) 인물 아님", false, function(){ PK.st.yes = PK.st.yes.filter(function(x){ return x !== who; }); if(!notName(who)) PK.st.not.push(who); PK.st.cast = PK.st.cast.filter(function(x){ return x !== who; }); PK.changed(); PK.note("이제 “" + who + ":”는 적힌 그대로 나와요."); });
+    } else if(lab) item("“" + lab + "”을(를) 인물로 쓰기", false, function(){ unban(lab); castAdd(PK, lab); PK.changed(); });
+    popShow(el);
+  });
+  /* ---- 미리보기: 누른 자리에 손글씨 메모 */
+  var cv = PK.canvas, mp = document.getElementById("memoPop"), mt = document.getElementById("memoT"), mc = document.getElementById("memoC"), cur = null, hold = null;
+  function at(e){ var b = cv.getBoundingClientRect(), k = PK.st.w / b.width; return { x: (e.clientX - b.left) * k, y: (e.clientY - b.top) * k }; }
+  function memoOn(p){ return (PK.memoAt || []).filter(function(b){ return p.x >= b.x - 6 && p.x <= b.x + b.w + 6 && p.y >= b.y - 3 && p.y <= b.y + b.h + 3; }).pop(); }
+  function picOn(p){ return (PK.picAt || []).filter(function(b){ return picIm[b.id] && p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h; })[0]; }
+  function pinTo(m, x, y){ var h = (PK.hits || []).slice().sort(function(a, b){ return Math.abs((a.ty + a.end) / 2 - y) - Math.abs((b.ty + b.end) / 2 - y); })[0]; if(!h) return; m.x = Math.max(0, Math.min(.97, x / PK.st.w)); m.i = h.i; m.t = h.t; m.dy = Math.round(y - h.ty); }
+  function memoClose(){ if(mp.hidden) return; mp.hidden = true; if(cur && !cur.s.trim()) PK.st.memos = PK.st.memos.filter(function(m){ return m !== cur; }); cur = null; PK.changed(); }
+  function memoOpen(m, x, y){
+    popClose(); cur = m; mt.value = m.s; mc.value = m.c; mp.hidden = false; var w = mp.offsetWidth, h = mp.offsetHeight;
+    mp.style.left = Math.max(8, Math.min(x, window.innerWidth - w - 8)) + "px"; mp.style.top = (y + 34 + h > window.innerHeight - 8 ? Math.max(8, y - h - 16) : y + 34) + "px"; mt.focus({ preventScroll: true });
+  }
+  cv.style.cursor = "text"; cv.style.touchAction = "manipulation";
+  cv.addEventListener("pointermove", function(e){
+    var p = at(e);
+    if(!hold){ cv.style.cursor = memoOn(p) || picOn(p) ? "grab" : PK.api.empty() ? "" : "text"; return; }
+    if(!hold.go && Math.hypot(e.clientX - hold.cx, e.clientY - hold.cy) < 5) return;
+    if(!hold.go){ hold.go = true; memoClose(); } cv.style.cursor = "grabbing"; if(hold.b){ var f = picFit(picIm[hold.b.id], hold.b.w, hold.b.h, hold.m); hold.m.x = hold.x - (p.x - hold.ox) / f.w; hold.m.y = hold.y - (p.y - hold.oy) / f.h; picFit(picIm[hold.b.id], hold.b.w, hold.b.h, hold.m); PK.draw(); return; } pinTo(hold.m, p.x - hold.ox, p.y - hold.oy); PK.draw();
+  });
+  cv.addEventListener("pointerdown", function(e){ var p = at(e), b = memoOn(p); if(b){ hold = { m: PK.st.memos[b.i], ox: p.x - b.x, oy: p.y - b.y, cx: e.clientX, cy: e.clientY }; cv.setPointerCapture(e.pointerId); e.preventDefault(); return; }
+    b = picOn(p); if(b){ var m = PK.st.imgs[b.id]; hold = { b: b, m: m, x: m.x, y: m.y, ox: p.x, oy: p.y, cx: e.clientX, cy: e.clientY }; cv.setPointerCapture(e.pointerId); e.preventDefault(); } });
+  cv.addEventListener("wheel", function(e){ var b = picOn(at(e)); if(!b) return; e.preventDefault(); var m = PK.st.imgs[b.id]; m.z = Math.min(6, Math.max(.15, m.z * Math.exp(-e.deltaY * .0015))); PK.persist(); PK.draw(); }, { passive: false });
+  cv.addEventListener("pointerup", function(){ if(hold && hold.go){ PK.persist(); cv._moved = true; } hold = null; });
+  cv.addEventListener("pointercancel", function(){ hold = null; });
+  cv.addEventListener("click", function(e){
+    e.stopPropagation(); if(cv._moved){ cv._moved = false; return; }
+    var was = !mp.hidden, p = at(e), b = memoOn(p), m = b && PK.st.memos[b.i]; memoClose(); popClose();
+    if(m){ memoOpen(m, e.clientX, e.clientY); return; }
+    if(was || PK.api.empty()) return;                              /* first click outside only closes */
+    m = { s: "", c: PK.st.pen }; pinTo(m, p.x, p.y - PK.st.fs * .5); PK.st.memos.push(m); memoOpen(m, e.clientX, e.clientY);
+  });
+  mt.addEventListener("input", function(){ if(cur){ cur.s = mt.value; PK.persist(); PK.draw(); } });
+  mt.addEventListener("keydown", function(e){ if(e.key === "Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); memoClose(); } });
+  mc.addEventListener("input", function(){ if(cur){ cur.c = PK.st.pen = mc.value; PK.persist(); PK.draw(); } });
+  document.getElementById("memoOk").addEventListener("click", memoClose);
+  document.getElementById("memoDel").addEventListener("click", function(){ if(cur) cur.s = ""; memoClose(); });
+  document.addEventListener("click", function(e){ if(!pop.contains(e.target)) popClose(); if(!mp.contains(e.target)) memoClose(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ popClose(); memoClose(); } });
+  window.addEventListener("scroll", function(e){ if(!pop.contains(e.target)) popClose(); }, true);
+  PK.q("#pkDel").addEventListener("click", function(){ if(!S.armed(this, "한 번 더")) return; var p = savedOne(pkEdit); if(pkAll(PK).indexOf(pkEdit) >= 0) castAdd(PK, pkEdit); people = people.filter(function(q){ return q !== p; }); delete pkImg[pkEdit]; storePeople(); pkEdit = ""; PK.changed(); pkForm(PK); PK.note("“" + p.name + "” 인물을 저장 목록에서 지웠어요."); });
+  S.kvGet("people").then(function(l){ people = Array.isArray(l) ? l : []; return Promise.all(people.map(pkLoad)); }).then(function(){ PK.sync(); PK.draw(); });
+})();
+window.__pick = PK.api;
+if(!PK.st.castV){ pkNot = PK.st.not; pkYes = PK.st.yes; PK.st.lines.split("\n").forEach(function(l){ var n = pkLabel(l); if(n && !notName(n)) castAdd(PK, n); }); PK.st.castV = 1; }
+PK.start();
 window.__messenger = MS.api; window.__copypaste = CP.api;
 MS.st.font = "go";
 if(!SKINS[MS.st.skin]){ MS.st.skin = "kakao"; Object.assign(MS.st, SKINS.kakao.set); }
@@ -3644,7 +4399,7 @@ MS.start(); CP.start();
     stageType: "none", stageColor: "#3a3833", stageImage: null, stageDim: 15, stagePad: 0, shadow: false,
     padY: 38, ratio: "free"
   };
-  DEFAULT_STYLE.v3 = true; DEFAULT_STYLE.v5 = true; DEFAULT_STYLE.v6 = true;
+  DEFAULT_STYLE.v3 = true; DEFAULT_STYLE.v5 = true; DEFAULT_STYLE.v6 = true; DEFAULT_STYLE.v7 = true;
   var defaultState = { style: clone(DEFAULT_STYLE), title: "", pairName: "", characters: [], blocks: [] };
 
   /* 노트 종류: only the paper pattern changes (edge / colours / backdrop stay as they are) */
@@ -3680,6 +4435,12 @@ MS.start(); CP.start();
     s.title = f(s.title);
     (s.blocks || []).forEach(function(b){ ["heading", "text", "dialogue", "name", "keep"].forEach(function(k){ if(b[k]) b[k] = f(b[k]); }); });
   }
+  /* circles used to be written ((글자)), which got tangled up with (지시문) */
+  function renameCircles(s){
+    function f(t){ return typeof t === "string" ? t.replace(/\(\(((?:[^()\n]|\([^()\n]*\))+?)\)\)/g, "@@$1@@") : t; }
+    s.title = f(s.title);
+    (s.blocks || []).forEach(function(b){ ["heading", "text", "dialogue", "name", "keep"].forEach(function(k){ if(b[k]) b[k] = f(b[k]); }); });
+  }
   function loadState(){
     var parsed;
     try{
@@ -3695,6 +4456,7 @@ MS.start(); CP.start();
     if(typeof parsed.title !== "string") parsed.title = "";
     var wasV3 = !!parsed.style.v3, hadV5 = !!parsed.style.v5;
     if(!parsed.style.v6) dropHighlights(parsed);
+    if(!parsed.style.v7) renameCircles(parsed);
     Object.keys(DEFAULT_STYLE).forEach(function(k){
       if(parsed.style[k] === undefined) parsed.style[k] = DEFAULT_STYLE[k];
     });
@@ -3767,7 +4529,7 @@ MS.start(); CP.start();
   function r2(n){ return Math.round(n * 100) / 100; }
 
   /* ---------- inline formatting ----------
-     **굵게**  //기울임//  ||블러||  __색연필 밑줄__  ((색연필 동그라미))  (지시문 → 기울임+옅게)
+     **굵게**  //기울임//  ||블러||  __색연필 밑줄__  @@색연필 동그라미@@  (지시문 → 기울임+옅게)
      Parsed once into "runs" with flags; both the HTML preview and the canvas export use the same runs. */
   var INLINE_RULES = [
     { re: /\*\*([^\n]+?)\*\*/, flag: "bold" },
@@ -3775,8 +4537,6 @@ MS.start(); CP.start();
     { re: /\|\|([^\n]+?)\|\|/, flag: "blur" },
     { re: /\[\[([^\n]+?)\]\]/, flag: "redact" },
     { re: /\{\{([^\n]+?)\}\}/, flag: "redactChar" },
-    { re: /__([^\n]+?)__/,     flag: "under" },
-    { re: /\(\(([^\n]+?)\)\)/, flag: "circle" },
     { re: /\(([^()]*)\)/,      flag: "paren" }
   ];
   /* a mark gets a number so that bold/italic pieces inside it still share one stroke, and neighbours don't merge */
@@ -3784,7 +4544,7 @@ MS.start(); CP.start();
   function pencilColor(){ return SC.readable(state.style.pencil, state.style.bg, 2.4); }
   function parseInline(text, base){
     var runs = [];
-    function push(t, flags){ if(t) runs.push({ t: t, bold: !!flags.bold, italic: !!flags.italic, blur: !!flags.blur, under: flags.under || 0, circle: flags.circle || 0, paren: !!flags.paren, redact: !!flags.redact, redactChar: !!flags.redactChar }); }
+    function push(t, flags){ if(t) runs.push({ t: t, bold: !!flags.bold, italic: !!flags.italic, blur: !!flags.blur, paren: !!flags.paren, redact: !!flags.redact, redactChar: !!flags.redactChar }); }
     function walk(str, flags){
       while(str.length){
         var best = null;
@@ -3794,14 +4554,24 @@ MS.start(); CP.start();
         }
         if(!best){ push(str, flags); return; }
         if(best.m.index > 0) push(str.slice(0, best.m.index), flags);
-        var f = {}; for(var k in flags) f[k] = flags[k]; f[best.flag] = best.flag === "under" || best.flag === "circle" ? ++markSeq : true;
+        var f = {}; for(var k in flags) f[k] = flags[k]; f[best.flag] = true;
         if(best.flag === "paren"){ push("(", f); walk(best.m[1], f); push(")", f); }
         else walk(best.m[1], f);
         str = str.slice(best.m.index + best.m[0].length);
       }
     }
-    walk(String(text || ""), base || {});
-    return runs;
+    /* pencil marks are lifted out first (as single marker characters) so they can sit anywhere, even across
+       the edge of a (지시문) or //기울임//, without changing how the words themselves are styled */
+    walk(String(text || "").replace(/__([^\n]+?)__/g, "\uE000$1\uE000").replace(/@@([^\n]+?)@@/g, "\uE001$1\uE001"), base || {});
+    var out = [], under = 0, circle = 0;
+    runs.forEach(function(run){
+      run.t.split(/([\uE000\uE001])/).forEach(function(t){
+        if(t === "\uE000") under = under ? 0 : ++markSeq;
+        else if(t === "\uE001") circle = circle ? 0 : ++markSeq;
+        else if(t) out.push(Object.assign({}, run, { t: t, under: under, circle: circle }));
+      });
+    });
+    return out;
   }
   function runsToHtml(runs, color, blurR){ return markHtml(runs, ["circle", "under"], color, blurR); }
   function markHtml(runs, kinds, color, blurR){
@@ -3838,12 +4608,7 @@ MS.start(); CP.start();
   function plainHtml(runs, color, blurR){
     return runs.map(function(r){
       if(r.redactChar){
-        /* one box per character, spaces stay open */
-        return Array.from(r.t).map(function(ch){
-          if(ch === "\n") return "<br>";
-          if(/\s/.test(ch)) return escapeHtml(ch);
-          return '<span style="background:linear-gradient(' + color + ',' + color + ') center/calc(100% - 2px) 72% no-repeat;color:transparent">' + escapeHtml(ch) + "</span>";
-        }).join("");
+        return SC.boxHtml(r.t, color);
       }
       var t = escapeHtml(r.t).replace(/\n/g, "<br>");
       var css = "";
@@ -3865,23 +4630,27 @@ MS.start(); CP.start();
   function effAlign(){ return "left"; }
   function hasBox(b){ return isTextBlock(b) && !!st(b).box && st(b).box !== "none"; }
   function boxPad(size){ return { y: Math.round(size * 0.55), x: Math.round(size * 0.75) }; }
-  function blockBase(b){ var s = st(b); return { bold: b.type === "scene" || !!s.bold, italic: !!s.italic, blur: (s.blur || 0) > 0 }; }
+  /* 지문 leans (unless its I button is switched off) and its first line starts one tab in, like a paragraph */
+  var TAB = 2;
+  function firstIndent(b){ return b.type === "situation" ? effSize(b) * TAB : 0; }
+  function isItalic(b){ var v = st(b).italic; return v === undefined ? b.type === "situation" : !!v; }
+  function blockBase(b){ var s = st(b); return { bold: b.type === "scene" || !!s.bold, italic: isItalic(b), blur: (s.blur || 0) > 0 }; }
   function blockBlurR(b){ var s = st(b); return (s.blur || 0) > 0 ? s.blur : state.style.blurAmount; }
   function blockGeo(b){
     var S = state.style, x0 = S.padX, x1 = S.paperWidth - S.padX;
-    if(b.type === "situation" && effAlign(b) === "left") x0 += S.nameCol;
+    if(b.type === "situation") x0 += S.nameCol;
     return { x0: x0, x1: x1 };
   }
   function isStyled(b){
     var s = st(b);
-    return !!(s.size || s.color || s.bold || s.italic || s.blur || (s.box && s.box !== "none") ||
+    return !!(s.size || s.color || s.bold || isItalic(b) !== (b.type === "situation") || s.blur || (s.box && s.box !== "none") ||
               (b.type === "line" && (s.lineStyle || s.lineWidth || s.lineOpacity)));
   }
   function gapBefore(prevType, type, fs){
     if(prevType === null) return 0;
-    if(type === "scene") return fs * 2.0;
+    if(type === "scene") return fs * (prevType === "image" ? 2.2 : 2.0);
+    if(type === "image" || prevType === "image") return fs * 1.7;
     if(prevType === "scene") return fs * 0.5;
-    if(type === "image") return fs * 1.0;
     if(type === "line" || prevType === "line") return fs * 0.9;
     if(type === "situation" || prevType === "situation") return fs * 1.0;
     return fs * 0.5;
@@ -4225,8 +4994,9 @@ MS.start(); CP.start();
   /* who is acting in a piece of narration:
      1) a known name (or CODENAME like ARCHON-18) used as a subject anywhere — the last one wins
      2) otherwise a 2–8 letter word + 은/는/이/가 at the start of a sentence ("리프트는 …") */
+  var rosterFor = null, notFor = null;
   function subjectOf(p){
-    var roster = state.characters.map(function(c){ return c.name; });
+    var roster = rosterFor || state.characters.map(function(c){ return c.name; });
     var cands = roster.map(function(n){ return n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
     cands.push("[A-Z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)+", "[A-Z]{2,}[0-9]*");
     var re = new RegExp("(" + cands.join("|") + ")(?:은|는|이|가)(?=\\s)", "g"), hit, lastHit = null;
@@ -4247,6 +5017,7 @@ MS.start(); CP.start();
     var starRe = /\*{1,2}([^*]+?)\*{1,2}/g;
     var starMode = paras.some(function(p){ return /^\*{1,2}[^*]+\*{1,2}$/.test(p); });
     paras.forEach(function(para){
+      if(notFor && (/^(#|[(（].*[)）]$)/.test(para) || (/^\[|\]$/.test(para) && !/["“”「」]/.test(para)))){ items.push({ type: "situation", text: para }); return; }
       if(/^#/.test(para)){ items.push({ type: "scene", text: para.replace(/^#\s*/, "") }); return; }
       /* a line that is only "(…)" right after a line of dialogue = its translation / aside → keep it with that line */
       var prevIt = items[items.length - 1];
@@ -4265,6 +5036,7 @@ MS.start(); CP.start();
         if(starMode){ items.push({ type: "dialogue", text: para.replace(/^["“「](.*)["”」]$/, "$1") }); return; }
       }
       var nm = para.match(/^([^:：\s"“「]{1,12})\s*[:：]\s*(.+)$/);
+      if(nm && notFor && notFor(nm[1])){ items.push({ type: "situation", text: para }); return; }
       if(nm){ items.push({ type: "dialogue", text: nm[2].replace(/^["“「](.*)["”」]$/, "$1"), name: nm[1] }); return; }
       var qre = /["“「『]([^"”」』]+)["”」』]/g, m, last = 0, found = false;
       while((m = qre.exec(para))){
@@ -4410,7 +5182,7 @@ MS.start(); CP.start();
     { marker: "[[", end: "]]", cls: "redact", html: "<span></span>", title: "검은 박스로 가리기 — 이어서 ([[글자]])" },
     { marker: "{{", end: "}}", cls: "redact-char", html: "<span></span><span></span><span></span>", title: "검은 박스로 가리기 — 한 글자씩 ({{글자}})" },
     { marker: "__", cls: "pc", html: '<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke-linecap="round"><path d="M6 11.5L10 3l4 8.500M7.300 9h5.400" stroke="currentColor" stroke-width="1.500"/><path d="M3 16.500c4-1.200 9 .8 14-.6" stroke="#d3342b" stroke-width="2.200"/></svg>', title: "빨간 색연필 밑줄 (__글자__)" },
-    { marker: "((", end: "))", cls: "pc", html: '<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke-linecap="round"><path d="M7.500 12.500L10 7l2.500 5.500M8.300 11h3.400" stroke="currentColor" stroke-width="1.400"/><path d="M5 4.500C9 1.500 18 3 18 10s-8 8-12 6.500S1 9 6 3.500" stroke="#d3342b" stroke-width="1.900"/></svg>', title: "빨간 색연필 동그라미 (((글자)))" }
+    { marker: "@@", cls: "pc", html: '<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke-linecap="round"><path d="M7.500 12.500L10 7l2.500 5.500M8.300 11h3.400" stroke="currentColor" stroke-width="1.400"/><path d="M5 4.500C9 1.500 18 3 18 10s-8 8-12 6.500S1 9 6 3.500" stroke="#d3342b" stroke-width="1.900"/></svg>', title: "빨간 색연필 동그라미 (@@글자@@)" }
   ];
   function buildFmtBar(getEl){
     var bar = document.createElement("div");
@@ -4471,7 +5243,7 @@ MS.start(); CP.start();
   }
 
   function setFolded(block, f){ block.folded = f; renderEditor(); saveState(); }
-  function plainText(t){ return String(t || "").replace(/\*\*|\/\/|\|\||\[\[|\]\]|\{\{|\}\}/g, "").replace(/__([^\n]+?)__/g, "$1").replace(/\(\(([^\n]+?)\)\)/g, "$1").replace(/\n+/g, " ").trim(); }
+  function plainText(t){ return String(t || "").replace(/\*\*|\/\/|\|\||\[\[|\]\]|\{\{|\}\}/g, "").replace(/__([^\n]+?)__/g, "$1").replace(/@@([^\n]+?)@@/g, "$1").replace(/\n+/g, " ").trim(); }
   function buildBlockCard(block, idx, total){
     var card = document.createElement("div");
     card.className = "block-card";
@@ -4516,12 +5288,13 @@ MS.start(); CP.start();
       controls.appendChild(styleBtn);
     }
     controls.appendChild(makeIconBtn("복제", "⧉", function(){ duplicateBlock(block.id); }));
-    controls.appendChild(makeIconBtn(block.folded ? "펼치기" : "접기", block.folded ? "▾" : "▴", function(){ setFolded(block, !block.folded); }));
     controls.appendChild(makeIconBtn("삭제", "✕", function(){ removeBlock(block.id); }, block.locked));
     var left = document.createElement("div"); left.className = "block-head-left";
     left.appendChild(grip); left.appendChild(tag); if(sum) left.appendChild(sum);
     head.appendChild(left); head.appendChild(controls);
     card.appendChild(head);
+    head.title = block.folded ? "눌러서 펼치기" : "눌러서 접기";
+    head.addEventListener("click", function(e){ if(!e.target.closest("button, input, select, .drag-grip")) setFolded(block, !block.folded); });
     if(block.hidden) card.classList.add("is-hidden");
     if(block.locked) card.classList.add("is-locked");
     if(block.folded){ card.classList.add("is-folded"); if(block.locked){ grip.style.pointerEvents = "none"; grip.style.opacity = ".2"; } return card; }
@@ -4544,7 +5317,7 @@ MS.start(); CP.start();
       input.value = block.heading || "";
       input.addEventListener("input", function(){ block.heading = input.value.replace(/^#\s*/, ""); onChange(); });
       input.addEventListener("keydown", ctrlEnter);
-      head.insertBefore(buildFmtBar(function(){ return input; }), controls);
+      card.appendChild(buildFmtBar(function(){ return input; }));
       var row = document.createElement("div");
       row.className = "scene-row";
       var hash = document.createElement("span");
@@ -4558,7 +5331,7 @@ MS.start(); CP.start();
       ta.value = block.text || "";
       ta.addEventListener("input", function(){ block.text = ta.value; autoGrow(ta); onChange(); });
       ta.addEventListener("keydown", ctrlEnter);
-      head.insertBefore(buildFmtBar(function(){ return ta; }), controls);
+      card.appendChild(buildFmtBar(function(){ return ta; }));
       card.appendChild(ta);
       requestAnimationFrame(function(){ autoGrow(ta); });
     } else if(block.type === "dialogue"){
@@ -4582,7 +5355,7 @@ MS.start(); CP.start();
       var topRow = document.createElement("div");
       topRow.className = "dlg-top";
       var fb = buildFmtBar(function(){ return lineTa; });
-      topRow.appendChild(spk); head.insertBefore(fb, controls);
+      topRow.appendChild(spk); topRow.appendChild(fb);
       card.appendChild(topRow);
       card.appendChild(lineTa);
       requestAnimationFrame(function(){ autoGrow(lineTa); });
@@ -4724,9 +5497,9 @@ MS.start(); CP.start();
     var tog = item("");
     [["bold", "B", "굵게", "font-weight:800"], ["italic", "I", "기울임", "font-style:italic;font-family:'Noto Serif KR',serif"]].forEach(function(p){
       var b = document.createElement("button");
-      b.type = "button"; b.className = "icon-btn" + (s[p[0]] ? " on" : "");
+      b.type = "button"; b.className = "icon-btn" + ((p[0] === "italic" ? isItalic(block) : s[p[0]]) ? " on" : "");
       b.textContent = p[1]; b.title = p[2] + " (블록 전체)"; b.style.cssText = p[3];
-      b.addEventListener("click", function(){ s[p[0]] = !s[p[0]]; b.classList.toggle("on", !!s[p[0]]); changed(); });
+      b.addEventListener("click", function(){ s[p[0]] = !(p[0] === "italic" ? isItalic(block) : s[p[0]]); b.classList.toggle("on", !!s[p[0]]); changed(); });
       tog.appendChild(b);
     });
 
@@ -4927,7 +5700,7 @@ MS.start(); CP.start();
           var canvas = document.createElement("canvas");
           canvas.width = w; canvas.height = h;
           canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-          callback(canvas.toDataURL("image/jpeg", 0.85));
+          callback(SC.encode(canvas, 0.85));
         }catch(err){ callback(e.target.result); }
       };
       img.onerror = function(){ callback(e.target.result); };
@@ -4981,6 +5754,7 @@ MS.start(); CP.start();
           if(boxFill(kind)) css += "background:" + boxVeil() + ";";
           if(boxStroke(kind)) css += "outline:1px " + (kind === "dashed" ? "dashed" : "solid") + " " + hexWithAlpha(col, BOX_LINE) + ";outline-offset:-1px;";
         }
+        if(firstIndent(b)) css += "text-indent:" + r2(firstIndent(b)) + "px;";
         css += "margin-left:" + ml + "px;margin-right:" + mr + "px;";
         if(align !== "left") css += "text-align:" + align + ";";
         var inner;
@@ -5009,7 +5783,7 @@ MS.start(); CP.start();
           var polys = tornBandPolys(b, g.w, g.h);
           html += '<div class="p-block" style="' + boxStyle + 'position:relative">' +
                   '<div style="position:absolute;inset:0;background:' + fringeColor() + ";clip-path:" + polyCss(polys.outer) + '"></div>' +
-                  '<div style="position:absolute;inset:0;overflow:hidden;background:#111;clip-path:' + polyCss(polys.inner) + '">' +
+                  '<div style="position:absolute;inset:0;overflow:hidden;background:' + (b.dataUrl ? S.bg : "#111") + ';clip-path:' + polyCss(polys.inner) + '">' +
                   (imgTag || '<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#999;font-size:13px">이미지를 선택해주세요</div>') +
                   "</div>" + handles(b) + "</div>";
         } else if(b.dataUrl){
@@ -5348,7 +6122,7 @@ MS.start(); CP.start();
   }
   function redrawAll(){ openStyles = {}; renderEditor(); renderCastChips(); syncSettingsUI(); renderPreview(); }
   function loadTemplate(t){
-    var item = clone(t); if(!item.style.v6) dropHighlights(item);
+    var item = clone(t); if(!item.style.v6) dropHighlights(item); if(!item.style.v7) renameCircles(item);
     Object.keys(DEFAULT_STYLE).forEach(function(k){ state.style[k] = item.style[k] !== undefined ? item.style[k] : clone(DEFAULT_STYLE[k]); });
     ["title", "pairName"].forEach(function(k){ state[k] = typeof item[k] === "string" ? item[k] : ""; });
     ["characters", "blocks"].forEach(function(k){ state[k] = Array.isArray(item[k]) ? item[k] : []; });
@@ -5457,7 +6231,7 @@ MS.start(); CP.start();
   function toTokens(runs){
     var out = [];
     runs.forEach(function(r){
-      tokenizeRunText(r.t).forEach(function(t){
+      (r.redactChar ? SC.units(r.t) : tokenizeRunText(r.t)).forEach(function(t){
         out.push({ t: t, bold: r.bold, italic: r.italic, blur: r.blur, under: r.under, circle: r.circle, paren: r.paren, redact: r.redact, redactChar: r.redactChar });
       });
     });
@@ -5466,16 +6240,17 @@ MS.start(); CP.start();
   function tokenFont(tok, sizePx, fam){
     return ((tok.italic || tok.paren) ? "italic " : "") + (tok.bold ? "700 " : "400 ") + sizePx + "px " + (fam || fontFamily());
   }
-  function wrapTokens(ctx, tokens, maxWidth, sizePx, fam){
+  function tokWidth(ctx, tok, size, fam){ ctx.font = tokenFont(tok, size, fam); return tok.redactChar ? SC.boxWidth(ctx, tok.t, size) : ctx.measureText(tok.t).width; }
+  function wrapTokens(ctx, tokens, maxWidth, sizePx, fam, indent){
     maxWidth = Math.max(20, maxWidth);
-    var lines = [[]], curWidth = 0;
+    var lines = [[]], curWidth = indent || 0;
     tokens.forEach(function(tok){
       if(tok.t === "\n"){ lines.push([]); curWidth = 0; return; }
       ctx.font = tokenFont(tok, sizePx, fam);
-      var w = ctx.measureText(tok.t).width;
+      var w = tokWidth(ctx, tok, sizePx, fam);
       var isSpace = /^\s+$/.test(tok.t);
-      if(w > maxWidth && tok.t.length > 1){
-        if(curWidth > 0){ lines.push([]); curWidth = 0; }
+      if(w > maxWidth && tok.t.length > 1 && !tok.redactChar){
+        if(lines[lines.length - 1].length){ lines.push([]); curWidth = 0; }
         var cur = "";
         for(var k = 0; k < tok.t.length; k++){
           var next = cur + tok.t[k];
@@ -5488,7 +6263,19 @@ MS.start(); CP.start();
         return;
       }
       if(curWidth + w > maxWidth && lines[lines.length - 1].length > 0){
-        lines.push([]); curWidth = 0;
+        /* like the browser: a line never starts with closing punctuation or ends with an opening bracket.
+           A full stop that is only just too wide may hang over the edge; otherwise the word before it comes along. */
+        var closing = /^[.,!?…·:;~)\]}」』”’"'。、，！？）]$/.test(tok.t) && !tok.redactChar, line = lines[lines.length - 1], carry = [], cw = 0;
+        if(closing && curWidth + w - maxWidth <= sizePx * 0.3){ line.push(tok); curWidth += w; return; }
+        var need = closing;
+        while(line.length > 1 && carry.length < 6){
+          var lastTok = line[line.length - 1], opens = /^[(\[{「『“‘（]$/.test(lastTok.t), closes = /^[.,!?…·:;~)\]}」』”’"'。、，！？）]$/.test(lastTok.t);
+          if(/^\s+$/.test(lastTok.t) || !(need || opens && !lastTok.redactChar)) break;
+          line.pop(); carry.unshift(lastTok); cw += tokWidth(ctx, lastTok, sizePx, fam);
+          need = need && closes;
+        }
+        ctx.font = tokenFont(tok, sizePx, fam);
+        lines.push(carry); curWidth = cw;
         if(isSpace) return; /* a soft-wrapped line doesn't start with a space, same as the browser */
       }
       lines[lines.length - 1].push(tok);
@@ -5500,8 +6287,8 @@ MS.start(); CP.start();
     ctx.textBaseline = "middle"; ctx.textAlign = "left";
     op.lines.forEach(function(line, i){
       var lw = 0;
-      line.forEach(function(tok){ ctx.font = tokenFont(tok, op.size, op.family); tok._w = ctx.measureText(tok.t).width; lw += tok._w; });
-      var cx = op.x + (op.align === "center" ? (op.w - lw) / 2 : op.align === "right" ? (op.w - lw) : 0);
+      line.forEach(function(tok){ ctx.font = tokenFont(tok, op.size, op.family); tok._w = tokWidth(ctx, tok, op.size, op.family); lw += tok._w; });
+      var cx = op.x + (op.align === "center" ? (op.w - lw) / 2 : op.align === "right" ? (op.w - lw) : 0) + (i === 0 ? op.indent || 0 : 0);
       var cy = op.y + i * op.lh + op.lh / 2;
       ["circle", "under"].forEach(function(kind){
         var hx = cx, id = 0, a = 0, b = 0, txt = "";
@@ -5517,12 +6304,7 @@ MS.start(); CP.start();
         var fill = tok.paren ? hexWithAlpha(op.color, 0.82) : op.color;
         if(tok.redactChar){
           ctx.fillStyle = op.color;
-          var rx = cx;
-          Array.from(tok.t).forEach(function(ch){
-            var cw = ctx.measureText(ch).width;
-            if(!/\s/.test(ch)) ctx.fillRect(rx + 1, cy - op.size * 0.47, Math.max(1, cw - 2), op.size * 0.94);
-            rx += cw;
-          });
+          SC.boxDraw(ctx, tok.t, cx, cy, op.size, scale);
         } else if(tok.redact){
           ctx.fillStyle = op.color;
           ctx.fillRect(cx, cy - op.size * 0.47, tok._w, op.size * 0.94);
@@ -5600,8 +6382,8 @@ MS.start(); CP.start();
           } else {
             if(b.type === "scene") sceneCount++;
             var txt = b.type === "scene" ? "#" + (b.heading || "") : (b.text || "");
-            var tl = wrapTokens(scratch, toTokens(parseInline(txt, base)), geo.x1 - geo.x0, size);
-            textOps.push({ kind: "text", x: geo.x0, w: geo.x1 - geo.x0, y: y, lines: tl, size: size, lh: lh, color: col, blurR: br, align: align });
+            var tl = wrapTokens(scratch, toTokens(parseInline(txt, base)), geo.x1 - geo.x0, size, null, firstIndent(b));
+            textOps.push({ kind: "text", x: geo.x0, w: geo.x1 - geo.x0, y: y, lines: tl, size: size, lh: lh, color: col, blurR: br, align: align, indent: firstIndent(b) });
             h = Math.max(1, tl.length) * lh;
           }
           y += h;
@@ -5691,7 +6473,7 @@ MS.start(); CP.start();
           ctx.fillStyle = fringeColor();
           tracePoly(ctx, tp.outer, op.x, op.y); ctx.fill();
           tracePoly(ctx, tp.inner, op.x, op.y); ctx.clip();
-          ctx.fillStyle = "#111"; ctx.fillRect(op.x, op.y, op.w, op.h);
+          ctx.fillStyle = op.img ? S.bg : "#111"; ctx.fillRect(op.x, op.y, op.w, op.h);
           if(op.img) drawCoverImage(ctx, op.img, op.x, op.y, op.w, op.h, op.block);
           else {
             ctx.fillStyle = "#999"; ctx.font = "400 13px " + fontFamily();
@@ -5847,13 +6629,14 @@ MS.start(); CP.start();
   });
 
   /* ---------- mode tabs (대본 / 이미지 발췌) ---------- */
-  var mode = "script";
-  try{ var savedMode = localStorage.getItem("daebon-mode"); if(["excerpt", "receipt", "messenger", "copypaste"].indexOf(savedMode) >= 0) mode = savedMode; }catch(e){}
-  function exporter(){ return { excerpt: window.__excerpt, receipt: window.__receipt, messenger: window.__messenger, copypaste: window.__copypaste }[mode] || null; }
+  var mode = "pick";
+  try{ var savedMode = localStorage.getItem("daebon-mode"); if(["pick", "script", "excerpt", "receipt", "messenger", "copypaste"].indexOf(savedMode) >= 0) mode = savedMode; }catch(e){}
+  function exporter(){ return { pick: window.__pick, excerpt: window.__excerpt, receipt: window.__receipt, messenger: window.__messenger, copypaste: window.__copypaste }[mode] || null; }
   var modeTabs = document.querySelectorAll(".mode-tab");
   function setMode(m){
     mode = m;
     modeTabs.forEach(function(t){ t.setAttribute("aria-selected", String(t.dataset.mode === m)); });
+    $("modePick").hidden = m !== "pick";
     $("modeScript").hidden = m !== "script";
     $("modeExcerpt").hidden = m !== "excerpt";
     $("modeReceipt").hidden = m !== "receipt";
@@ -5887,6 +6670,7 @@ MS.start(); CP.start();
     return '<div style="box-sizing:border-box;max-width:' + (S.paperWidth + 2 * S.stagePad) + "px;margin:0 auto;padding:" + S.stagePad + "px;background:" + bg + '">' + paper + "</div>";
   }
   window.__script = {
+    split: function(text, names, notName){ rosterFor = names || []; notFor = notName; try{ return splitPasted(text); } finally{ rosterFor = notFor = null; } },
     title: function(){ return plainText(state.title); },
     dialogues: function(){ return state.blocks.filter(function(b){ return b.type === "dialogue" && !b.hidden && (b.dialogue || "").trim(); }).map(function(b){ return { name: plainText(b.name), text: plainText(b.dialogue) }; }); }
   };
