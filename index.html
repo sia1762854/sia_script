@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>샤췌소</title>
+<title>샤췌기</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -124,6 +124,10 @@
   }
   .paste-actions{display:flex;gap:8px;align-items:center;}
   .paste-actions .link-btn{margin-left:auto;}
+  .who-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;} .who-row[hidden]{display:none;} #whoChips{display:contents;}
+  .who-chip{font:inherit;font-size:.8rem;border:1px dashed var(--border);background:none;color:var(--ink-muted);border-radius:99px;padding:4px 11px;min-height:28px;cursor:pointer;}
+  .who-chip[aria-pressed="true"]{border:1px solid var(--accent-2);background:color-mix(in srgb,var(--accent-2) 12%,transparent);color:var(--ink);font-weight:700;}
+  .who-tip{font-size:.74rem;color:var(--ink-muted);}
   .info-in{
     flex:1 1 160px;min-width:0;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);
     color:var(--ink);padding:6px 10px;font-family:inherit;font-size:.86rem;
@@ -709,13 +713,16 @@
   .ln-box{background:color-mix(in srgb, var(--ink) 6%, transparent);box-shadow:-5px 0 0 color-mix(in srgb, var(--ink) 6%, transparent);}
   .pk-pic{display:flex;align-items:flex-start;gap:10px;padding:0 0 10px;margin-bottom:10px;border-bottom:1px solid var(--border);} .pk-pic .pick-pv{width:54px;height:54px;border-radius:9px;}
   .pk-pic > div{flex:1;min-width:0;font-size:.82rem;} .pk-pic label{display:flex;align-items:center;gap:9px;margin-top:3px;font-size:.76rem;color:var(--ink-muted);} .pk-pic input{flex:1;min-width:0;}
+
+
+  @media (max-width:520px){ .mode-tab{font-size:.8rem;padding:7px 2px;white-space:nowrap;} .mode-tabs{padding:3px;gap:0;} }
 </style>
 </head>
 <body>
 <div class="app">
   <header class="appbar">
     <div class="brand">
-      <h1>샤췌소</h1>
+      <h1>샤췌기</h1>
     </div>
     <nav class="mode-tabs" role="tablist" aria-label="작업 종류">
       <button class="mode-tab" role="tab" data-mode="pick" aria-selected="false">발췌</button>
@@ -724,6 +731,7 @@
       <button class="mode-tab" role="tab" data-mode="receipt" aria-selected="false">영수증</button>
       <button class="mode-tab" role="tab" data-mode="messenger" aria-selected="false">메신저</button>
       <button class="mode-tab" role="tab" data-mode="copypaste" aria-selected="false">카피페</button>
+
     </nav>
     <div class="appbar-actions">
       <button id="btnSlice" class="tbtn" type="button">자르기</button>
@@ -758,6 +766,7 @@
           <div class="paste-panel" id="pastePanel" hidden>
             <p class="paste-hint">소설처럼 쓴 글을 그대로 붙여넣으면 대사와 지문을 나눠 드려요. <b>*별표로 감싼 지문*</b>, “따옴표”, <b>이름: 대사</b>, <b>#장면</b> 형식도 알아봐요. 대사 바로 아래 (괄호) 줄은 번역으로 보고 그 대사에 붙여요.</p>
             <textarea id="pasteIn" placeholder="여기에 붙여넣기"></textarea>
+            <div class="who-row" id="whoRow" hidden><span class="tool-label">인물</span><span id="whoChips"></span><span class="who-tip">아닌 건 눌러서 끄고, 맞는 건 켜세요</span></div>
             <div class="paste-actions">
               <button class="sbtn primary" id="btnPasteAppend" type="button">아래에 추가</button>
               <button class="sbtn" id="btnPasteReplace" type="button">전체 바꾸기</button>
@@ -1264,7 +1273,7 @@
             <div class="ex-lbl">메시지 <span>한 줄에 하나씩</span></div>
             <textarea data-k="lines" style="min-height:210px" aria-label="메시지" placeholder="이름: 메시지 | 오후 11:20"></textarea>
             <details><summary>쓸 수 있는 형식</summary>
-              <p><code>이름: 메시지 | 오후 11:20 | 1</code> 시간, 안 읽음 수<br><code>이름: [사진] 설명</code> <code>[이모티콘] 설명</code><br><code>이름: [음성] 0:12</code> <code>[삭제]</code><br><code>[안내] 2026년 12월 24일</code> 날짜·안내 문구</p>
+              <p><code>이름: 메시지 | 오후 11:20 | 1</code> 시간, 안 읽음 수<br><code>이름: [사진] 설명</code> <code>[이모티콘] 설명</code><br><code>이름: [음성] 0:12</code> <code>[삭제] 지운 내용</code><br><code>[안내] 2026년 12월 24일</code> 날짜·안내 문구</p>
             </details>
           </div>
           <div class="ex-btns"><button class="sbtn" data-act="import" type="button">대본 탭에서 대사 가져오기</button></div>
@@ -1275,6 +1284,11 @@
           <p class="ex-hint" id="msPicHint"></p>
           <div class="ex-lbl" id="msPhotoLbl">대화 속 사진</div>
           <div id="msPhotos"></div>
+        </div>
+        <div class="ex-card" id="msDelCard">
+          <h2>지운 메시지</h2>
+          <div class="seg" data-seg="del"><button type="button" data-v="peek">화면에서만 보기</button><button type="button" data-v="show">저장에도 보이기</button><button type="button" data-v="hide">가리기</button></div>
+          <p class="ex-hint" id="msDelHint" style="margin:7px 0 0"></p>
         </div>
         <div class="ex-card">
           <h2>디자인</h2>
@@ -1287,7 +1301,7 @@
             <label class="color-pick"><input type="color" data-k="mine">내 말풍선</label>
             <label class="color-pick"><input type="color" data-k="other">상대 말풍선</label>
           </div>
-          <div class="ex-row"><div class="ex-lbl">말풍선</div><div class="seg" data-seg="shape"><button type="button" data-v="round">둥글게</button><button type="button" data-v="tail">꼬리</button><button type="button" data-v="square">각지게</button></div></div>
+          <div class="ex-row" id="msShape"><div class="ex-lbl">말풍선</div><div class="seg" data-seg="shape"><button type="button" data-v="round">둥글게</button><button type="button" data-v="tail">꼬리</button><button type="button" data-v="square">각지게</button></div></div>
           <div class="ex-row"><label for="msFs">글자 크기<output data-out="fs"></output></label><input type="range" id="msFs" data-k="fs" min="12" max="22" step="1"></div>
           <div class="ex-row"><label for="msW">화면 너비<output data-out="w"></output></label><input type="range" id="msW" data-k="w" min="320" max="640" step="10"></div>
           <div class="checks">
@@ -2999,6 +3013,7 @@ var FONT = {
   go: '"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif',
   mj: '"Noto Serif KR","Nanum Myeongjo",serif',
   dd: '"Gowun Dodum","Noto Sans KR",sans-serif',
+  code: '"Nanum Gothic Coding","IBM Plex Mono","Noto Sans KR",monospace',
   px: '"Galmuri11","DungGeunMo","Noto Sans KR",monospace'
 };
 var PALETTE = ["#c2503f", "#3f69b5", "#3c8059", "#a3702a", "#8456a8", "#2f8290"];
@@ -3046,7 +3061,7 @@ function makeTab(o){
   function fonts(){
     var key = st.font + JSON.stringify(st);
     if(key === fontKey) return; fontKey = key;
-    loadFonts().then(function(){ if(fontKey === key) T.draw(); });
+    loadFonts().then(function(){ if(o.onFonts) o.onFonts(T); if(fontKey === key) T.draw(); });
   }
   root.addEventListener("input", function(e){
     var el = e.target.closest("[data-k]"); if(!el) return;
@@ -3069,13 +3084,13 @@ function makeTab(o){
     close(); T.changed(); T.note("AI 답변으로 채웠어요.");
   }
   q("[data-act=ooc]").addEventListener("click", function(){
-    S.copyText(o.ooc).then(function(){ T.note("OOC 프롬프트를 복사했어요. AI 대화창에 붙여넣으세요."); }, function(){ T.note("복사하지 못했어요."); });
+    S.copyText(typeof o.ooc === "function" ? o.ooc(st) : o.ooc).then(function(){ T.note("OOC 프롬프트를 복사했어요. AI 대화창에 붙여넣으세요."); }, function(){ T.note("복사하지 못했어요."); });
   });
   q("[data-act=paste]").addEventListener("click", function(){ box.hidden = !box.hidden; if(!box.hidden) ta.focus(); });
   q("[data-act=fill]").addEventListener("click", fill);
   q("[data-act=close]").addEventListener("click", close);
   ta.addEventListener("paste", function(){ setTimeout(fill, 0); });
-  q("[data-act=import]").addEventListener("click", function(){
+  if(q("[data-act=import]")) q("[data-act=import]").addEventListener("click", function(){
     var rows = window.__script.dialogues();
     if(!rows.length){ T.note("대본 탭에 가져올 대사가 없어요."); return; }
     if(st.lines.trim() && !S.armed(this, "한 번 더 누르면 지금 내용이 바뀌어요")) return;
@@ -3086,8 +3101,8 @@ function makeTab(o){
   T.api = {
     render: T.draw, note: T.note,
     empty: function(){ return !o.rows(T).length; },
-    blob: function(){ return loadFonts().then(function(){ T.render(true); return new Promise(function(r){ canvas.toBlob(function(b){ T.draw(); r(b); }, "image/png"); }); }); },
-    html: function(){ return o.html(T, o.width(st)); },
+    blob: function(){ return loadFonts().then(function(){ T.saving = true; try{ T.render(true); } finally{ T.saving = false; } return new Promise(function(r){ canvas.toBlob(function(b){ T.draw(); r(b); }, "image/png"); }); }); },
+    html: function(){ T.saving = true; try{ return o.html(T, o.width(st)); } finally{ T.saving = false; } },
     pieces: o.pieces ? function(){ return loadFonts().then(function(){ T.render(); return o.pieces(T); }); } : null,
     cuts: o.cuts ? function(){ return o.cuts(T); } : null,
     fileName: function(){ return o.file + "_" + S.stamp() + ".png"; }
@@ -3113,12 +3128,17 @@ var MS_OOC = `*[OOC: 현재 PC와 NPC의 관계, 상황, 감정선을 바탕으�
 이름: [사진] 사진에 담긴 장면 설명 | 오후 11:22
 이름: [이모티콘] 이모티콘 설명 | 오후 11:22
 이름: [음성] 0:12 | 오후 11:23
-이름: [삭제] | 오후 11:24
+이름: [삭제] 보냈다가 지운 메시지의 원래 내용 | 오후 11:24
 [안내] 날짜가 바뀌거나 누가 나갔을 때의 안내 문구
 
-(메시지는 12~25줄. 단체 대화방이면 참여하는 인물을 모두 쓰고, 이름으로 누가 보냈는지 구분한다. 시간 뒤의 | 1 은 상대가 아직 읽지 않은 메시지에만 붙인다. 사진, 이모티콘, 음성, 삭제, 안내는 필요할 때만 쓴다.)
+(분량: 대화 내용만 세어 공백 포함 2,000자 이상. 메시지는 25~30줄이고 30줄을 넘기지 않는다. 짧은 말풍선만으로는 분량이 모자라므로, 두세 문장 이상 담은 긴 말풍선을 여러 개 섞는다. 단체 대화방이면 참여하는 인물을 모두 쓰고, 이름으로 누가 보냈는지 구분한다. 시간 뒤의 | 1 은 상대가 아직 읽지 않은 메시지에만 붙인다. 사진, 이모티콘, 음성, 안내는 필요할 때만 쓴다. [삭제]는 한두 번 쓰고, 뒤에 지워진 원래 내용을 반드시 적는다.)
 
-문어체 대신 두 사람이 실제로 메신저에서 쓸 법한 말투로 쓴다. 한 번에 길게 보내기보다 짧게 끊어 보내는 습관, 답장이 늦어지는 간격, 읽고도 답하지 않는 시간, 보냈다가 지운 메시지로 감정을 드러낸다. 서술이나 행동 묘사는 넣지 않는다.]*`;
+문어체 대신 두 사람이 실제로 메신저에서 쓸 법한 말투로 쓴다. 짧게 끊어 보내는 말과 참았다가 한꺼번에 길게 쏟아 내는 말, 답장이 늦어지는 간격, 읽고도 답하지 않는 시간, 보냈다가 지운 메시지로 감정을 드러낸다. 서술이나 행동 묘사는 넣지 않는다.]*`;
+
+/* 단말기 테마에서는 같은 양식으로 교신 기록을 받음 */
+var MS_OOC_TERM = MS_OOC.replace("두 사람이 주고받은 메신저 대화를 작성하시오.", "두 사람이 군용 단말기로 주고받은 교신 기록을 작성하시오.")
+  .replace("대화방: 대화방 이름 또는 상대방의 저장명", "대화방: 채널명 또는 작전명").replace("(PC)\n", "(PC). 계급이나 호출부호를 써도 된다\n").replace("날짜가 바뀌거나 누가 나갔을 때의 안내 문구", "채널 접속, 신호 두절, 재접속 같은 단말기 안내 문구")
+  .replace("문어체 대신 두 사람이 실제로 메신저에서 쓸 법한 말투로 쓴다.", "보고와 지시는 군대식으로 짧고 건조하게 쓰되, 둘만 아는 말과 사적인 말이 그 틈으로 새어 나오게 한다.");
 
 /* 말풍선 색 */
 var THEMES = {
@@ -3134,7 +3154,8 @@ var SKINS = {
   imsg:  { name: "iMessage", hdr: "center",  time: "center", av: "last",  rad: 18, circle: true, solo: true, tail: "bottom", set: { bg: "#ffffff", mine: "#1f86ff", other: "#e9e9eb", shape: "tail", fs: 16, names: false, avatar: false } },
   kakao: { name: "카카오톡", hdr: "count",   time: "side",   av: "first", rad: 13, tail: "top", mark: 1, set: { bg: "#a8bed1", mine: "#fbe550", other: "#ffffff", shape: "tail", fs: 15, names: true, avatar: true } },
   sms:   { name: "문자",     hdr: "call",    time: "side",   av: "first", rad: 11, circle: true, solo: true, set: { bg: "#ffffff", mine: "#2b9450", other: "#eeeeec", shape: "round", fs: 16, names: false, avatar: false } },
-  dm:    { name: "DM",       hdr: "profile", time: "center", av: "last",  rad: 20, circle: true, solo: false, set: { bg: "#ffffff", mine: "#6b4df2", other: "#efeff1", shape: "round", fs: 15, names: false, avatar: true } }
+  dm:    { name: "DM",       hdr: "profile", time: "center", av: "last",  rad: 20, circle: true, solo: false, set: { bg: "#ffffff", mine: "#6b4df2", other: "#efeff1", shape: "round", fs: 15, names: false, avatar: true } },
+  term:  { name: "단말기",   hdr: "left",    time: "side",   av: "first", rad: 0, term: true, set: { bg: "#0c130f", mine: "#e0b364", other: "#86dba0", shape: "square", fs: 15, names: true, avatar: false } }
 };
 /* 말풍선 꼬리: drawn for the right-hand side with the bubble's corner at 0,0; mirrored for the left */
 var TAILS = { bottom: "M-15 -16 L0 -16 C0 -8 1 -3 6 0 C-1 1 -7 -1 -10 -5 Z", top: "M-14 4 L6 5 C3 7 1 10 -1 16 Z" };
@@ -3164,7 +3185,7 @@ function msParse(text){
       r.kind = /사진|이미지|동영상/.test(m[1]) ? "photo" : /이모|스티커/.test(m[1]) ? "sticker" : m[1] === "음성" ? "voice" : "deleted";
       if(r.kind === "photo" || r.kind === "sticker") r.slot = ph++;
       if(r.kind === "voice" && !r.text) r.text = "0:08";
-      if(r.kind === "deleted") r.text = r.text || "삭제된 메시지입니다";
+      if(r.kind === "deleted"){ r.secret = /^삭제된 메시지(?:입니다)?\.?$/.test(r.text) ? "" : r.text; r.text = "삭제된 메시지입니다"; }
     }
     out.push(r);
   });
@@ -3188,6 +3209,10 @@ function msRows(T){
   rows.forEach(function(r, i){
     var p = rows[i - 1];
     if(r.kind === "sys"){ lastT = null; return; }
+    if(r.kind === "deleted"){   /* what was deleted: on screen only, unless the person wants it in the picture too */
+      r.reveal = !!r.secret && (st.del === "show" || (st.del === "peek" && !T.saving));
+      r.text = r.reveal ? r.secret : K.term ? "말소된 교신입니다" : r.text;
+    }
     r.mine = sd[r.who] === "R";
     if(K.time === "center" && r.time && st.times){
       var m = minutes(r.time), gap = lastT === null ? 99 : (m - lastT + 1440) % 1440;
@@ -3301,7 +3326,7 @@ function msLayout(T, draw, W, H){
     var bw, bh, lines, lh = Math.round(fs * 1.36), fill = r.fill, ink = S.inkOn(fill, true), pic = r.kind === "photo" || r.kind === "sticker";
     if(pic){ var ps = photoSize(r); bw = ps[0]; bh = ps[1]; }
     else if(r.kind === "voice"){ bw = 186; bh = 42; }
-    else { F(400, fs); lines = S.wrap(c, r.text, maxB - 26); bw = Math.ceil(Math.max.apply(null, lines.map(function(l){ return c.measureText(l).width; }))) + 26; bh = lines.length * lh + 15; }
+    else { F(400, fs); lines = S.wrap(c, r.text, maxB - 26); bw = Math.ceil(Math.max.apply(null, lines.map(function(l){ return c.measureText(l).width; }))) + 26; bh = lines.length * lh + 15; if(r.reveal){ bw = Math.max(bw, 98); bh += 16; } }
     var bx = r.mine ? W - inset - bw : inset, rad = msRadius(st, r);
     if(draw){
       if(pic){
@@ -3310,16 +3335,18 @@ function msLayout(T, draw, W, H){
         if(pim) S.cover(c, pim, bx, y, bw, bh); else { c.fillStyle = C.chip; c.fillRect(bx, y, bw, bh); F(400, 12); S.placeholder(c, bx, y, bw, bh, r.text || (r.kind === "photo" ? "사진" : "이모티콘"), C.muted, 12); }
         c.restore();
       } else {
+        if(r.reveal){ fill = S.mix(st.bg, fill, .35); ink = S.inkOn(fill, true); }
         c.fillStyle = fill; S.rr(c, bx, y, bw, bh, rad); c.fill();
         var tl = tailOf(st, r);
         if(tl){ c.save(); c.translate(r.mine ? bx + bw : bx, tl === "top" ? y : y + bh); if(!r.mine) c.scale(-1, 1); c.fill(new Path2D(TAILS[tl])); c.restore(); }
         if(!tl && S.contrast(fill, st.bg) < 1.06){ c.strokeStyle = C.hair; c.lineWidth = 1; S.rr(c, bx, y, bw, bh, rad); c.stroke(); }
-        c.fillStyle = r.kind === "deleted" ? S.mix(ink, fill, .42) : ink;
+        if(r.reveal){ c.save(); c.setLineDash([4, 3]); c.lineWidth = 1; c.strokeStyle = S.mix(ink, fill, .5); S.rr(c, bx + .5, y + .5, bw - 1, bh - 1, rad); c.stroke(); c.restore(); F(400, 11); c.fillStyle = S.readable(S.mix(ink, fill, .4), fill, 3); c.fillText("삭제된 메시지", bx + 13, y + 18); }
+        c.fillStyle = r.kind === "deleted" && !r.reveal ? S.mix(ink, fill, .42) : ink;
         if(r.kind === "voice"){
           c.beginPath(); c.moveTo(bx + 15, y + 14); c.lineTo(bx + 27, y + 21); c.lineTo(bx + 15, y + 28); c.closePath(); c.fill();
           waveform(i + 7).forEach(function(h, j){ S.rr(c, bx + 38 + j * 4.6, y + 21 - h / 2, 2.2, h, 1.1); c.fill(); });
           F(400, 12); c.textAlign = "right"; c.fillText(r.text, bx + bw - 12, y + 25.5); c.textAlign = "left";
-        } else { F(400, fs); lines.forEach(function(l, j){ c.fillText(l, bx + 13, y + 7.5 + j * lh + lh / 2 + fs * .36); }); }
+        } else { F(400, fs); lines.forEach(function(l, j){ c.fillText(l, bx + 13, y + 7.5 + (r.reveal ? 16 : 0) + j * lh + lh / 2 + fs * .36); }); }
       }
       if(r.av && K.av === "last" && r.last) avatar(c, F, r.who, r.color, st.bg, r.mine ? W - PAD - AS : PAD, y + bh - AS, AS, AR);
       if(K.time === "side" && st.times){
@@ -3374,9 +3401,9 @@ function msHtml(T, W){
       body = src ? '<img src="' + src + '" alt="' + e(r.text) + '" style="display:block;object-fit:cover;' + base + '">'
         : '<div style="' + base + "box-sizing:border-box;background:" + C.chip + ";color:" + C.muted + ';font-size:12px;padding:14px;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;text-align:center"><svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="' + C.muted + '" stroke-width="1.5" stroke-linejoin="round"><path d="' + S.PHOTO + '"></path></svg><span>' + e(r.text || (r.kind === "photo" ? "사진" : "이모티콘")) + "</span></div>";
     } else {
-      var tl = tailOf(st, r), t = r.kind === "voice" ? "&#9654; 음성 메시지 " + e(r.text) : e(r.text).replace(/\n/g, "<br>");
-      body = '<div style="position:relative;background:' + r.fill + ";color:" + (r.kind === "deleted" ? S.mix(ink, r.fill, .42) : ink) + ";border-radius:" + msRadius(st, r).join("px ") + 'px;padding:7px 13px 8px;overflow-wrap:anywhere">' +
-        (tl ? '<svg width="24" height="20" viewBox="-16 ' + (tl === "top" ? 0 : -18) + ' 24 20" style="position:absolute;' + (r.mine ? "right:-8px" : "left:-8px;transform:scaleX(-1)") + ";" + (tl === "top" ? "top:0" : "bottom:-2px") + '"><path d="' + TAILS[tl] + '" fill="' + r.fill + '"></path></svg>' : "") + '<span style="position:relative">' + t + "</span></div>";
+      var fl = r.reveal ? S.mix(st.bg, r.fill, .35) : r.fill; if(r.reveal) ink = S.inkOn(fl, true); var tl = tailOf(st, r), t = r.kind === "voice" ? "&#9654; 음성 메시지 " + e(r.text) : e(r.text).replace(/\n/g, "<br>");
+      body = '<div style="position:relative;' + (r.reveal ? "outline:1px dashed " + S.mix(ink, fl, .5) + ";outline-offset:-1px;" : "") + "background:" + fl + ";color:" + (r.kind === "deleted" && !r.reveal ? S.mix(ink, r.fill, .42) : ink) + ";border-radius:" + msRadius(st, r).join("px ") + 'px;padding:7px 13px 8px;overflow-wrap:anywhere">' +
+        (tl ? '<svg width="24" height="20" viewBox="-16 ' + (tl === "top" ? 0 : -18) + ' 24 20" style="position:absolute;' + (r.mine ? "right:-8px" : "left:-8px;transform:scaleX(-1)") + ";" + (tl === "top" ? "top:0" : "bottom:-2px") + '"><path d="' + TAILS[tl] + '" fill="' + fl + '"></path></svg>' : "") + '<span style="position:relative">' + (r.reveal ? '<span style="display:block;font-size:11px;opacity:.65">삭제된 메시지</span>' : "") + t + "</span></div>";
     }
     var meta = "";
     if(K.time === "side" && st.times) meta = (r.unread ? '<b style="color:' + C.mark + '">' + e(r.unread) + "</b><br>" : "") + (r.showTime ? e(r.time) : "");
@@ -3391,6 +3418,111 @@ function msHtml(T, W){
   h += "</div>";
   if(st.input) h += '<div style="border-top:1px solid ' + C.hair + ';padding:11px 14px"><div style="background:' + C.chip + ";color:" + C.muted + ';border-radius:18px;padding:8px 16px;font-size:14px">메시지 입력</div></div>';
   return h + "</div>";
+}
+/* ---------------------------------------------------------------- 단말기: the same rows, drawn as a field terminal's log */
+function tmTime(t){ var m = minutes(t); return m === null ? t : ("0" + Math.floor(m / 60) % 24).slice(-2) + ":" + ("0" + m % 60).slice(-2); }
+function tmBox(x, y, w, h, k, mine){   /* one corner cut off, on the speaker's side */
+  return mine ? "M" + x + " " + y + "H" + (x + w - k) + "L" + (x + w) + " " + (y + k) + "V" + (y + h) + "H" + x + "Z" : "M" + (x + k) + " " + y + "H" + (x + w) + "V" + (y + h) + "H" + x + "V" + (y + k) + "Z";
+}
+function tmTone(st, r){ var a = S.readable(r.fill, st.bg, 5); return { a: a, box: S.mix(st.bg, a, .09), line: S.mix(st.bg, a, .42), dim: S.readable(S.mix(st.bg, a, .62), st.bg, 3) }; }
+function tmMain(st){ return tmTone(st, { fill: st.other }); }
+function tmLayout(T, draw, W, H){
+  var c = T.ctx, st = T.st, fam = FONT.code, fs = st.fs, P = 16, y = 0, rows = msRows(T), M = tmMain(st), I = msInfo(T, rows), AS = 34, lh = Math.round(fs * 1.5);
+  var F = function(w, s){ c.font = w + " " + s + "px " + fam; };
+  c.textBaseline = "alphabetic"; c.textAlign = "left";
+  if(draw){
+    c.fillStyle = st.bg; c.fillRect(0, 0, W, H);
+    c.strokeStyle = S.mix(st.bg, M.a, .06); c.lineWidth = 1; c.beginPath(); for(var gx = 30.5; gx < W; gx += 30){ c.moveTo(gx, 0); c.lineTo(gx, H); } for(var gy = 30.5; gy < H; gy += 30){ c.moveTo(0, gy); c.lineTo(W, gy); } c.stroke();
+  }
+  if(st.header){
+    if(draw){
+      c.fillStyle = M.box; c.fillRect(0, 0, W, 74);
+      c.fillStyle = M.a; c.beginPath(); c.arc(P + 4, 20, 3.5, 0, 7); c.fill();
+      F(400, 11.5); c.fillStyle = M.dim; c.fillText("교신 중 · 단말 " + Math.max(I.all.length, 1) + "기", P + 14, 24);
+      for(var b = 0; b < 4; b++){ c.fillStyle = b < 3 ? M.a : M.line; c.fillRect(W - P - 52 + b * 5, 24 - (4 + b * 3), 3, 4 + b * 3); }
+      c.strokeStyle = M.dim; c.lineWidth = 1; c.strokeRect(W - P - 25.5, 14.5, 21, 10); c.fillStyle = M.dim; c.fillRect(W - P - 4, 17, 2.5, 5); c.fillStyle = M.a; c.fillRect(W - P - 23.5, 16.5, 12, 6);
+      F(700, 18); c.fillStyle = M.a; c.fillText(S.wrap(c, I.title, W - P * 2)[0], P, 55);
+      c.fillStyle = M.line; c.fillRect(0, 72, W, 2); c.fillStyle = M.a; c.fillRect(0, 72, 46, 2);
+    }
+    y = 74;
+  }
+  y += 18;
+  if(!rows.length){ if(draw){ F(400, 14); c.fillStyle = M.dim; c.textAlign = "center"; c.fillText("수신된 교신이 없습니다", W / 2, y + 90); c.textAlign = "left"; } y += 190; }
+  rows.forEach(function(r, i){
+    if(r.kind === "sys"){
+      y += i ? 14 : 0; F(400, 12);
+      var sl = S.wrap(c, r.text, W - 110), sw = Math.max.apply(null, sl.map(function(l){ return c.measureText(l).width; }));
+      if(draw){
+        c.fillStyle = M.dim; c.textAlign = "center"; sl.forEach(function(l, j){ c.fillText(l, W / 2, y + 13 + j * 18); }); c.textAlign = "left";
+        var my = y + sl.length * 9; c.fillStyle = M.line; c.fillRect(P, my, (W - sw) / 2 - P - 12, 1); c.fillRect((W + sw) / 2 + 12, my, (W - sw) / 2 - P - 12, 1);
+      }
+      y += sl.length * 18 + 4; return;
+    }
+    var C = tmTone(st, r), inset = P + (r.av ? AS + 9 : 0), maxB = Math.round((W - P * 2) * .84 - (r.av ? 20 : 0));
+    y += !i ? 0 : r.first ? 15 : 5;
+    if(r.first && (st.names || st.times)){
+      if(draw){
+        F(700, 12); var hd = st.names ? r.who : "", tm = st.times && r.time ? tmTime(r.time) : "", hw = hd ? c.measureText(hd).width : 0, ar = r.mine ? "송신" : "수신";
+        c.fillStyle = C.a; var x = r.mine ? W - inset : inset; c.textAlign = r.mine ? "right" : "left"; if(hd) c.fillText(hd, x, y + 11);
+        F(400, 11.5); c.fillStyle = C.dim; c.fillText([ar, tm].filter(Boolean).join(" "), r.mine ? x - (hw ? hw + 9 : 0) : x + (hw ? hw + 9 : 0), y + 11); c.textAlign = "left";
+      }
+      y += 18;
+    }
+    if(draw && r.av && r.first){ avatar(c, F, r.who, r.color, st.bg, r.mine ? W - P - AS : P, y, AS, 2); if(msImg["a:" + r.who]) tmTint(c, r.mine ? W - P - AS : P, y, AS, AS, C.a); c.strokeStyle = C.line; c.lineWidth = 1; c.strokeRect((r.mine ? W - P - AS : P) + .5, y + .5, AS - 1, AS - 1); }
+    var bw, bh, lines, pic = r.kind === "photo" || r.kind === "sticker", tag = r.reveal ? 16 : 0;
+    if(pic){ var ps = photoSize(r); bw = ps[0] + 12; bh = ps[1] + 12; }
+    else if(r.kind === "voice"){ bw = 214; bh = 42; }
+    else { F(400, fs); lines = S.wrap(c, r.text, maxB - 28); bw = Math.max(tag ? 96 : 0, Math.ceil(Math.max.apply(null, lines.map(function(l){ return c.measureText(l).width; }))) + 28); bh = lines.length * lh + 14 + tag; }
+    var bx = r.mine ? W - inset - bw : inset;
+    if(draw){
+      var path = new Path2D(tmBox(bx + .5, y + .5, bw - 1, bh - 1, 9, r.mine));
+      c.save(); c.fillStyle = C.box; c.fill(path); c.strokeStyle = C.line; c.lineWidth = 1; if(r.kind === "deleted") c.setLineDash([4, 3]); c.stroke(path); c.restore();
+      c.fillStyle = C.a; c.fillRect(r.mine ? bx + bw - 3 : bx, y + 9, 3, bh - 9);
+      if(pic){
+        var im = msImg["p:" + r.slot], px = bx + 6, py = y + 6, pw = bw - 12, phh = bh - 12;
+        c.save(); c.beginPath(); c.rect(px, py, pw, phh); c.clip();
+        if(im){ S.cover(c, im, px, py, pw, phh); tmTint(c, px, py, pw, phh, C.a); } else { F(400, 12); S.placeholder(c, px, py, pw, phh, r.text || "영상 자료", C.dim, 12); }
+        c.restore();
+      } else if(r.kind === "voice"){
+        c.fillStyle = C.a; for(var v = 0, a = waveform(i + 7).concat(waveform(i + 3).slice(0, 6)); v < a.length; v++) c.fillRect(bx + 14 + v * 5, y + 21 - a[v] / 2, 2.5, a[v]);
+        F(400, 12); c.textAlign = "right"; c.fillText(r.text, bx + bw - 13, y + 25.5); c.textAlign = "left";
+      } else {
+        if(tag){ F(400, 11); c.fillStyle = C.dim; c.fillText("말소된 교신", bx + 14, y + 18); }
+        F(400, fs); c.fillStyle = r.kind === "deleted" && !r.reveal ? C.dim : C.a; lines.forEach(function(l, j){ c.fillText(l, bx + 14, y + 7 + tag + j * lh + lh / 2 + fs * .35); });
+      }
+      if(r.unread && st.times){ F(400, 11); c.fillStyle = C.dim; c.textAlign = r.mine ? "right" : "left"; c.fillText("미확인", r.mine ? bx - 7 : bx + bw + 7, y + bh - 3); c.textAlign = "left"; }
+    }
+    y += bh;
+  });
+  y += 22;
+  if(st.input){ if(draw){ c.fillStyle = M.line; c.fillRect(0, y, W, 1); F(400, 14); c.fillStyle = M.dim; c.fillText("> 송신 대기", P, y + 28); var iw = c.measureText("> 송신 대기").width; c.fillStyle = M.a; c.fillRect(P + iw + 6, y + 15, 8, 16); } y += 46; }
+  if(draw){ c.fillStyle = S.inkOn(st.bg) === S.inkOn("#000000") ? "rgba(0,0,0,.16)" : "rgba(0,0,0,.035)"; for(var sy = 0; sy < H; sy += 3) c.fillRect(0, sy, W, 1); }
+  return y;
+}
+function tmTint(c, x, y, w, h, col){ c.save(); c.globalCompositeOperation = "color"; c.fillStyle = col; c.fillRect(x, y, w, h); c.globalCompositeOperation = "multiply"; c.globalAlpha = .28; c.fillRect(x, y, w, h); c.restore(); }
+function tmHtml(T, W){
+  var st = T.st, rows = msRows(T), M = tmMain(st), I = msInfo(T, rows), e = S.esc, dark = S.inkOn(st.bg) === S.inkOn("#000000"), g = S.mix(st.bg, M.a, .06);
+  var tint = function(col){ return '<div style="position:absolute;inset:0;background:' + col + ';mix-blend-mode:color"></div>'; };
+  var bars = [4, 7, 10, 13].map(function(h, b){ return '<i style="display:inline-block;width:3px;height:' + h + "px;margin-left:2px;background:" + (b < 3 ? M.a : M.line) + '"></i>'; }).join("");
+  var h = '<div style="box-sizing:border-box;width:' + W + "px;max-width:100%;margin:0 auto;position:relative;color:" + M.a + ";font-family:" + FONT.code.replace(/"/g, "'") + ";font-size:" + st.fs + "px;line-height:1.5;text-align:left;background-color:" + st.bg + ";background-image:linear-gradient(" + g + " 1px,transparent 1px),linear-gradient(90deg," + g + ' 1px,transparent 1px);background-size:30px 30px">';
+  if(st.header) h += '<div style="background:' + M.box + ";border-bottom:2px solid " + M.line + ';padding:12px 16px 10px"><div style="display:flex;align-items:flex-end;justify-content:space-between;font-size:11.5px;line-height:14px;color:' + M.dim + '"><span><b style="color:' + M.a + '">&#9679;</b> 교신 중 · 단말 ' + Math.max(I.all.length, 1) + "기</span><span>" + bars + '</span></div><div style="font-size:18px;font-weight:700;margin-top:6px">' + e(I.title) + "</div></div>";
+  h += '<div style="padding:18px 16px 22px">';
+  rows.forEach(function(r, i){
+    if(r.kind === "sys"){ h += '<div style="display:flex;align-items:center;gap:12px;font-size:12px;color:' + M.dim + ";margin:" + (i ? 14 : 0) + 'px 0 4px"><i style="flex:1;height:1px;background:' + M.line + '"></i><span style="max-width:78%;text-align:center">' + e(r.text) + '</span><i style="flex:1;height:1px;background:' + M.line + '"></i></div>'; return; }
+    var C = tmTone(st, r), al = r.mine ? "flex-end" : "flex-start", side = r.mine ? "right" : "left", tm = st.times && r.time ? tmTime(r.time) : "";
+    h += '<div style="display:flex;flex-direction:column;align-items:' + al + ";margin-top:" + (!i ? 0 : r.first ? 15 : 5) + 'px">';
+    if(r.first && (st.names || st.times)) h += '<div style="display:flex;gap:9px;flex-direction:' + (r.mine ? "row-reverse" : "row") + ";font-size:12px;line-height:14px;margin-bottom:4px;color:" + C.dim + '">' + (st.names ? '<b style="color:' + C.a + '">' + e(r.who) + "</b>" : "") + "<span>" + [r.mine ? "송신" : "수신", tm].filter(Boolean).join(" ") + "</span></div>";
+    var cut = r.mine ? "polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%)" : "polygon(9px 0,100% 0,100% 100%,0 100%,0 9px)", body;
+    if(r.kind === "photo" || r.kind === "sticker"){
+      var ps = photoSize(r), src = msSrc["p:" + r.slot], z = "width:" + ps[0] + "px;height:" + ps[1] + "px;max-width:100%;";
+      body = src ? '<div style="position:relative;isolation:isolate;' + z + '"><img src="' + src + '" alt="' + e(r.text) + '" style="display:block;width:100%;height:100%;object-fit:cover">' + tint(C.a) + "</div>" : '<div style="' + z + "display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:" + C.dim + '">' + e(r.text || "영상 자료") + "</div>";
+    } else if(r.kind === "voice") body = "&#9654; 음성 교신 " + e(r.text);
+    else body = (r.reveal ? '<div style="font-size:11px;line-height:16px;color:' + C.dim + '">말소된 교신</div>' : "") + e(r.text).replace(/\n/g, "<br>");
+    h += '<div style="display:flex;gap:7px;max-width:88%;flex-direction:' + (r.mine ? "row-reverse" : "row") + '">' + (r.av && r.first && msSrc["a:" + r.who] ? '<div style="position:relative;isolation:isolate;flex:none;width:34px;height:34px"><img src="' + msSrc["a:" + r.who] + '" alt="" style="display:block;width:34px;height:34px;object-fit:cover">' + tint(C.a) + "</div>" : "") + '<div style="box-sizing:border-box;min-width:0;overflow-wrap:anywhere;clip-path:' + cut + ";background:" + C.box + ";border:1px " + (r.kind === "deleted" ? "dashed " : "solid ") + C.line + ";border-" + side + ":3px solid " + C.a + ";padding:" + (/photo|sticker/.test(r.kind) ? "6px" : "6px 13px 7px") + ";color:" + (r.kind === "deleted" && !r.reveal ? C.dim : C.a) + '">' + body + "</div>" + (r.unread && st.times ? '<span style="flex:none;align-self:flex-end;font-size:11px;line-height:13px;color:' + C.dim + '">미확인</span>' : "") + "</div></div>";
+  });
+  h += "</div>";
+  if(st.input) h += '<div style="border-top:1px solid ' + M.line + ";padding:11px 16px;font-size:14px;color:" + M.dim + '">&gt; 송신 대기 <b style="color:' + M.a + '">&#9608;</b></div>';
+  return h + '<div style="position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,' + (dark ? "rgba(0,0,0,.16)" : "rgba(0,0,0,.035)") + ' 0 1px,transparent 1px 3px)"></div></div>';
 }
 /* 사진 고르기 버튼 */
 function fileBtn(T, key, label, max){
@@ -3434,9 +3566,9 @@ function personRow(T, n, ns, sd){
 }
 var msKey = "";
 var MS = makeTab({
-  root: "modeMessenger", key: "messenger-v1", file: "messenger", ooc: MS_OOC, fixedText: "대화를 적으면 여기에 보여요 메시지 입력 삭제된 메시지입니다 사진 이모티콘 대화방 읽음 전송됨 명 0123456789",
-  def: { room: "", me: "", lines: "", skin: "kakao", people: 0, sides: {}, tints: {}, bg: "#a8bed1", mine: "#fbe550", other: "#ffffff", shape: "tail", font: "go", fs: 15, w: 420, header: true, input: false, times: true, avatar: true, names: true },
-  width: function(st){ return st.w; }, rows: msRows, layout: msLayout, html: msHtml,
+  root: "modeMessenger", key: "messenger-v1", file: "messenger", ooc: function(st){ return st.skin === "term" ? MS_OOC_TERM : MS_OOC; }, fontKey: function(st){ return st.skin === "term" ? "code" : "go"; }, fixedText: "교신 중 · 단말기 송신 수신 대기 미확인 말소된 음성 영상 자료 수신된 이 없습니다 > 대화를 적으면 여기에 보여요 메시지 입력 삭제된 메시지입니다 사진 이모티콘 대화방 읽음 전송됨 명 0123456789",
+  def: { room: "", me: "", lines: "", skin: "kakao", people: 0, sides: {}, tints: {}, bg: "#a8bed1", mine: "#fbe550", other: "#ffffff", shape: "tail", font: "go", fs: 15, w: 420, header: true, input: false, times: true, avatar: true, names: true, del: "peek" },
+  width: function(st){ return st.w; }, rows: msRows, layout: function(T, d, W, H){ return (T.st.skin === "term" ? tmLayout : msLayout)(T, d, W, H); }, html: function(T, W){ return (T.st.skin === "term" ? tmHtml : msHtml)(T, W); },
   onSync: function(T){
     var st = T.st, rows = msParse(st.lines), ns = names(rows), sd = sides(T, ns);
     /* 셋 이상이 되는 순간 이름·프로필을 켜 줌 (그 뒤엔 체크한 대로) */
@@ -3444,6 +3576,9 @@ var MS = makeTab({
     st.people = ns.length;
     T.root.querySelectorAll("[data-theme-v]").forEach(function(b){ var t = THEMES[b.dataset.themeV]; b.setAttribute("aria-pressed", String(t[1] === st.bg && t[2] === st.mine && t[3] === st.other)); });
     T.root.querySelectorAll("[data-skin]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.skin === st.skin)); });
+    var gone = rows.filter(function(r){ return r.kind === "deleted"; });
+    T.q("#msDelCard").hidden = !gone.length; T.q("#msShape").hidden = st.skin === "term";
+    T.q("#msDelHint").textContent = !gone.some(function(r){ return r.secret; }) ? "[삭제] 뒤에 지운 내용을 적으면 여기서 골라 볼 수 있어요." : st.del === "peek" ? "저장한 이미지와 HTML에는 “삭제된 메시지입니다”로만 나와요." : st.del === "show" ? "저장한 이미지와 HTML에도 지운 내용이 보여요." : "화면과 저장 모두 “삭제된 메시지입니다”로 나와요.";
     var pics = rows.filter(function(r){ return r.slot != null; });
     var key = JSON.stringify([ns, sd, st.tints, st.mine, st.other, pics.map(function(p){ return p.text; }), Object.keys(msSrc).map(function(k){ return k + msSrc[k].length; })]);
     if(key === msKey) return; msKey = key;
@@ -3475,7 +3610,7 @@ var MS = makeTab({
     b.innerHTML = '<span style="background:' + bg + '"><i style="background:' + other + '"></i><i style="background:' + mine + '"></i></span>' + label;
     b.addEventListener("click", function(){ fn(); MS.changed(); }); box.appendChild(b);
   }
-  Object.keys(SKINS).forEach(function(k){ var s = SKINS[k].set; btn(MS.q("#msSkins"), "skin", k, SKINS[k].name, s.bg, s.other, s.mine, function(){ MS.st.skin = k; Object.assign(MS.st, s); if(MS.st.people > 2) MS.st.names = MS.st.avatar = true; }); });
+  Object.keys(SKINS).forEach(function(k){ var s = SKINS[k].set; btn(MS.q("#msSkins"), "skin", k, SKINS[k].name, s.bg, s.other, s.mine, function(){ MS.st.skin = k; Object.assign(MS.st, s); if(k === "term") MS.st.people = Math.max(MS.st.people, 3); if(MS.st.people > 2 && k !== "term") MS.st.names = MS.st.avatar = true; }); });
   Object.keys(THEMES).forEach(function(k){ var t = THEMES[k]; btn(MS.q("#msThemes"), "themeV", k, t[0], t[1], t[3], t[2], function(){ MS.st.bg = t[1]; MS.st.mine = t[2]; MS.st.other = t[3]; }); });
   S.kvGet("messenger-img").then(function(d){
     msSrc = d || {};
@@ -3498,7 +3633,7 @@ var CP_OOC = `*[OOC: 현재 PC와 NPC를 등장인물로 한 카피페를 작성
 제목: 다음 카피페 제목
 이름: 대사
 
-(카피페는 15개. 하나마다 대사 3~8줄.)
+(카피페는 10~15개. 하나마다 대사 3~8줄. 전체 분량은 공백 포함 2,000자 이상이며, 모자라면 개수를 더 늘린다. 소재와 웃음의 방식이 서로 겹치지 않게 한다.)
 
 두 사람의 실제 말투, 습관, 관계성, 지금까지의 서사에서 나온 소재로 쓴다. 앞에서 평범하게 쌓고 마지막 한 줄에서 뒤집거나 무너뜨린다. 웃음을 설명하는 문장은 덧붙이지 않는다. 이미 알려진 카피페를 이름만 바꿔 옮기지 말고 새로 쓴다. 하나쯤은 웃기다가 마지막에 애틋해져도 좋다.]*`;
 function cpParse(text){
@@ -3955,10 +4090,13 @@ function boxMap(lines){
   return out;
 }
 /* one line = one thing:  이름: 대사 / 나머지는 적힌 그대로 (*별표*로 감싸면 무조건 지문) */
+function isAside(l){ return /^\s*[(（].*[)）]\s*$/.test(l); }
 function pkParse(text){
   var out = [], L = String(text || "").split("\n"), B = boxMap(L), who = null;
   L.forEach(function(raw, ln){
     if(picId(raw)){ out.push({ kind: "img", id: picId(raw), text: raw.trim(), ln: ln }); return; }
+    var pv = out[out.length - 1];   /* "(…)" on the line under a 대사 = its 병기 */
+    if(!B[ln] && isAside(raw) && pv && !pv.th && (pv.kind === "say" || pv.sub || (pv.kind === "say0" && /^["“「『].*["”」』]$/.test(pv.text)))){ out.push({ kind: pv.kind, who: pv.who, text: raw.trim(), sub: true, ln: ln }); return; }
     var l = raw.trim(), b = B[ln], m = b && ln > b.a ? null : pkNamed(l);
     if(!b){ if(!l || (m && !m[1])) return; out.push(m ? { kind: "say", who: m[0], text: m[1], ln: ln } : { kind: "say0", text: starNarr(l) || l, ln: ln }); return; }
     if(ln === b.a) who = m ? m[0] : null;
@@ -3968,18 +4106,143 @@ function pkParse(text){
   });
   return out;
 }
+/* Is this word a person? Guessing wrong is worse than not guessing: without a sign of a person the line is left nameless.
+   "말: …"  → the label comes back, or is followed by a quote, or the same word acts like a person in the narration
+   "말은 …" → not an everyday noun or a verb ("시선이", "떨리는"), and it speaks, moves, or is spoken to somewhere in the text */
+var THINGS = "시선 눈 눈빛 눈길 눈동자 눈물 눈썹 눈꺼풀 고개 머리 머리카락 얼굴 표정 입 입술 입꼬리 입가 목 목소리 목덜미 말 말투 말끝 대답 질문 소리 숨 숨결 숨소리 한숨 웃음 미소 울음 비명 손 손끝 손길 손목 손등 손바닥 손가락 팔 팔뚝 어깨 가슴 심장 등 허리 다리 무릎 발 발끝 발걸음 걸음 몸 몸짓 피 피부 체온 온기 냄새 향기 맛 마음 생각 기억 감정 기분 느낌 분노 슬픔 불안 침묵 정적 고요 적막 긴장 공기 분위기 바람 햇빛 햇살 빛 불빛 조명 어둠 그림자 하늘 구름 달 달빛 해 별 비 눈발 밤 아침 새벽 저녁 점심 오늘 어제 내일 지금 이번 순간 시간 하루 때 날 처음 마지막 다음 이후 잠시 문 문틈 창 창문 창밖 방 방안 복도 계단 거리 길 바닥 천장 벽 침대 의자 소파 책상 테이블 탁자 식탁 커피 물 물기 술 술잔 잔 컵 접시 포크 음식 밥 고기 전화 휴대폰 핸드폰 화면 메시지 문자 편지 종이 책 사진 가방 외투 코트 셔츠 옷 옷깃 넥타이 장갑 안경 선글라스 신발 구두 칼 총 총구 총성 차 자동차 이름 사람 사람들 모두 아무 누구 무엇 어디 여기 거기 저기 이쪽 그쪽 저쪽 이곳 그곳 저곳 상황 문제 이유 사실 진실 거짓 결과 의미 세상 세계 현실 꿈 일 짓 것 이것 그것 저것 이게 그게 저게 둘 셋 전부 일부 절반 반응 태도 행동 동작 기색 기척 인기척 움직임 떨림 열 열기 통증 고통 상처 흉터 땀 땀방울 관계 사이 거리감 약속 비밀 농담 장난 부탁 명령 임무 작전 보고 회의 훈련 정도 이상 이하 다른 같은 대부분 나머지 자신 본인 서로 상대 상대방 이번에 그때 이때 언제 평소 갑자기 이 그 저 나 너 내 네 제 또 더 한 두 세 다 안 못 왜 곧 막 늘 참 꼭 좀 둘은 남 적 답 겉 속 앞 뒤 옆 위 아래 안쪽 바깥 끝 빗방울 빗줄기 빗소리 파도 먼지 연기 불꽃 불길 나무 나뭇잎 가지 꽃 꽃잎 강 바다 산 비행기 엘리베이터 버스 기차 열차 지하철 시계 초침 알람 알림 음악 노래 라디오 텔레비전 티비 TV PC AI 신호 전등 형광등 스탠드 커튼 담배 라이터 열쇠 반지 우산 모자 이불 베개 냉장고 건물 골목 도시 마을 학교 회사 병원 카페 가게 기계 엔진 총알 폭발 공격 무전 무전기 헬기 서류 파일 책장 대화 회의 이야기 얘기 모니터 스크린 심박수 맥박 온도 습도 날씨 계절 봄 여름 가을 겨울 의식 정신 이성 본능 욕망 욕구 충동 호기심 의문 의심 확신 걱정 두려움 공포 외로움 그리움 죄책감 안도감 절망 희망 행복 사랑 미움 질투 짜증 화 자존심 체념 후회 여유 자리 구석 주변 근처 가운데 중심 한쪽 양쪽 뒷모습 옆모습 모습 형체 윤곽 실루엣 인영 색 색깔 무늬 모양 크기 무게 높이 깊이 길이 폭 속도 힘 기운 능력 상태 조건 이번엔 누군 어딘 무언 언젠 뭔 준비물 예산 결말 위치 호감도 장면 설정 나이 성별 직업 직급 소속 외모 성격 키 몸무게 목적 목표 계획 날짜 요일 번호 주소 가격 금액 합계 총합 수량 링크 원문 번역 해석 버전 단계 레벨 체력 상태창 정보 내용 특징 관계도 속마음 현재 시점 물웅덩이 웅덩이 빗물 물방울 바람결 낙엽 센서등 가로등 간판 벤치 난간 울타리 담장 지붕 벽지 카펫 러그 쿠션 냄비 프라이팬 주전자 그릇 쟁반 병 유리병 유리창 조각 파편 재 재떨이 연기 향 향수 상자 봉투 서랍 옷장 거울 수건 칫솔 비누 욕조 샤워기 수도꼭지 변기 리모컨 에어컨 선풍기 히터 난로 벽난로 장작 촛불 초 양초 케이크 빵 파스타 라면 국 찌개 과일 사과 와인 맥주 위스키 얼음 강아지풀 새소리 발소리 고양이 강아지 개 새 벌레 매미 파리".split(" ");
+/* what stands before 은/는/이/가 but is a piece of a verb, an adverb or a place: "떨리는", "말없이", "내려가", "이번에는" */
+function notNoun(w, p){
+  if(/(에게|한테|에서|부터|까지|으로|보다|처럼|만큼|마다|에)$/.test(w) || (w.length > 2 && /(로|만|도|뿐|서|면|고)$/.test(w))) return p === "는";
+  if(p === "가") return /(^|.)(내려|돌아|걸어|들어|올라|지나|뛰어|다|따라|끌려|넘어|빠져|건너|나아|날아|쫓아|찾아|데려|다녀|나|이어|흘러|굴러|기어|누군|어딘|무언|언젠)$/.test(w);
+  if(p === "이") return /(없|같|많|높|깊|있|굳|깨끗|나란|굳건|일일|틈틈|곳곳|번번|겹겹|듯|채|만큼)$/.test(w);
+  if(p === "은") return /(많|싶|싫|좋|낮|높|깊|넓|좁|얇|짧|젊|늙|굵|밝|맑|검|젖|굳|같|않|남|닮|붉|괜찮|작|적|잃|잡|앉|입|받|죽)$/.test(w);
+  return /(있|없|않|싶|잡|걷|묻|받|듣|앉|먹|읽|웃|씻|찾|놓|넣|잃|씹|뱉|참|감|남|닮|죽|굽|접|입|갚|찮|밟|안|뽑|꽂|짓|잇|뜯|되|거리|들리|떨리|울리|걸리|열리|풀리|밀리|말리|달리|다리|드리|내리|올리|버리|때리|돌리|날리|뿌리|물리|틀리|놀리|그리|부리|질리|흘리|어울리|살피|덮치|스치|마주치|부딪치|미치|외치|펼치|고치|다치|지치|마치|움츠리|누르|부르|흐르|오르|고르|모르|따르|두르|마르|빛나|일어나|나타나|깨어나|지나|만나|벗어나|끝나|태어나|피어나|남기|숨기|옮기|넘기|즐기|당기|풍기|챙기|잠기|생기|느끼|지키|리키|삼키|으키|시키|비추|멈추|맞추|감추|춤추|나누|바꾸|꿈꾸|싸우|채우|피우|세우|태우|키우|씌우|깨우|비우|외우|바라보|쳐다보|돌아보|려다보|켜보|아보|어보|해보|훔쳐보|어주|아주|해주|려주|다가오|돌아오|들어오|려오|라오|어오|나오|아오|다가가|돌아가|들어가|나가|지나가|어가|아가|려가|라가|어지|아지|워지|러지|라지|려지|겨지|져지|번지|만지|던지|빠지|터지|따지|꺼지|켜지|퍼지|해지|서지|보이|쌓이|놓이|섞이|죽이|숙이|덕이|짝이|삭이|직이|설이|모이|쓰이|먹이|높이|들이|줄이|붙이|기울이|녹이|속이|아쉬워하|어하|아하|워하)$/.test(w) ||
+    /^(말|원|향|피|전|변|통|더|취|강|약|급|구|망|멍|심|착|당|정|청|택|상|위|대|권|토|가|이|못|잘|안|그만|생각|시작|이야기|대답|노래|기억|사랑|걱정|후회|침묵|망설|좋아|싫어|미워|두려워|중얼)하$/.test(w) || (w.length > 2 && /하$/.test(w)) || w === "때로" || w === "서로" || w === "홀로" || w === "지우" && false;
+}
+/* things happen, people do: these endings say nothing about a person */
+var HAPPENS = /(졌|지고|됐|되었|되고|였다|였고|이었|들렸|들려|울렸|울려|열렸|닫혔|흘렀|흐르|흘러|떨어|불었|불어|스며|스쳤|비쳤|번졌|퍼|차올|차가|뜨거|무거|가벼|남아|남았|맴돌|닿|꺼졌|켜졌|식었|식어|흔들렸|떨렸|깜빡|올랐|시작|끝났|이어|쏟|깔|덮|놓여|걸려|쌓|타올|피어|부서|깨졌|깨진|길었|짧|컸|작았|높|낮|많|적었|같았|같다|달랐|다르|맞았|필요|중요|느리|빨랐|빠르|가득|갔다|왔다|있었다|있다|없었다|없다)/;
+var NAMEY = /^(하늘|바다|여름|가을|겨울|봄|새벽|사랑|노을|별|나무|아침)$/;
+var PRON = ["그", "그녀", "그들", "그녀들", "나", "너", "저", "우리", "당신", "자기", "그것", "이것", "그건", "모두", "너희", "저희", "자네", "그분", "이분"];
+/* Who is a person in this text? Judged from how a word is used, never from "I don't know this word, so it must be a name".
+   For:     speaks, moves a body of its own, does something on purpose, is spoken to, "○○에게", "○○의 목소리"
+   Against: a place or a thing: "○○에서", "○○ 위에", "○○을 켜다", "낡은 ○○", "○○들", or a word on the THINGS list */
+var GENERIC = /^(남자|여자|소년|소녀|사내|노인|청년|아이|병사|군인|의사|간호사|직원|점원|상관|부하|동료|적군|대원|요원|장교|지휘관|간부|후임|선임|통신병|의무병|저격수|조종사|운전병|남편|아내|엄마|아빠|어머니|아버지|형|누나|언니|오빠|동생|선배|후배|친구|손님|주인|대장|중대장|소대장|분대장|대대장|사령관|이병|일병|상병|병장|하사|중사|상사|원사|준위|소위|중위|대위|소령|중령|대령|준장|소장|중장|팀장|대리|과장|부장|사장|박사|교수|선생|경찰|형사)$/;
+var SURNAME = "김이박최정강조윤장임한오서신권황안송류유홍전고문양손배백허남심노하곽성차주우구민진엄채원천방공현함변염여추도소석선설마길연위표명기반왕금옥육인맹제모탁국은편용";
+var SPEAK = "말했|말하|말을 (?:이|걸|꺼|잇|받|덧|끊)|입을 (?:열|뗐|떼|다물)|물었|물어|묻는|되물|대답|답했|답하|중얼|속삭|외쳤|외치|소리쳤|소리치|소리를 (?:질|지)|덧붙|내뱉|뱉었|투덜|읊조|웅얼|재촉|명령했|지시했|보고했|경례|받아쳤|쏘아붙|타일|설명했|부탁했|거절했|사과했|인사했";
+var BODY = "웃었|웃으|웃는|웃음을|미소를|미소 지|울었|울먹|울음을|한숨|숨을 (?:고|골|내|들|참|삼|죽|몰)|고개를|고개만|눈을 (?:떼|뗐|감|떴|뜨|깜|가늘|피|맞|비|치|내|돌|부)|눈썹을|눈살을|미간을|시선을|걸음을|발을|발걸음을|몸을|입술을|입꼬리를|손을|손으로|손가락|팔을|팔짱|어깨를|머리를|턱을|혀를|이를 (?:악|갈)|주먹을|무릎을|침을 삼|인상을|표정을|바라보|바라봤|바라본|쳐다|노려|돌아보|돌아봤|내려다|올려다|훑어|흘겨|응시|일어나|일어났|일어섰|앉았|앉아|앉은|걸었다|걸어갔|걸어왔|걸어 나|다가갔|다가왔|다가와|다가서|다가섰|물러났|물러서|물러섰|끄덕|저었|갸웃|으쓱|찡그|찌푸|생각했|생각하|망설|멈칫|침묵했|머뭇|주저|놀랐|놀라|당황|화를 냈|화를 내|모르는|몰랐|알았다|알고 있|믿었|떠올렸|기억했|잠들|깨어났|서 있|기댔|기대[어 ]|기대앉|기댄|돌아섰|돌아서|뛰어들|달려갔|달려왔|달렸|나섰|누웠|누워|엎드|비웃|도착했|고집|발끈|흠칫|움찔|긴장한|피식|킥킥|낄낄|말이 없|말없이|대신했|떨고|떨었|안았|끌어안|껴안|붙잡|붙들|낚아|부축|쓰다듬|토닥|달랬|노렸";
+/* on purpose, to something */
+var DO = "(?:접|두드|벗|벗어|내려놓|집어|집었|들었|들고|들어 올|열었|열고|닫았|닫고|꺼냈|꺼내|꺼 |껐|켰|켜고|넘겼|넘기|펼쳤|펼치|덮었|마셨|마시|삼켰|먹었|씹|쥐|쥔|당겼|당기|밀었|밀어|보았|보고|보며|봤|보던|읽|썼|쓰고|건넸|건네|내밀|따랐|따르|걸쳤|걸치|던졌|던지|눌렀|누르|겨눴|겨누|장전|챙겼|챙기|풀었|풀고|풀며|묶|닦|확인|살폈|살피|찾았|찾아|찾고|기다렸|기다리|불렀|부르|떠났|나왔|나갔|잡았|잡고|놓았|놓고|쏘|쐈|내렸|내리고|올려놓|만지|매만|붙였|물었|물고|피웠|피우|태웠|돌렸|돌리|이끌|지켜|막았|막아|때렸|걷어|뿌리|가리켰|가리키|숨겼|숨기|뽑|떼|뗐|휘둘|휘두|끌어|끌었|멨|메고|고쳐|세웠|세우|모았|문질|더듬|움켜|감싸|뻗|떨궜|떨구|깨물|악물|비볐|비비|넣|담았|담아|흔들|조였|여며|여몄|벌렸|참았|참고|끊었|맡|듣|짚|훔쳤|걷었|기울였|기울이|막아서|막아섰|건드|쳐냈|쳐내|받아|받았|나눠|나누|골랐|고르|시켰|주문|꽂|뱉|부었|붓|썰|볶|끓였|구웠|차렸|치켜|바꿨|고쳤|적었|그렸|치웠|정리|준비|선택|거절|무시|이해|원했|사랑|싫어|좋아)";
+var HANDLED = "(?:켰|켜|껐|꺼 |끄|마시|마셨|들이켰|집어|집었|꺼냈|꺼내|내려놓|올려놓|쥐|쥔|눌렀|누르|겨눴|겨누|장전|던졌|던지|펼쳤|펼치|접었|접어|접고|벗었|벗어|벗고|입었|걸쳤|걸치|신었|열었|열고|열어|닫았|닫고|잠갔|두드렸|두드리|씹|먹었|먹고|넘겼|넘기|읽었|읽|닦았|닦|채웠|비웠|부었|따랐|챙겼|챙겨|주웠|묶|풀었|풀고|밟|울렸|작동|조작|수리|충전|연결|설치|가동|부쉈|깨뜨|들고|들었다)";
+var BELONG = "(?:목소리|음성|눈|두 눈|눈빛|눈동자|눈매|시선|손|두 손|한 손|손끝|손가락|손목|손길|얼굴|입|입술|입가|입꼬리|표정|어깨|등|등 뒤|말|말투|대답|질문|품|귓가|귀|이마|뺨|볼|턱|목|목덜미|허리|머리|머리카락|미간|눈썹|숨|숨결|한숨|웃음|미소|이름|옆|곁|앞|뒤|옆얼굴|발|걸음|발걸음|몸|가슴|심장|체온|반응|태도|기분|마음)";
+var THING_SET = {}, THING_TAIL = {}; THINGS.forEach(function(t){ THING_SET[t] = 1; if(t.length > 1) THING_TAIL[t] = 1; });
+/* the last part of a compound tells what it is: 비상등, 무전실, 철문, 통신망, 방탄복 */
+var KIND = /(등|실|문|망|복|기지|기|차|함|함선|선체|총|탄|포|탑|벽|판|창|관|통|병|컵|잔|책|표|지도|서|서류|복도|층|칸|석|대|소|소리|빛|불|색|음|성|감|력|심|증|률|량|점|선|면|력|물|수|액|약|제|품|구|장치|장비|시스템|신호|경보|사이렌|엔진|모터|레이더|드론|스피커|버튼|스위치|디스플레이|패널|케이블|안테나|헬멧|벨트|부츠|군화|전투복|배낭|수통|철모|탄창|방아쇠|개머리판|총구|칼날|단검|나이프|건물|초소|참호|벙커|막사|연병장|철조망|활주로|격납고|회의실|상황실|취사장|생활관|관물대|침상|모포)$/;
+function thingWord(w){
+  if(THING_SET[w]) return 2;
+  for(var i = 1; i < w.length - 1; i++) if(THING_TAIL[w.slice(i)]) return 2;
+  if(w.length > 1 && /(소리|불빛|장치|장비|시스템|신호|경보|사이렌|엔진|모터|레이더|드론|스피커|버튼|스위치|디스플레이|패널|케이블|안테나|헬멧|벨트|부츠|군화|전투복|배낭|수통|철모|탄창|방아쇠|총구|칼날|단검|나이프|건물|초소|참호|벙커|막사|연병장|철조망|활주로|격납고|회의실|상황실|취사장|생활관|관물대|침상|모포|함선|기지|복도|단말기|통신기|무전기|장갑차|전차|트럭|지프|수송기|전투기|미사일|수류탄|지뢰|포성|포탄|탄환|탄피|지도|좌표|부대|본부|사령부|소대|중대|대대|연대|분대|여단|사단)$/.test(w)) return 2;
+  return w.length > 2 && KIND.test(w) && SURNAME.indexOf(w.charAt(0)) < 0 ? 1 : 0;
+}
+var P_ALL = "(?:이?(?:은|는|이|가|을|를|의|에게|한테|께서|께|에|에서|으로|로|와|과|도|만|랑|이랑|부터|까지|보다|처럼|야|아|여|씨|님|들))";
+function peopleIn(text){
+  var T = String(text || ""), narr = T.replace(/[“"「『][^”"」』\n]*[”"」』]/g, " ¶ ").replace(/[*_]/g, ""), said = (T.match(/[“"「『][^”"」』\n]*[”"」』]/g) || []).join("\n");
+  var L = "(?:^|[^가-힣A-Za-z0-9])", seen = {}, out = [];
+  function cnt(src, s){ return (s.match(new RegExp(src, "g")) || []).length; }
+  /* every noun that is a subject somewhere, plus "○○의 목소리" and "○○에게" */
+  narr.replace(new RegExp("(^|[^가-힣A-Za-z0-9])([가-힣]{1,8}?|[A-Za-z][A-Za-z0-9-]{1,14}?)(은|는|이|가|에게|한테|께서|의(?=\\s+" + BELONG + "))(?=[\\s,])", "g"), function(m, a, w, p){
+    if(!notNoun(w, p)) seen[w] = (seen[w] || 0) + 1; return m;
+  });
+  var words = Object.keys(seen).filter(function(w){ return PRON.indexOf(w) < 0 && !/^(아무|누구|무엇|뭐|어느|그런|이런|저런|이것|그것|저것|하지만|그리고|그러나|그래서|어쩌면|아마|정말|진짜|물론|결국|드디어|마침|문득|순간|다시|이미|아직|계속|모든|이제|그제야|이내|곧이|스스로|혼자|둘|셋|넷|여럿|서로|누군|어떤)$/.test(w); });
+  words.forEach(function(w){
+    var q = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), one = w.length === 1, s = 0, no = 0, tw = thingWord(w);
+    /* clauses that belong to this subject: stop where another subject begins */
+    var cl = [], re = new RegExp("(" + L + ")" + q + "이?(은|는|이|가|께서)(?=[\\s,])([^.!?…。\\n¶]*)", "g"), m;
+    while((m = re.exec(narr))){
+      if(notNoun(w, m[2])) continue;
+      var rest = m[3], cut = rest.search(/\s(?!고개|손|눈|입|표정|시선|말|몸|어깨|발|한숨|웃음|숨|인상)[가-힣A-Za-z]{2,8}(?:은|이|가)\s/);
+      if(m[2] !== "는" && m[2] !== "은" && cut > 0) rest = rest.slice(0, cut);          /* "커피가 식을 무렵 카일이 …" */
+      var before = narr.slice(Math.max(0, m.index - 14), m.index + m[1].length);
+      cl.push({ t: rest, mod: /(?:[가-힣](?:은|는|던|한|된|린|긴|진|운|른|난|간|온|든|친|쓴|찬|깬|의)|낡은|작은|큰|그|이|저|한|두)\s$/.test(before), start: /(?:^|[.!?…。\n¶,]\s*)$/.test(before) });
+    }
+    var speak = 0, body = 0, act = 0, weak = 0;
+    cl.forEach(function(c){
+      if(new RegExp("\\s(?:[^¶]*?)(?:" + SPEAK + ")").test(c.t)) speak++;
+      else if(new RegExp("(?:" + BODY + ")").test(c.t)) body++;
+      else if(new RegExp("[을를]\\s(?:[가-힣]+\\s){0,3}" + DO).test(c.t)) act++;
+      else if(c.start && !c.mod && !HAPPENS.test(c.t) && c.t.trim()) weak++;
+    });
+    s += Math.min(6, speak * 3) + Math.min(6, body * 2.5) + Math.min(4, act * 2) + Math.min(1.5, weak * .8);
+    s += Math.min(5, cnt(L + q + "이?(?:에게|한테|께서)", narr) * 2.5);
+    s += Math.min(4, cnt(L + q + "이?의\\s+" + BELONG + "(?=[이가은는을를에도과와으로,\\s])", narr) * 2);
+    s += Math.min(4, cnt(L + q + "\\s?(?:씨|님|군|양|선배|대장|병장|상병|일병|이병|하사|중사|상사|소위|중위|대위|소령|중령|대령)(?=[가-힣\\s,.!?])", T) * 2);
+    if(!one) s += Math.min(4, cnt("(?:^|[“\"「『\\s,])" + q + "(?:아|야|이|님|씨)?\\s?[,!?~…]", said) * 2);
+    if(w.length === 3 && SURNAME.indexOf(w.charAt(0)) >= 0 && seen[w.slice(1)]) s += 2;
+    /* against */
+    no += cnt(L + q + "(?:에서|에(?=[\\s,.])|에는|에도|에선)", narr) * 3;
+    no += cnt(L + q + "(?:으로|로)(?=[\\s,.])", narr) * 1.5;
+    no += cnt(L + q + "(?:의)?\\s(?:위|안|밖|속|아래|너머|밑|바닥|표면|모서리|손잡이|전원|화면)(?=[에으을를이가\\s])", narr) * 3;
+    no += cnt(L + q + "[을를]\\s(?:[가-힣]+\\s)?" + HANDLED, narr) * 2.5;
+    no += cnt(L + q + "들(?:은|이|을|의|과|에)", narr) * 1.5;
+    var mods = cl.filter(function(c){ return c.mod; }).length; if(cl.length && mods / cl.length > .6) no += mods * .5;
+    if(tw === 2) no += NAMEY.test(w) ? .5 : 99; else if(tw === 1) no += 2.5;
+    if(one) no += 1.5;
+    out.push({ w: w, s: s, no: no, n: cl.length, speak: speak, v: s - no });
+  });
+  /* 강태오 / 태오, 수민이 / 수민: one person */
+  var by = {}; out.forEach(function(o){ by[o.w] = o; });
+  out.forEach(function(o){
+    var w = o.w, c = w.charCodeAt(w.length - 2), b = w.slice(-1) === "이" && w.length > 2 && c >= 0xac00 && (c - 0xac00) % 28 ? w.slice(0, -1) : w.length === 3 && SURNAME.indexOf(w.charAt(0)) >= 0 ? w.slice(1) : "";
+    if(b && by[b] && by[b] !== o && by[b].v > 0){ by[b].v += Math.max(0, o.v) / 2; o.v = -9; }
+  });
+  out.sort(function(a, b){ return b.v - a.v; });
+  var yes = out.filter(function(o){ return o.v >= 2 && !GENERIC.test(o.w); });
+  if(yes.length < 2) yes = yes.concat(out.filter(function(o){ return o.v >= 2 && GENERIC.test(o.w); }));
+  if(!yes.length) yes = out.filter(function(o){ return o.no === 0 && o.v >= 1.5 && o.w.length > 1; }).slice(0, 2);
+  var y = yes.map(function(o){ return o.w; });
+  return { yes: y, maybe: out.filter(function(o){ return y.indexOf(o.w) < 0 && o.v >= 1.5 && o.no < 3 && o.w.length > 1; }).map(function(o){ return o.w; }).slice(0, 6), score: by };
+}
+function whoJudge(text){
+  var T = String(text || ""), P = peopleIn(T), memo = {};
+  function n(re){ return (T.match(re) || []).length; }
+  var fn = function(w, how){
+    if(P.yes.indexOf(w) >= 0) return true; if(how === "subj" || how === "acts") return false;
+    if(w in memo) return memo[w];
+    if(thingWord(w) === 2 && !NAMEY.test(w)) return (memo[w] = false);
+    var q = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    var ok = n(new RegExp("^\\s*" + q + "\\s*[:：]\\s*\\S", "gm")) > 1 || n(new RegExp("^\\s*" + q + "\\s*[:：]\\s*[\"“「]", "gm")) > 0 || n(new RegExp("^\\s*" + q + "\\s*[:：][^\\n]*([?!？！~…]|[요죠어아지야해네니냐까자줘라응녕게래군걸봐돼ㅇㄴㄱ도ㅋㅎㅠㅜ][.。\"”」]?)\\s*$", "gm")) > 0;   /* or it is plainly said out loud */
+      if(!ok && n(new RegExp("^\\s*" + q + "\\s*[:：][^\\n]*[.。\"”」]\\s*$", "gm"))){   /* said once, as a full sentence, in a text where somebody else keeps speaking this way */
+        var seen = {}; ok = T.split("\n").some(function(l){ var o = pkLabel(l); if(!o || o === w || thing(o) || notName(o)) return false; seen[o] = (seen[o] || 0) + 1; return seen[o] > 1; });
+      }
+    return (memo[w] = ok);
+  };
+  fn.people = P; return fn;
+}
+function findPeople(text, known, who, no){ who.people.yes.forEach(function(w){ if(known.indexOf(w) < 0 && !no(w)) known.push(w); }); }
+/* names left over from an earlier text only count if this text doesn't show them to be things */
+S.people = peopleIn;
+S.stale = function(w, text){ if(thingWord(w) === 2 && !NAMEY.test(w)) return true; if(notNoun(w, "는") && /(리|지|하|되|보|오|있|없|않|게)$/.test(w) && w.length > 2) return true; var o = peopleIn(text).score[w]; return !!o && o.no >= 3 && o.v < 0; };
+/* 대본: → [known names, "is this not a person?", { yes, maybe }]; pick = the person's own on/off choices */
+S.judge = function(text, names, pick){
+  pick = pick || {}; var on = function(n){ return pick[n] !== false; };
+  var known = names.filter(function(n){ return n && on(n); }), who = whoJudge(text), no = function(n){ return !on(n) || NOT_NAMES.indexOf(n) >= 0; };
+  Object.keys(pick).forEach(function(n){ if(pick[n] && known.indexOf(n) < 0) known.push(n); });
+  findPeople(text, known, who, no);
+  return [known, function(n, how){ return known.indexOf(n) < 0 && (no(n) || !who(n, how)); }, who.people];
+};
 /* 붙여넣은 글 → 위의 한 줄 형식 */
 function pkSplit(text){
   /* pressing 나누기 again: lines without quotes stay as they are; keep **굵게** marks out of the splitter's way */
   var held = [], bold = /(\*\*)([^*\n]+?)\*\*/g, again = String(text).split("\n").some(function(l){ return pkNamed(l.trim()); });
   if(again){ var bm = boxMap(String(text).split("\n")); text = String(text).split("\n").map(function(l, li){ var t = l.trim(), narr = starNarr(t);
-    if((!t && !bm[li]) || (!narr && !(bm[li] && bm[li].a < bm[li].z) && (pkNamed(t) || /["“”「」『』]/.test(t)))) return l.replace(bold, "\uE020$2\uE020");
+    if((!t && !bm[li]) || isAside(t) || (!narr && !(bm[li] && bm[li].a < bm[li].z) && (pkNamed(t) || /["“”「」『』]/.test(t)))) return l.replace(bold, "\uE020$2\uE020");
     held.push(t); return (narr || t).replace(/[*"“”「」『』:：]/g, "") + " \uE021" + (held.length - 1) + "\uE021였다."; }).join("\n"); }
-  var prev = null, nd = 0, ns = 0, items = window.__script.split(text, people.map(function(p){ return p.name; }), function(n){ return !savedOne(n) && notName(n); });
+  var known = people.map(function(p){ return p.name; }).concat(pkCast.filter(function(n){ return pkNot.indexOf(n) < 0 && (String(text).indexOf(n + ":") >= 0 || !S.stale(n, text)); })), who = whoJudge(text);
+  findPeople(text, known, who, notName);
+  var prev = null, nd = 0, ns = 0, items = window.__script.split(text, known, function(n, how){ return known.indexOf(n) < 0 && (notName(n) || !who(n, how)); });
   items.forEach(function(it){ if(it.type === "dialogue" && it.name) castAdd(PK, it.name); });
   var lines = items.map(function(it){
     var l;
-    if(it.type === "dialogue"){ nd++; l = it.name ? it.name + ": " + it.text : "“" + it.text + "”"; }
+    if(it.type === "dialogue"){ nd++; var pt = it.text.split("\n"); l = [it.name ? it.name + ": " + pt[0] : "“" + pt[0] + "”"].concat(pt.slice(1)).join("\n"); }
     else { ns++; l = it.text.replace(/\s*\n\s*/g, " "); if(pkNamed(l)) l = "*" + l.replace(/\*/g, "") + "*"; }
     prev = it.type; return l;
   });
@@ -3995,7 +4258,7 @@ function pkRows(T){
   rows.forEach(function(r, i){ var p = rows[i - 1]; r.first = r.kind === "say" && !(p && p.kind === "say" && p.who === r.who); r.cont = r.kind === "say" && !r.first; });
   return rows;
 }
-function pkGap(rows, i, fs){ if(!i) return 0; var r = rows[i], p = rows[i - 1]; return Math.round(fs * (joined(rows, i) ? .15 : r.cont ? (r.th || p.th ? .55 : .35) : r.kind === "say0" && (r.th || p.th) && p.kind === "say0" ? .95 : r.kind === p.kind ? (r.kind === "say" ? 1.05 : .55) : 1.2)); }
+function pkGap(rows, i, fs){ if(!i) return 0; var r = rows[i], p = rows[i - 1]; return Math.round(fs * (joined(rows, i) ? .15 : r.sub ? 0 : r.cont ? (r.th || p.th ? .55 : .35) : r.kind === "say0" && (r.th || p.th) && p.kind === "say0" ? .95 : r.kind === p.kind ? (r.kind === "say" ? 1.05 : .55) : 1.2)); }
 function pkInk(st){ var ink = S.inkOn(st.bg); return { ink: ink, soft: S.readable(S.mix(st.bg, ink, .74), st.bg, 4.5), muted: S.readable(S.mix(st.bg, ink, .55), st.bg, 3.4) }; }
 function pkLayout(T, draw, W, H){
   var c = T.ctx, st = T.st, C = pkInk(st), fam = FONT[st.font], fs = st.fs, lh = Math.round(fs * 1.72), PD = 44, y = 46, inn = W - PD * 2, rows = pkRows(T), ns = names(rows);
@@ -4078,7 +4341,7 @@ function pkHtml(T, W){
     mt = "margin-top:" + pkGap(rows, i, st.fs) + "px;"; var color = r.who ? pkColor(r.who, ns) : C.muted, p = savedOne(r.who), body = r.who ? '<div style="font-weight:700;font-size:.84em;line-height:1.65;color:' + S.readable(color, st.bg, 3.6) + '">' + e(r.who) + "</div>" : "";
     for(var j = i; j < rows.length && (j === i || rows[j].cont); j++){
       if(rows[j].th && !joined(rows, j)) body += '<div style="' + bo(r.who, color) + (j > i ? "margin-top:.55em;" : "") + '">';
-      body += '<div style="' + (hang[j] ? "position:relative;" : "") + (j > i && !rows[j].th ? "margin-top:.35em" : "") + '">' + (hang[j] || "") + (X(rows[j].text, C.ink) || "&nbsp;") + "</div>";
+      body += '<div style="' + (hang[j] ? "position:relative;" : "") + (j > i && !rows[j].th && !rows[j].sub ? "margin-top:.35em" : "") + '">' + (hang[j] || "") + (X(rows[j].text, C.ink) || "&nbsp;") + "</div>";
       if(rows[j].th && !joined(rows, j + 1)) body += "</div>";
     }
     i = j - 1;
@@ -4312,6 +4575,7 @@ var PK = makeTab({
       item(n, n === who, function(){ if(n !== who) pkGive(PK, [ln], n); }, f);
     });
     if(pop.children.length) pop.appendChild(document.createElement("hr"));
+    if(pkParse(ta.value).some(function(q){ return q.ln === ln && q.sub; })) item("지문으로 변경", false, function(){ var L = ta.value.split("\n"), o = L.slice(0, ln).join("\n").length + (ln ? 1 : 0), t = "*" + L[ln].trim() + "*"; pkType(ta, o, o + L[ln].length, t, o + t.length, window.matchMedia("(hover: none)").matches); });
     if(who) item("지문으로 변경", false, function(){ pkGive(PK, [ln], ""); });
     item(boxMap(ta.value.split("\n"))[ln] ? "박스 풀기" : "박스로 변경", false, function(){ boxFlip(ln); });
     item("아래에 이미지 넣기", false, function(){ picAsk(ln); });
@@ -4362,6 +4626,8 @@ var PK = makeTab({
   S.kvGet("people").then(function(l){ people = Array.isArray(l) ? l : []; return Promise.all(people.map(pkLoad)); }).then(function(){ PK.sync(); PK.draw(); });
 })();
 window.__pick = PK.api;
+
+
 if(!PK.st.castV){ pkNot = PK.st.not; pkYes = PK.st.yes; PK.st.lines.split("\n").forEach(function(l){ var n = pkLabel(l); if(n && !notName(n)) castAdd(PK, n); }); PK.st.castV = 1; }
 PK.start();
 window.__messenger = MS.api; window.__copypaste = CP.api;
@@ -4638,7 +4904,6 @@ MS.start(); CP.start();
   function blockBlurR(b){ var s = st(b); return (s.blur || 0) > 0 ? s.blur : state.style.blurAmount; }
   function blockGeo(b){
     var S = state.style, x0 = S.padX, x1 = S.paperWidth - S.padX;
-    if(b.type === "situation") x0 += S.nameCol;
     return { x0: x0, x1: x1 };
   }
   function isStyled(b){
@@ -4994,18 +5259,22 @@ MS.start(); CP.start();
   /* who is acting in a piece of narration:
      1) a known name (or CODENAME like ARCHON-18) used as a subject anywhere — the last one wins
      2) otherwise a 2–8 letter word + 은/는/이/가 at the start of a sentence ("리프트는 …") */
-  var rosterFor = null, notFor = null;
+  var rosterFor = null, notFor = null, plain = false;   /* plain: 발췌 — no scenes, [ ] lines stay as written */
   function subjectOf(p){
     var roster = rosterFor || state.characters.map(function(c){ return c.name; });
     var cands = roster.map(function(n){ return n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
     cands.push("[A-Z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)+", "[A-Z]{2,}[0-9]*");
-    var re = new RegExp("(" + cands.join("|") + ")(?:은|는|이|가)(?=\\s)", "g"), hit, lastHit = null;
-    while((hit = re.exec(p))){ lastHit = hit[1]; }
+    var re = new RegExp("(?:^|[^가-힣A-Za-z0-9])[가-힣]?(" + cands.join("|") + ")이?(?:\\s(?:대장|병장|상병|일병|이병|하사|중사|상사|소위|중위|대위|소령|중령|대령|준장|소장|팀장|대리|과장|씨|님|선배|경|공작|황자|왕자|공녀|박사|교수))?(?:은|는|이|가|께서|의\\s(?:목소리|눈|시선|손|입|입술|입꼬리|표정|얼굴|말|눈썹|미간|어깨|고개|눈빛|대답|손끝)(?:은|는|이|가))(?=[\\s,])", "g"), hit, lastHit = null;
+    while((hit = re.exec(p))){
+      var pre = hit[0].replace(/^[^가-힣A-Za-z0-9]/, "").slice(0, 1), whole = hit[0].replace(/^[^가-힣A-Za-z0-9]/, "").indexOf(hit[1]) === 0;
+      if(!whole && (hit[1].length < 2 || !/[김이박최정강조윤장임한오서신권황안송류유홍전고문양손배백허남심노하곽성차주우구민진엄채원천방공현함변염여추도소석선설마길연]/.test(pre))) continue;
+      if(!notFor || roster.indexOf(hit[1]) >= 0 || !notFor(hit[1], "subj")) lastHit = hit[1];
+    }
     if(lastHit) return lastHit;
     var sentences = p.split(/(?<=[.!?…。])\s+/);
     for(var i = 0; i < sentences.length; i++){
-      var m = sentences[i].trim().match(/^([가-힣A-Za-z]{2,8}?)(은|는|이|가)\s/);
-      if(m && PRONOUNS.indexOf(m[1]) < 0) return m[1];
+      var m = sentences[i].trim().match(notFor ? /^([가-힣A-Za-z]{1,8}?)(은|는|이|가)\s/ : /^([가-힣A-Za-z]{2,8}?)(은|는|이|가)\s/);
+      if(m && PRONOUNS.indexOf(m[1]) < 0){ if(notFor && roster.indexOf(m[1]) < 0 && notFor(m[1], "subj")) continue; return m[1]; }
       if(m) return null;   /* "그는 …" → keep whoever was named last */
     }
     return null;
@@ -5016,13 +5285,42 @@ MS.start(); CP.start();
     /* "*지문* + 대사" format: anything wrapped in asterisks is narration, everything else is spoken */
     var starRe = /\*{1,2}([^*]+?)\*{1,2}/g;
     var starMode = paras.some(function(p){ return /^\*{1,2}[^*]+\*{1,2}$/.test(p); });
-    paras.forEach(function(para){
-      if(notFor && (/^(#|[(（].*[)）]$)/.test(para) || (/^\[|\]$/.test(para) && !/["“”「」]/.test(para)))){ items.push({ type: "situation", text: para }); return; }
+    /* 발췌: “Hello.” (안녕.) — what stands in brackets right behind a quote belongs to it */
+    function aside(t){ var p = items[items.length - 1], m = notFor && p && p.type === "dialogue" && t.match(/^([(（][^()（）]+[)）])\s*/); if(!m) return t; p.text += "\n" + m[1]; return t.slice(m[0].length); }
+    /* 발췌: see how this text marks its 대사. Once it uses quotes (or "이름:"), a line without them is 지문, whatever it ends in */
+    var QUOTE = /["“「『]([^"”」』]+)["”」』]/g, marked = false, quoted = false;
+    function term(q, after){ return !!notFor && q.length <= 14 && !/[.!?…~,。]\s*$/.test(q) && /^(이라는|라는|이란|란|이라|은|는|이|가|을|를|의|에|도|와|과|처럼|같은)(?=[\s가-힣])/.test(after); }   /* 그는 “영웅”이라는 말을 … = no 대사 */
+    function speaks(p){ var m, yes = false; QUOTE.lastIndex = 0; while((m = QUOTE.exec(p))) if(!term(m[1], p.slice(QUOTE.lastIndex))) yes = true; return yes || /^["“「『]/.test(p); }
+    if(notFor){
+      var nq = paras.filter(speaks).length, bare = paras.filter(function(p){ return !speaks(p) && !/^\*{1,2}[^*]+\*{1,2}$/.test(p); }).length;
+      quoted = nq > 0 && (!starMode || nq >= bare);
+      marked = quoted || paras.some(function(p){ var m = p.match(/^([^:：\s"“「]{1,12})\s*[:：]\s*(.+)$/); return m && !notFor(m[1]); });
+      if(quoted){ starMode = false; paras = paras.map(function(p){ return p.split(/(["“「『][^"”」』]+["”」』])/).map(function(t, i){ return i % 2 ? t : t.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, "$1$2"); }).join(""); }); }
+    }
+    function told(p){   /* no marks anywhere: 대사 only when it clearly sounds spoken */
+      if(isNarration(p)) return true; if(!notFor) return false;
+      if(/^["“「『]/.test(p)) return false; if(marked) return true;
+      if(!/[가-힣]/.test(p) && /[A-Za-z\u0400-\u04ff\u3040-\u30ff\u4e00-\u9fff]/.test(p)) return false;
+      var t = p.replace(/["“”'‘’」』)\s]+$/, ""); if(/[?？!！~♡♥]$/.test(t)) return false;
+      return !/(니다|니까|요|죠|구나|는데|던데|거든|잖아|니|냐|지|야|아|어|해|래|게|네|군|걸|자|마|라|응|그래|줘|봐|돼|까)$/.test(t.replace(/[.…。\s]+$/, ""));
+    }
+    /* “A”(“B”) → “A”(B) */
+    if(notFor) paras = paras.map(function(p){ return p.replace(/([”"」』]\s*[(（])\s*["“「『]([^"”」』()]+)["”」』]\s*([)）])/g, "$1$2$3"); });
+    /* 병기 marks a line as spoken even without quotes: a foreign line, or any line that isn't told, with "(…)" behind or below it */
+    function withAside(p, next){
+      if(!notFor || isNarration(p.replace(/\s*[(（][^()（）]*[)）]\s*$/, ""))) return false;
+      var m = p.match(/^([^(（]+)[(（]([^()（）]+)[)）][.!?…]*$/), below = next && /^[(（][\s\S]+[)）]$/.test(next), say = m ? m[1] : below ? p : ""; if(!say) return false;
+      return !/[가-힣]/.test(say) || !marked;
+    }
+    paras.forEach(function(para, pi){ var a = items.length; onePara(para, pi); for(; a < items.length; a++) items[a].pi = pi; });
+    function onePara(para, pi){
+      if(withAside(para, paras[pi + 1]) && !/["“「『*]/.test(para) && !/^[#\[(（]/.test(para) && !/^[^:：\s]{1,12}\s*[:：]/.test(para)){ items.push({ type: "dialogue", text: para }); return; }
+      if(plain && (/^#/.test(para) || (/^[(（].*[)）]$/.test(para) && !(items.length && items[items.length - 1].type === "dialogue")) || (/^\[|\]$/.test(para) && !/["“”「」]/.test(para)))){ items.push({ type: "situation", text: para }); return; }
       if(/^#/.test(para)){ items.push({ type: "scene", text: para.replace(/^#\s*/, "") }); return; }
       /* a line that is only "(…)" right after a line of dialogue = its translation / aside → keep it with that line */
       var prevIt = items[items.length - 1];
       if(/^[(（][\s\S]+[)）]$/.test(para) && prevIt && prevIt.type === "dialogue"){ prevIt.text += "\n" + para; return; }
-      if(starMode || /\*[^*]+\*/.test(para)){
+      if(starMode || (!quoted && /\*[^*]+\*/.test(para))){
         var sm, sLast = 0, sFound = false;
         starRe.lastIndex = 0;
         while((sm = starRe.exec(para))){
@@ -5040,32 +5338,43 @@ MS.start(); CP.start();
       if(nm){ items.push({ type: "dialogue", text: nm[2].replace(/^["“「](.*)["”」]$/, "$1"), name: nm[1] }); return; }
       var qre = /["“「『]([^"”」』]+)["”」』]/g, m, last = 0, found = false;
       while((m = qre.exec(para))){
+        if(term(m[1], para.slice(qre.lastIndex))) continue;
         found = true;
-        var before = para.slice(last, m.index).trim();
+        var before = aside(para.slice(last, m.index).trim());
         if(before) items.push({ type: "situation", text: before });
         items.push({ type: "dialogue", text: m[1].trim() });
         last = qre.lastIndex;
       }
-      if(found){ var rest = para.slice(last).trim(); if(rest) items.push({ type: "situation", text: rest }); return; }
-      items.push({ type: isNarration(para) ? "situation" : "dialogue", text: para });
-    });
+      if(found){ var rest = aside(para.slice(last).trim()); if(rest) items.push({ type: "situation", text: rest }); return; }
+      items.push({ type: told(para) ? "situation" : "dialogue", text: notFor && !told(para) ? para.replace(/^["“「『]/, "") : para });
+    }
     /* speakers */
     var subj = items.map(function(it){ return it.type === "situation" ? subjectOf(it.text) : null; });
     var last = null, recent = [];
+    function firstSubj(t){ var f = null; t.split(/(?<=[.!?…。])\s+/).some(function(x){ f = subjectOf(x); return f; }); return f; }
     function remember(n){ if(!n) return; recent = recent.filter(function(x){ return x !== n; }); recent.unshift(n); }
     items.forEach(function(it, i){
-      if(it.type === "situation"){ if(subj[i]){ last = subj[i]; remember(last); } return; }
+      if(it.type === "situation"){ if(notFor) it.text.split(/(?<=[.!?…。])\s+/).forEach(function(x){ remember(subjectOf(x)); }); if(subj[i]){ last = subj[i]; remember(last); } return; }
       if(it.type !== "dialogue") return;
       if(!it.name){
         var prev = items[i - 1];
-        var other = null;
-        if(prev && prev.type === "dialogue" && prev.name){
+        var other = null, nx = items[i + 1], SAID = /(말했|말하|말을|물었|물어|되물|대답|답했|중얼|속삭|외쳤|소리쳤|덧붙|내뱉|투덜|읊조|웅얼|재촉|받아쳤|쏘아붙|입을 열|입을 뗐)/;
+        if(notFor && prev && prev.type === "situation" && prev.pi === it.pi && subj[i - 1]) other = subj[i - 1];      /* 카일이 웃었다. “…” */
+        else if(notFor && nx && nx.type === "situation" && subj[i + 1] && nx.pi === it.pi) other = firstSubj(nx.text) || subj[i + 1];   /* “…” 카일이 말했다. */
+        else if(notFor && nx && nx.type === "situation" && subj[i + 1] && nx.text.length < 45 && SAID.test(nx.text) && !(prev && prev.type === "situation" && subj[i - 1]) && (!(items[i + 2] && items[i + 2].type === "dialogue") || /^(라고|하고|이라고)/.test(nx.text))) other = subj[i + 1];
+        else if(notFor && prev && prev.type === "dialogue" && prev.name && prev.pi === it.pi) other = prev.name;
+        else if(prev && prev.type === "dialogue" && prev.name){
           /* back-to-back lines: the other person talks — someone already seen, or the next one named */
           other = recent.filter(function(x){ return x !== prev.name; })[0] || null;
           for(var k = i + 1; !other && k < items.length; k++){
             if(items[k].type === "situation" && subj[k] && subj[k] !== prev.name) other = subj[k];
             else if(items[k].type === "dialogue" && items[k].name && items[k].name !== prev.name) other = items[k].name;
           }
+        }
+        /* “카일, 왔어?” is said to 카일, not by him */
+        if(notFor){
+          var called = (rosterFor || []).filter(function(n){ return n.length > 1 && new RegExp("^(?:야,?\\s*)?" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?:아|야|이|님|씨)?\\s?[,!?~…]").test(it.text); })[0], sayer = other || last;
+          if(called && sayer === called){ var els = recent.filter(function(x){ return x !== called; })[0] || (rosterFor || []).filter(function(x){ return x !== called; })[0]; if(els) other = els; }
         }
         if(other){
           it.name = other;
@@ -5079,9 +5388,26 @@ MS.start(); CP.start();
     });
     return items;
   }
+  /* who was found in the pasted text: shown before splitting so a wrong one can be switched off */
+  var whoPick = {}, whoTimer = 0;
+  function rosterNow(text){ return state.characters.filter(function(c){ return c.byHand || !window.SC.stale(c.name, text); }).map(function(c){ return c.name; }); }
+  function showWho(){
+    var t = document.getElementById("pasteIn").value, row = document.getElementById("whoRow"), box = document.getElementById("whoChips"); box.innerHTML = "";
+    if(!t.trim()){ row.hidden = true; whoPick = {}; return; }
+    var jd = window.SC.judge(t, rosterNow(t), whoPick), here = function(n){ return t.indexOf(n) >= 0; }, labels = [];
+    t.split("\n").forEach(function(l){ var m = l.trim().match(/^([^:：\s"“「]{1,12})\s*[:：]\s*\S/); if(m && labels.indexOf(m[1]) < 0 && !jd[1](m[1])) labels.push(m[1]); });
+    var on = jd[0].filter(here).concat(labels).filter(function(n, i, a){ return a.indexOf(n) === i; }), off = Object.keys(whoPick).filter(function(n){ return !whoPick[n]; }).concat(jd[2].maybe).filter(function(n, i, a){ return a.indexOf(n) === i && on.indexOf(n) < 0; });
+    on.concat(off).forEach(function(n, i){
+      var b = document.createElement("button"); b.type = "button"; b.className = "who-chip"; b.textContent = n; b.setAttribute("aria-pressed", String(i < on.length));
+      b.addEventListener("click", function(){ whoPick[n] = i >= on.length; showWho(); }); box.appendChild(b);
+    });
+    row.hidden = !(on.length + off.length);
+  }
+  document.getElementById("pasteIn").addEventListener("input", function(){ clearTimeout(whoTimer); whoTimer = setTimeout(showWho, 120); });
   function importPasted(replace){
     var ta = document.getElementById("pasteIn");
-    var items = splitPasted(ta.value);
+    var jd = window.SC.judge(ta.value, rosterNow(ta.value), whoPick), items;
+    rosterFor = jd[0]; notFor = jd[1]; try{ items = splitPasted(ta.value); } finally{ rosterFor = notFor = null; }
     if(!items.length){ showToast("붙여넣은 글이 없어요."); return; }
     var blocks = items.map(function(it){
       var b = newBlock(it.type, { name: it.name || "" });
@@ -5092,7 +5418,8 @@ MS.start(); CP.start();
     });
     state.blocks = (replace ? state.blocks.filter(function(b){ return !!b.locked; }) : state.blocks).concat(blocks);
     var nd = items.filter(function(x){ return x.type === "dialogue"; }).length, ns = items.filter(function(x){ return x.type === "situation"; }).length;
-    ta.value = "";
+    state.characters = state.characters.filter(function(c){ return c.byHand || state.blocks.some(function(b){ return b.name === c.name; }) || (whoPick[c.name] !== false && !window.SC.stale(c.name, ta.value)); });
+    ta.value = ""; whoPick = {}; document.getElementById("whoRow").hidden = true;
     document.getElementById("pastePanel").hidden = true;
     renderCastChips(); renderEditor(); renderPreview(); saveState();
     showToast("대사 " + nd + "개, 지문 " + ns + "개로 나눴어요. 잘못 나뉜 건 블록 위쪽에서 종류를 바꿔주세요.");
@@ -6155,7 +6482,7 @@ MS.start(); CP.start();
 
   var castInput = $("castInput");
   function castAddFromInput(){
-    var added = addCharacterToRoster(castInput.value);
+    var added = addCharacterToRoster(castInput.value); if(added) added.byHand = true;
     if(added){ castInput.value = ""; renderCastChips(); renderQuickCast(); renderEditor(); saveState(); }
   }
   castInput.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); castAddFromInput(); } });
@@ -6637,6 +6964,7 @@ MS.start(); CP.start();
     mode = m;
     modeTabs.forEach(function(t){ t.setAttribute("aria-selected", String(t.dataset.mode === m)); });
     $("modePick").hidden = m !== "pick";
+
     $("modeScript").hidden = m !== "script";
     $("modeExcerpt").hidden = m !== "excerpt";
     $("modeReceipt").hidden = m !== "receipt";
@@ -6670,7 +6998,7 @@ MS.start(); CP.start();
     return '<div style="box-sizing:border-box;max-width:' + (S.paperWidth + 2 * S.stagePad) + "px;margin:0 auto;padding:" + S.stagePad + "px;background:" + bg + '">' + paper + "</div>";
   }
   window.__script = {
-    split: function(text, names, notName){ rosterFor = names || []; notFor = notName; try{ return splitPasted(text); } finally{ rosterFor = notFor = null; } },
+    split: function(text, names, notName){ rosterFor = names || []; notFor = notName; plain = true; try{ return splitPasted(text); } finally{ rosterFor = notFor = null; plain = false; } },
     title: function(){ return plainText(state.title); },
     dialogues: function(){ return state.blocks.filter(function(b){ return b.type === "dialogue" && !b.hidden && (b.dialogue || "").trim(); }).map(function(b){ return { name: plainText(b.name), text: plainText(b.dialogue) }; }); }
   };
